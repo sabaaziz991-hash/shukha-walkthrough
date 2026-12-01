@@ -222,7 +222,9 @@ function warehouseMaterials(root) {
             normal = normalize(normal + toolNormal);`);
       }
     };
-    material.customProgramCacheKey = () => material.name;
+    // Plain metal, wall panels and markings share shader code and differ by uniforms.
+    const finish = floor || carton || timber || brushed || upright ? material.name : "Unprinted surface";
+    material.customProgramCacheKey = () => finish;
   });
 }
 
