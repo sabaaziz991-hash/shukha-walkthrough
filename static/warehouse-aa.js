@@ -46,7 +46,10 @@ export function warehouseAA(renderer, compact) {
   const hdr = renderer.extensions.has("EXT_color_buffer_float");
   const format = hdr ? gl.RGBA16F : gl.RGBA8;
   const supported = gl.getInternalformatParameter(gl.RENDERBUFFER, format, gl.SAMPLES) || [];
-  const samples = Math.max(0, ...Array.from(supported).filter(n => n <= (compact ? 2 : 4)));
+  const depths = gl.getInternalformatParameter(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, gl.SAMPLES) || [];
+  // Mobile implementations often report only 4, even when 2 was requested.
+  const levels = Array.from(supported).filter(n => n > 1 && n <= 4 && depths.includes(n));
+  const samples = levels.length ? (compact ? Math.min(...levels) : Math.max(...levels)) : 0;
   const type = hdr ? THREE.HalfFloatType : THREE.UnsignedByteType;
   const target = new THREE.WebGLRenderTarget(1,1,{type, samples,
     depthTexture:new THREE.DepthTexture(1,1,THREE.UnsignedIntType)});
@@ -80,14 +83,16 @@ export function warehouseAA(renderer, compact) {
   const screenCamera = new THREE.Camera();
   const size = new THREE.Vector2();
   const currentVP = new THREE.Matrix4(), previousVP = new THREE.Matrix4();
-  const offsets = [[-.25,-.125],[.125,-.25],[.25,.125],[-.125,.25]];
   let frame = 0, write = 0;
   return {
     samples,
     reset() { frame = 0; },
     resize() {
       renderer.getDrawingBufferSize(size);
-      target.setSize(size.x,size.y);
+      // A fixed spatial footprint also works on GPUs without multisample targets.
+      const scale = samples ? 1 : Math.max(1, Math.min(1.5, 2/renderer.getPixelRatio(),
+        Math.sqrt(2000000/(size.x*size.y)), renderer.capabilities.maxTextureSize/Math.max(size.x,size.y)));
+      target.setSize(Math.round(size.x*scale),Math.round(size.y*scale));
       for (const buffer of history) buffer.setSize(size.x,size.y);
       uniforms.resolution.value.set(1/size.x,1/size.y);
       temporal.pixel.value.copy(uniforms.resolution.value);
@@ -96,23 +101,15 @@ export function warehouseAA(renderer, compact) {
     render(scene,camera,moving = false) {
       camera.updateMatrixWorld();
       currentVP.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
-      const projection = camera.projectionMatrix.elements;
-      const baseX = projection[8], baseY = projection[9];
-      if (moving && frame) {
-        const offset = offsets[(frame-1) % offsets.length];
-        projection[8] += 2*offset[0]/size.x;
-        projection[9] += 2*offset[1]/size.y;
-        camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
-      }
+      // Keep the projection and reflection cameras on a fixed sampling grid.
+      // The real camera motion alone supplies offsets for temporal reuse.
       renderer.setRenderTarget(target);
       renderer.render(scene,camera);
-      projection[8] = baseX;
-      projection[9] = baseY;
-      camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
       if (moving) {
         temporal.previousFromCurrent.value.copy(currentVP).invert().premultiply(previousVP);
         temporal.clipRange.value.set(camera.near,camera.far);
-        temporal.historyWeight.value = frame ? Math.min(.86,frame/(frame+1)) : 0;
+        const changedView = frame > 0 && !currentVP.equals(previousVP);
+        temporal.historyWeight.value = changedView ? Math.min(.86,frame/(frame+1)) : 0;
         temporal.previousFrame.value = history[1-write].texture;
         triangle.material = resolve;
         renderer.setRenderTarget(history[write]);
