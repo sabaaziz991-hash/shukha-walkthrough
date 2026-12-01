@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>פתיחת כרטיס לקוח | SHUKHA</title>
+  <meta name="description" content="קטלוג מזון לעסקים, בקשה לפתיחת כרטיס לקוח והזמנות סיטונאיות.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  
+  <link rel="icon" href="../../static/mark.svg"><link rel="stylesheet" href="../../static/style.css">
+  <link rel="stylesheet" href="../../static/forms.css">
+  <script defer src="../../static/registration.js"></script>
+</head>
+<body>
+
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="mast"><div class="wrap headrow">
+  <a class="brand" href="../" aria-label="שוקחה, עמוד הבית" dir="ltr">SHUKHA</a>
+  <nav class="island" aria-label="ניווט ראשי">
+    <a href="../catalog/">קטלוג</a>
+    <a href="../order/">הזמנה חדשה</a>
+    <a href="../#process">איך מצטרפים</a>
+  </nav>
+  <div class="utilities"><a class="lang" href="../../ar/apply/" lang="ar" hreflang="ar">العربية</a>
+  <a class="desk" href="../order/">להזמנה</a>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="wrap sheet enrollment">
+  <a class="back" href="../">דף הבית</a>
+  <h1>פתיחת כרטיס לקוח</h1>
+  <p class="intro">הנציג יבדוק את כתובת האספקה ואת פרטי העסק. אחרי אישור הכרטיס תוכלו להזמין מהקטלוג.</p>
+  <noscript>הפעילו JavaScript כדי להתנסות בטופס.</noscript>
+  
+
+
+
+
+
+<form method="dialog" autocomplete="off" class="enroll-form" data-registration>
+  
+  
+  <ol class="step-track" data-progress hidden><li>עסק ואיש קשר</li><li>אספקה ותשלום</li><li>בדיקה ושליחה</li></ol>
+  <section data-step class="form-panel" aria-labelledby="company-heading">
+    <h2 id="company-heading" tabindex="-1">עסק ואיש קשר</h2>
+    <div class="fields">
+      
+<div class="form-field">
+  <label for="business">שם העסק</label>
+  <input id="business" name="business" type="text" dir="auto" autocomplete="organization"
+    maxlength="120" required
+    value="מכולת הכרמל"
+    >
+  
+  
+</div>
+
+      <div class="form-field"><label for="activity">סוג העסק <small>(רשות)</small></label>
+        <select id="activity" name="activity"><option value="">—</option><option value="grocery" selected>מכולת או מרכול</option><option value="deli" >מעדנייה</option><option value="restaurant" >מסעדה או בית קפה</option><option value="bakery" >מאפייה</option><option value="kitchen" >מטבח מוסדי או קייטרינג</option><option value="other" >עסק מזון אחר</option></select></div>
+      
+<div class="form-field">
+  <label for="contact">איש קשר להזמנות</label>
+  <input id="contact" name="contact" type="text" dir="auto" autocomplete="name"
+    maxlength="120" required
+    value="איש קשר לדוגמה"
+    >
+  
+  
+</div>
+
+      
+<div class="form-field">
+  <label for="phone">טלפון ליצירת קשר</label>
+  <input id="phone" name="phone" type="tel" dir="ltr" autocomplete="tel"
+    maxlength="20" required
+    value="050-000-0000"
+    >
+  
+  
+</div>
+
+      
+<div class="form-field">
+  <label for="email">דוא״ל לכניסה לחשבון</label>
+  <input id="email" name="email" type="email" dir="ltr" autocomplete="email"
+    maxlength="254" required
+    value="buyer@example.test"
+    >
+  
+  
+</div>
+
+    </div>
+    <p class="field-help">אפשר לערוך את הפרטים הפיקטיביים. הם נשארים בדפדפן.</p>
+    
+  </section>
+  <section data-step class="form-panel" aria-labelledby="shipping-heading">
+    <h2 id="shipping-heading" tabindex="-1">אספקה ותשלום</h2>
+    <div class="fields">
+<div class="form-field">
+  <label for="city">יישוב העסק</label>
+  <input id="city" name="city" type="text" dir="auto" autocomplete="section-business address-level2"
+    maxlength="120" required
+    value="חיפה"
+    >
+  
+  
+</div>
+
+<div class="form-field">
+  <label for="address">רחוב ומספר של העסק</label>
+  <input id="address" name="address" type="text" dir="auto" autocomplete="section-business address-line1"
+    maxlength="120" required
+    value="רחוב לדוגמה 8"
+    >
+  
+  
+</div>
+</div>
+    <div class="form-field"><label for="destination">כתובת לאספקה</label>
+      <select id="destination" name="destination" aria-controls="alternate-address"><option value="business">אספקה לכתובת העסק</option><option value="other" >אספקה לכתובת אחרת</option></select></div>
+    <div id="alternate-address" class="fields"><noscript class="wide">מלאו את שני השדות הבאים רק אם בחרתם אספקה לכתובת אחרת.</noscript>
+<div class="form-field">
+  <label for="delivery_city">יישוב לאספקה</label>
+  <input id="delivery_city" name="delivery_city" type="text" dir="auto" autocomplete="section-delivery shipping address-level2"
+    maxlength="120" 
+    value=""
+    >
+  
+  
+</div>
+
+<div class="form-field">
+  <label for="delivery_address">רחוב ומספר לאספקה</label>
+  <input id="delivery_address" name="delivery_address" type="text" dir="auto" autocomplete="section-delivery shipping address-line1"
+    maxlength="120" 
+    value=""
+    >
+  
+  
+</div>
+</div>
+    
+<div class="form-field">
+  <label for="receiving">שעות קבלה והנחיות פריקה <small>(רשות)</small></label>
+  <input id="receiving" name="receiving" type="text" dir="auto" autocomplete="off"
+    maxlength="240" 
+    value=""
+    >
+  
+  
+</div>
+
+    <div class="form-field"><label for="terms">מסלול תשלום מבוקש</label>
+      <select id="terms" name="terms" aria-describedby="credit-info"><option value="prepay">תשלום מראש</option><option value="credit" >בקשה לבדיקת אשראי</option></select>
+      <p class="field-help" id="credit-info">לבקשות אשראי, הצוות יתאם בנפרד את בדיקת שטר החוב, הערבים והחתימות.</p>
+    </div>
+  </section>
+  <section data-step class="form-panel" aria-labelledby="review-heading">
+    <h2 id="review-heading" tabindex="-1">בדיקה ושליחה</h2>
+    <dl class="form-review" data-review hidden>
+      
+      <div data-answer="business"><dt>שם העסק</dt><dd dir="auto"></dd></div>
+      
+      <div data-answer="activity"><dt>סוג העסק</dt><dd dir="auto"></dd></div>
+      
+      <div data-answer="contact"><dt>איש קשר להזמנות</dt><dd dir="auto"></dd></div>
+      
+      <div data-answer="phone"><dt>טלפון ליצירת קשר</dt><dd dir="auto"></dd></div>
+      
+      <div data-answer="email"><dt>דוא״ל לכניסה לחשבון</dt><dd dir="auto"></dd></div>
+      
+      <div data-answer="address"><dt>רחוב ומספר של העסק</dt><dd dir="auto"></dd></div>
+      
+      <div data-answer="city"><dt>יישוב העסק</dt><dd dir="auto"></dd></div>
+      
+      <div data-answer="delivery_address"><dt>רחוב ומספר לאספקה</dt><dd dir="auto"></dd></div>
+      
+      <div data-answer="delivery_city"><dt>יישוב לאספקה</dt><dd dir="auto"></dd></div>
+      
+      <div data-answer="receiving"><dt>שעות קבלה והנחיות פריקה</dt><dd dir="auto"></dd></div>
+      
+      <div data-answer="terms"><dt>מסלול תשלום מבוקש</dt><dd dir="auto"></dd></div>
+      
+      <div data-answer="destination"><dt>כתובת לאספקה</dt><dd></dd></div>
+    </dl>
+    
+  </section>
+  <div class="form-nav">
+    <button type="button" class="textlink" data-back hidden>חזרה</button>
+    <button type="button" class="btn" data-next hidden>המשך ←</button>
+    <button type="submit" class="btn">סיום התרגול ←</button>
+  </div>
+</form>
+  <section data-registration-done hidden tabindex="-1"><h2>הכרטיס מוכן לבדיקת הנציג</h2><p>במערכת הפעילה הנציג בודק את הבקשה לפני פתיחת ההזמנות. כאן אפשר להתנסות בהזמנה מיד.</p><div class="actions"><a class="btn" href="../order/">להכנת הזמנה ←</a></div></section>
+  <script defer src="../../static/walkthrough.js"></script>
+</div>
+</main>
+<footer><div class="wrap foot"><span dir="ltr" class="footmark">SHUKHA</span>
+<a href="../privacy/">פרטיות</a>
+</div></footer>
+</body></html>
