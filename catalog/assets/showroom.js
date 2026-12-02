@@ -9,9 +9,11 @@
   const number=new Intl.NumberFormat(lang==="ar" ? "ar" : "he-IL");
   const limit=6;
   const canvas=el("scene"), viewport=el("viewport"), language=el("language");
+  const opening=el("shelf-opening") || document.createElement("canvas"), openingImages=new Map();
+  let openingWidth=0, openingHeight=0;
   const languagePath=language.getAttribute("href");
   let state, shown=[], currentPage=[], chosen=null, photoMode=false, revision=0, timer=0;
-  let engine=null, enginePromise=null, unavailable=false, initialModels=null;
+  let engine=null, enginePromise=null, unavailable=false, initialModels=null, pendingFocus=null;
 
   function node(tag, className, text) {
     const element=document.createElement(tag);
@@ -86,11 +88,17 @@
     el("announcer").textContent=t.detail+" · "+bySku.get(sku).name[ix];
   }
   function focusItem(sku,y) {
-    requestAnimationFrame(()=>{
-      const target=[...document.querySelectorAll('[data-pick]')].find(button=>button.dataset.pick===sku && !button.closest("[hidden]") && button.getClientRects().length);
+    const id=revision;
+    const focus=()=>{
+      if (id!==revision) return;
+      const target=[...document.querySelectorAll('#labels [data-pick], #photo-shelf [data-pick], #rows [data-pick]')]
+        .find(button=>button.dataset.pick===sku && !button.closest("[hidden]") && button.getClientRects().length);
+      if (!target && viewport.getAttribute("aria-busy")==="true") {pendingFocus=focus;return;}
+      pendingFocus=null;
       (target || el("find")).focus({preventScroll:true});
       if (typeof y==="number") window.scrollTo(0,y);
-    });
+    };
+    requestAnimationFrame(focus);
   }
   function closeProduct() {
     if (history.state?.detailOrigin===lang) { history.back(); return; }
@@ -108,7 +116,11 @@
     const shots=[], targets=[];
     for (const item of currentPage) {
       const button=buttonFor(item,"shot"), holder=node("span","shot-img");
-      holder.append(item.photo ? picture(item,"thumbs") : node("span","data-unit",item.pack[ix]));
+      if (item.photo) {
+        const image=node("img"); image.alt=""; image.decoding="async";
+        image.dataset.src=assets+"thumbs/"+item.sku+".webp";
+        holder.append(image);
+      } else holder.append(node("span","data-unit",item.pack[ix]));
       const caption=node("span","shelf-copy");
       caption.append(node("span","shot-name",item.name[ix]),node("small","",item.pack[ix]));
       button.append(holder,caption);
@@ -130,9 +142,49 @@
         width:copy.width,captionHeight:copy.height,imageHeight:image.height};
     });
     const labels=el("labels").children;
-    slots.forEach((slot,i)=>Object.assign(labels[i].style,{left:slot.x+"px",top:slot.top+"px",
-      width:slot.width+"px",height:slot.captionHeight+"px"}));
+    slots.forEach((slot,i)=>{
+      Object.assign(labels[i].style,{left:slot.x+"px",top:slot.top+"px",width:slot.width+"px",height:slot.captionHeight+"px"});
+      labels[i].style.setProperty("--hit-height",slot.imageHeight+"px");
+    });
     return {slots,width};
+  }
+  function showOpeningShelf(id) {
+    if (state.sku || state.cat!=="featured" || currentPage.length!==pilot.length ||
+        !currentPage.every((item,i)=>item.sku===pilot[i])) return;
+    const {slots}=shelfLayout();
+    const rows=slots.filter((slot,i)=>i===0 || Math.abs(slot.top-slots[i-1].top)>1);
+    const columns=slots.length/rows.length, frame=config.opening?.[columns];
+    if (!frame) return;
+    let image=openingImages.get(columns);
+    if (!image) {
+      const url=new URL(assets+"featured-"+columns+".webp?v="+frame.digest.slice(0,12),document.baseURI).href;
+      const hinted=el("opening-image")?.preview;
+      image=hinted?.src===url ? hinted : new Image();
+      if (image!==hinted) {image.fetchPriority="high";image.src=url;}
+      openingImages.set(columns,image);
+    }
+    const width=canvas.clientWidth, height=canvas.clientHeight;
+    const paint=()=>{
+      if (id!==revision || (viewport.getAttribute("aria-busy")!=="true" && opening.hidden)) return;
+      if (width!==canvas.clientWidth || height!==canvas.clientHeight) {showOpeningShelf(id);return;}
+      const ratio=Math.min(devicePixelRatio || 1,1.65);
+      opening.width=Math.round(width*ratio); opening.height=Math.round(height*ratio);
+      const brush=opening.getContext("2d");
+      if (!brush) return;
+      // Pin the captured rails to the real caption edges, including wrapped translations.
+      const stops=[0,...rows.flatMap(row=>[row.top,row.top+row.captionHeight]),height].map(y=>Math.round(y*ratio));
+      for (let i=1;i<stops.length;i++) {
+        const top=frame.cuts[i-1]*image.naturalHeight, bottom=frame.cuts[i]*image.naturalHeight;
+        if (stops[i]>stops[i-1] && bottom>top) brush.drawImage(image,0,top,image.naturalWidth,bottom-top,
+          0,stops[i-1],opening.width,stops[i]-stops[i-1]);
+      }
+      openingWidth=width; openingHeight=height;
+      opening.hidden=false; el("labels").hidden=false;
+      el("render-status").textContent=t.model;
+      pendingFocus?.();
+    };
+    if (image.complete && image.naturalWidth) paint();
+    else image.decode().then(paint,()=>{openingImages.delete(columns);});
   }
   function drawFallbackDetail(item) {
     const panel=el("photo-detail");
@@ -179,13 +231,20 @@
     el("rows").replaceChildren(fragment);
   }
   function showFlat(detail) {
+    const showOpening=!detail && !opening.hidden;
     viewport.classList.remove("rendered");
-    el("labels").hidden=true;
+    viewport.setAttribute("aria-busy","false");
+    el("labels").hidden=!showOpening;
     el("viewer-controls").hidden=true;
-    el("photo-detail").hidden=!detail; el("photo-shelf").hidden=detail;
+    if (detail) drawFallbackDetail(chosen);
+    else if (!showOpening) for (const image of el("photo-shelf").querySelectorAll("img[data-src]")) {
+      image.src=image.dataset.src; delete image.dataset.src;
+    }
+    el("photo-detail").hidden=!detail; el("photo-shelf").hidden=detail || showOpening;
     el("photo-toggle").hidden=true;
     el("render-status").textContent=detail && !chosen.photo ? t.textOnly : t.flat;
     if (detail) el("viewer-note").textContent=chosen.photo ? t.photo : t.textOnly;
+    pendingFocus?.();
   }
   function startInitialModels() {
     if (location.protocol!=="http:" && location.protocol!=="https:") return;
@@ -211,7 +270,7 @@
       let context;
       try { context=canvas.getContext("webgl2",{antialias:true,alpha:false,powerPreference:"low-power"}); } catch {}
       if (!context) {unavailable=true;resolve(null);return;}
-      const script=node("script");script.fetchPriority="high";script.src=assets+"engine.js";
+      const script=node("script");script.fetchPriority="high";script.src=assets+"engine.js"+(config.revision ? "?v="+config.revision : "");
       script.onload=()=>{
         try {
           engine=window.ShukhaScene.mount(canvas,context,assets,{
@@ -246,11 +305,13 @@
       // Transfer keyboard focus when progressive enhancement replaces a focused photo tile.
       const focused=document.activeElement?.closest("#photo-shelf [data-pick]")?.dataset.pick;
       viewport.classList.add("rendered");
+      viewport.setAttribute("aria-busy","false");
       el("photo-detail").hidden=true; el("photo-shelf").hidden=true;
       el("labels").hidden=detail; el("viewer-controls").hidden=!detail;
       el("render-status").textContent=t.model;
       if (detail) { el("viewer-note").textContent=t[chosen.coverage==="all" ? "full" : "front"]+" "+t.keyboard; offerPhoto(); }
       if(focused) [...el("labels").children].find(link=>link.dataset.pick===focused)?.focus({preventScroll:true});
+      pendingFocus?.();
     } catch(error) {
       if (id!==revision || error.name==="AbortError") return;
       engine?.suspend(); showFlat(detail);
@@ -267,7 +328,11 @@
     const keepShelf=typing && !detail && !list && viewport.dataset.mode==="shelf" &&
       viewport.classList.contains("rendered") && lastPage.length===currentPage.length &&
       currentPage.every((item,i)=>item===lastPage[i]);
-    if (!keepShelf) { stopInitialModels(); engine?.suspend(); }
+    if (!keepShelf) {
+      stopInitialModels(); engine?.suspend(); pendingFocus=null;
+      viewport.classList.remove("rendered"); opening.hidden=true;
+      viewport.setAttribute("aria-busy","false");
+    }
     chosen=detail ? bySku.get(state.sku) : currentPage.find(p=>p.sku===state.at) ||
       (state.cat==="featured" ? currentPage.find(p=>p.sku==="7290002954040") : null) || currentPage[0];
     language.href=languagePath+serial(state);
@@ -299,14 +364,26 @@
     el("next-name").textContent=endOfPilot ? t.all : t.next;
     fillInfo(chosen);
     if (keepShelf) return;
-    if (detail) drawFallbackDetail(chosen); else drawFallbackShelf();
-    showFlat(detail);
-    if (photoMode) {offerPhoto();return;}
-    if (unavailable || (detail ? chosen.coverage==="none" : !currentPage.some(item=>item.photo))) return;
+    if (!detail) drawFallbackShelf();
+    if (photoMode || unavailable || (detail ? chosen.coverage==="none" : !currentPage.some(item=>item.photo))) {
+      showFlat(detail);
+      if (photoMode) offerPhoto();
+      return;
+    }
+    viewport.setAttribute("aria-busy","true");
+    el("photo-shelf").hidden=true; el("photo-detail").hidden=true;
+    el("labels").hidden=true; el("viewer-controls").hidden=true;
+    if (detail) el("viewer-note").textContent=t[chosen.coverage==="all" ? "full" : "front"]+" "+t.keyboard;
+    offerPhoto();
     el("render-status").textContent=t.loading;
-    // Text and photos update on every keypress. Only build models for the settled query.
+    if (!detail) showOpeningShelf(id);
+    // The results and product details update as the buyer types. Build the settled shelf once.
     if (typing) timer=setTimeout(()=>displayScene(id),180);
     else if (engine) displayScene(id);
+    else if (!detail && state.cat==="featured" && config.opening?.["2"]) {
+      // Let the browser present the opening shelf before allocating the WebGL context.
+      requestAnimationFrame(()=>{ if (id===revision) timer=setTimeout(()=>displayScene(id),0); });
+    }
     else timer=setTimeout(()=>displayScene(id),0);
   }
 
@@ -337,9 +414,14 @@
     if (!state.sku && history.state?.focusSku) focusItem(history.state.focusSku,history.state.scrollY);
   }
   window.addEventListener("popstate",restore);
+  const openingResize=new ResizeObserver(()=>{
+    if (!opening.hidden && (canvas.clientWidth!==openingWidth || canvas.clientHeight!==openingHeight)) showOpeningShelf(revision);
+  });
+  openingResize.observe(viewport);
   window.addEventListener("pagehide",event=>{
     clearTimeout(timer);stopInitialModels();revision++;
-    if (event.persisted) engine?.suspend(); else engine?.dispose();
+    if (event.persisted) engine?.suspend();
+    else { openingResize.disconnect(); engine?.dispose(); }
   });
   window.addEventListener("pageshow",event=>{if(event.persisted) restore();});
   document.documentElement.classList.add("ready");
