@@ -373,7 +373,7 @@ export async function buildWarehouse(stage, canvas, context, onFallback) {
   }
 
   let active = false, visible = true, lost = false, frame = 0, previousTime = 0;
-  let grip = null, orbit = 0, fastFrames = 0, fullQuality = false;
+  let orbit = 0, fastFrames = 0, fullQuality = false;
   function chooseFloor(enable) {
     if (enable === fullQuality) return;
     fullQuality = enable;
@@ -408,14 +408,12 @@ export async function buildWarehouse(stage, canvas, context, onFallback) {
   function stopFrame() {
     cancelAnimationFrame(frame);
     frame = previousTime = 0;
-    grip = null;
   }
   function setActive(value) {
     active = value && !lost;
     stopFrame();
     stage.classList.toggle("interactive",active);
-    if (active) { stage.classList.add("ready"); stage.tabIndex = 0; }
-    else stage.removeAttribute("tabindex");
+    stage.classList.toggle("ready",active);
     aa.reset();
     invalidate();
   }
@@ -428,28 +426,11 @@ export async function buildWarehouse(stage, canvas, context, onFallback) {
     aa.render(scene,camera);
   }
   layout(true);
-  stage.setAttribute("aria-keyshortcuts","ArrowLeft ArrowRight Home");
   new ResizeObserver(() => { if (!lost) { layout(); invalidate(); } }).observe(stage);
   new IntersectionObserver(([entry]) => {
     visible=entry.isIntersecting;
     if (visible) invalidate(); else stopFrame();
   }).observe(stage);
-  stage.addEventListener("pointerdown",e => {
-    if (!active || !e.isPrimary || e.button !== 0) return;
-    orbit = camera.position.x/(.82*Math.min(1,camera.aspect/2));
-    grip = {x:e.clientX,orbit};
-    stage.setPointerCapture(e.pointerId);
-  });
-  stage.addEventListener("pointermove",e => {
-    if (active && e.isPrimary && grip) aim(grip.orbit-(e.clientX-grip.x)*2.4/stage.clientWidth);
-  }, {passive:true});
-  stage.addEventListener("lostpointercapture",()=>{grip=null;});
-  stage.addEventListener("keydown",e => {
-    if (!active || !["ArrowLeft","ArrowRight","Home"].includes(e.key)) return;
-    e.preventDefault();
-    const position = camera.position.x/(.82*Math.min(1,camera.aspect/2));
-    aim(e.key==="Home" ? 0 : position+(e.key==="ArrowLeft" ? -.2 : .2));
-  });
   document.addEventListener("visibilitychange",()=>{if (document.hidden) stopFrame(); else invalidate();});
   motion.addEventListener("change",invalidate);
   canvas.addEventListener("webglcontextlost",event=>{
@@ -458,5 +439,5 @@ export async function buildWarehouse(stage, canvas, context, onFallback) {
     setActive(false);
     onFallback();
   });
-  return {setActive,setOrbit};
+  return {setActive,setOrbit,aim};
 }

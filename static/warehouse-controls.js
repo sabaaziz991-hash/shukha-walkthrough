@@ -1,22 +1,14 @@
 (() => {
   const stage=document.querySelector(".warehouse-stage");
   if (!stage) return;
-  const film=stage.querySelector("video"), motion=document.querySelector(".scene-toggle");
-  const tour=document.querySelector(".tour-toggle"), status=document.querySelector(".scene-status");
+  const film=stage.querySelector("video");
   const reduced=matchMedia("(prefers-reduced-motion: reduce)"), compact=matchMedia("(max-width:700px)");
-  const exploreLabel=tour.textContent;
   let moving=!reduced.matches && !navigator.connection?.saveData;
   let visible=false, exploring=false, loading=false, movieFailed=false, resumeTime=0, viewer;
+  let unavailable=false, grip=null, startAngle=0, targetAngle=0;
+  stage.tabIndex=0;
+  stage.setAttribute("aria-keyshortcuts","Space Enter ArrowLeft ArrowRight Home Escape");
 
-  function labels() {
-    motion.hidden=exploring || movieFailed;
-    motion.setAttribute("aria-pressed",String(moving));
-    motion.textContent=moving ? motion.dataset.pause : motion.dataset.resume;
-    motion.setAttribute("aria-label",motion.textContent);
-    motion.title=motion.textContent;
-    tour.setAttribute("aria-pressed",String(exploring));
-    tour.textContent=exploring ? tour.dataset.return : exploreLabel;
-  }
   function playback() {
     if (!visible || document.hidden || !moving || exploring || movieFailed) {
       film.pause();
@@ -29,7 +21,7 @@
       film.src=src;
     }
     film.play().catch(error=>{
-      if (error.name==="NotAllowedError") {moving=false;labels();}
+      if (error.name==="NotAllowedError") moving=false;
     });
   }
   film.addEventListener("loadedmetadata",()=>{
@@ -38,58 +30,86 @@
   });
   film.addEventListener("playing",()=>film.classList.add("playable"));
   film.addEventListener("error",()=>{
-    movieFailed=true;film.classList.remove("playable");labels();
+    movieFailed=true;film.classList.remove("playable");
   });
-  motion.addEventListener("click",()=>{moving=!moving;labels();playback();});
   reduced.addEventListener("change",()=>{
-    if (reduced.matches) {moving=false;labels();playback();}
+    if (reduced.matches) {moving=false;playback();}
   });
   compact.addEventListener("change",playback);
   const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;playback();});
   observer.observe(stage);
   document.addEventListener("visibilitychange",playback);
 
-  function fallback() {
+  function returnToFilm() {
     exploring=false;
-    stage.classList.remove("ready","interactive");
-    stage.removeAttribute("tabindex");
-    tour.hidden=true;
-    status.textContent=movieFailed ? tour.dataset.still : "";
-    labels();playback();
+    viewer?.setActive(false);
+    playback();
   }
-  tour.addEventListener("click",async()=>{
-    exploring=!exploring;
-    labels();playback();
-    if (!exploring) {
-      viewer?.setActive(false);
-      stage.classList.remove("ready");
-      status.textContent="";
-      return;
+  function togglePlayback() {
+    if (exploring) returnToFilm();
+    else {moving=!moving;playback();}
+  }
+  function angle() {
+    return exploring ? targetAngle : film.duration ? .55*Math.sin(2*Math.PI*film.currentTime/film.duration) : 0;
+  }
+  function fallback() {unavailable=true;returnToFilm();}
+  async function explore(value) {
+    if (unavailable) return;
+    const entering=!exploring;
+    if (entering) {startAngle=angle();exploring=true;film.pause();}
+    targetAngle=Math.max(-1,Math.min(1,value));
+    if (viewer) {
+      if (entering) {viewer.setOrbit(startAngle);viewer.setActive(true);}
+      viewer.aim(targetAngle);return;
     }
     if (loading) return;
     let canvas,gl;
     try {
-      if (!viewer) {
-        loading=true;tour.setAttribute("aria-busy","true");
-        canvas=document.createElement("canvas");
-        gl=canvas.getContext("webgl2",{alpha:false,antialias:true,powerPreference:"default"});
-        if (!gl) {fallback();return;}
-        const module=await import(new URL(stage.dataset.module,document.baseURI).href);
-        stage.append(stage.querySelector("template").content.cloneNode(true));
-        viewer=await module.buildWarehouse(stage,canvas,gl,fallback);
-      }
+      loading=true;stage.setAttribute("aria-busy","true");
+      canvas=document.createElement("canvas");
+      gl=canvas.getContext("webgl2",{alpha:false,antialias:true,powerPreference:"default"});
+      if (!gl) {fallback();return;}
+      const module=await import(new URL(stage.dataset.module,document.baseURI).href);
+      stage.append(stage.querySelector("template").content.cloneNode(true));
+      viewer=await module.buildWarehouse(stage,canvas,gl,fallback);
       if (exploring) {
-        const phase=film.duration ? 2*Math.PI*film.currentTime/film.duration : 0;
-        viewer.setOrbit(.55*Math.sin(phase));viewer.setActive(true);
-        status.textContent=tour.dataset.help;
-        stage.focus({preventScroll:true});
+        viewer.setOrbit(startAngle);viewer.setActive(true);viewer.aim(targetAngle);
       }
     } catch {
       canvas?.remove();gl?.getExtension("WEBGL_lose_context")?.loseContext();fallback();
     } finally {
-      loading=false;tour.removeAttribute("aria-busy");
+      loading=false;stage.removeAttribute("aria-busy");
+    }
+  }
+  stage.addEventListener("pointerdown",event=>{
+    if (!event.isPrimary || event.button!==0) return;
+    grip={id:event.pointerId,x:event.clientX,y:event.clientY,angle:angle(),drag:false};
+    stage.setPointerCapture(event.pointerId);
+  });
+  stage.addEventListener("pointermove",event=>{
+    if (grip?.id!==event.pointerId) return;
+    const dx=event.clientX-grip.x, dy=event.clientY-grip.y;
+    if (!grip.drag) {
+      if (Math.max(Math.abs(dx),Math.abs(dy))<7) return;
+      if (Math.abs(dy)>Math.abs(dx)) {grip=null;return;}
+      grip.drag=true;
+    }
+    explore(grip.angle-dx*2.4/stage.clientWidth);
+  },{passive:true});
+  stage.addEventListener("pointerup",event=>{
+    if (grip?.id!==event.pointerId) return;
+    if (!grip.drag) togglePlayback();
+    grip=null;
+  });
+  stage.addEventListener("lostpointercapture",()=>{grip=null;});
+  stage.addEventListener("pointercancel",()=>{grip=null;});
+  stage.addEventListener("keydown",event=>{
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if ([" ","Enter"].includes(event.key)) {event.preventDefault();if (!event.repeat) togglePlayback();}
+    else if (event.key==="Escape" && exploring) {event.preventDefault();returnToFilm();}
+    else if (["ArrowLeft","ArrowRight","Home"].includes(event.key)) {
+      event.preventDefault();
+      explore(event.key==="Home" ? 0 : angle()+(event.key==="ArrowLeft" ? -.2 : .2));
     }
   });
-  tour.hidden=false;
-  labels();
 })();

@@ -68,17 +68,14 @@
 .warehouse-stage .picking-table {visibility:hidden}
 .warehouse-bar,.warehouse-categories,.pager,.correction-form {display:flex;align-items:center;flex-wrap:wrap;gap:1rem}
 .warehouse-bar {justify-content:space-between;min-height:64px;padding-block:.55rem}
-.warehouse-categories a,.scene-toggle,.pager a {min-height:44px;display:inline-flex;align-items:center}
+.warehouse-categories a,.pager a {min-height:44px;display:inline-flex;align-items:center}
 .warehouse-categories a {font-weight:700;text-underline-offset:.23em}
 .warehouse-categories a+a {border-inline-start:1px solid var(--line);padding-inline-start:1rem}
 .warehouse-media {position:relative}
-.scene-actions {position:absolute;inset-block-start:1rem;inset-inline-end:clamp(1rem,4vw,4rem);display:flex;gap:.4rem;width:max-content;max-width:calc(100% - 2rem)}
-.scene-toggle,.tour-toggle {display:inline-flex;align-items:center;min-height:44px;gap:.55rem;padding:0 .9rem;border:1px solid #91adbe;border-radius:3px;background:#fff;color:var(--ink);box-shadow:0 2px 8px #1c3e4c1c;font:inherit;font-weight:700;cursor:pointer}
-.scene-toggle::before {content:"";display:block;width:0;height:0;border-block:5px solid transparent;border-left:8px solid currentColor}
-.scene-toggle[aria-pressed=true]::before {width:9px;height:11px;border:0;border-inline:3px solid currentColor}
-.scene-toggle:focus-visible {outline:3px solid #176f9b;outline-offset:2px}
-.scene-toggle[hidden],.tour-toggle[hidden],.scene-status:empty,.mobile-catalog {display:none}
-.scene-status:not(:empty) {font-size:.87rem;color:var(--muted)}
+.mobile-catalog {display:none}
+.warehouse-stage[tabindex] {cursor:grab;user-select:none}
+.warehouse-stage[tabindex]:active {cursor:grabbing}
+.warehouse-poster {pointer-events:none}
 .correction-form,.pager {margin-block:1rem}
 .pack {
   position:absolute;
@@ -146,8 +143,6 @@
   .headrow .mobile-catalog {display:inline-flex;align-items:center;min-height:44px}
   .warehouse-bar,.warehouse-categories {gap:.65rem}
   .warehouse-categories a+a {padding-inline-start:.65rem}
-  .scene-actions .scene-toggle {width:44px;padding:0;gap:0;justify-content:center;font-size:0}
-  .scene-actions .tour-toggle {font-size:.88rem;padding-inline:.65rem;white-space:nowrap}
   .guide-inner {grid-template-columns:1fr;gap:1.3rem}
 }
 
