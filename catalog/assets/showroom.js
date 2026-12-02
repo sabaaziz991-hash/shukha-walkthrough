@@ -11,7 +11,7 @@
   const canvas=el("scene"), viewport=el("viewport"), language=el("language");
   const languagePath=language.getAttribute("href");
   let state, shown=[], currentPage=[], chosen=null, photoMode=false, revision=0, timer=0;
-  let engine=null, enginePromise=null, unavailable=false;
+  let engine=null, enginePromise=null, unavailable=false, initialModels=null;
 
   function node(tag, className, text) {
     const element=document.createElement(tag);
@@ -65,15 +65,15 @@
     value.page=Math.max(0, Math.min(value.page,Math.ceil(matches.length/limit)-1));
     return matches;
   }
-  function update(next, method="push", record={}) {
+  function update(next, method="push", record={}, typing=false) {
     next={...state,...next};
-    normalize(next);
+    const matches=normalize(next);
     const hash=serial(next);
     const url=location.pathname+location.search+hash;
     if (hash===location.hash) history.replaceState(record,"",url);
     else if (method==="replace") history.replaceState(record,"",url);
     else history.pushState(record,"",url);
-    state=next; photoMode=false; render();
+    state=next; photoMode=false; render(matches,typing);
   }
   function openSku(sku) {
     if (!bySku.has(sku)) return;
@@ -87,7 +87,7 @@
   }
   function focusItem(sku,y) {
     requestAnimationFrame(()=>{
-      const target=[...document.querySelectorAll('[data-pick]')].find(button=>button.dataset.pick===sku && button.getClientRects().length);
+      const target=[...document.querySelectorAll('[data-pick]')].find(button=>button.dataset.pick===sku && !button.closest("[hidden]") && button.getClientRects().length);
       (target || el("find")).focus({preventScroll:true});
       if (typeof y==="number") window.scrollTo(0,y);
     });
@@ -122,15 +122,17 @@
   }
   function shelfLayout() {
     const grid=el("photo-shelf"), bounds=grid.getBoundingClientRect();
-    const slots=[...grid.children].map((shot,i)=>{
+    const width=bounds.width-2*parseFloat(getComputedStyle(grid).paddingLeft);
+    const slots=[...grid.children].map(shot=>{
       const image=shot.firstElementChild.getBoundingClientRect();
       const copy=shot.lastElementChild.getBoundingClientRect();
-      const x=copy.left-bounds.left+copy.width/2, top=copy.top-bounds.top;
-      const label=el("labels").children[i];
-      Object.assign(label.style,{left:x+"px",top:top+"px",width:copy.width+"px",height:copy.height+"px"});
-      return {x,top,width:copy.width,captionHeight:copy.height,imageHeight:image.height};
+      return {x:copy.left-bounds.left+copy.width/2,top:copy.top-bounds.top,
+        width:copy.width,captionHeight:copy.height,imageHeight:image.height};
     });
-    return {slots,width:bounds.width-2*parseFloat(getComputedStyle(grid).paddingLeft)};
+    const labels=el("labels").children;
+    slots.forEach((slot,i)=>Object.assign(labels[i].style,{left:slot.x+"px",top:slot.top+"px",
+      width:slot.width+"px",height:slot.captionHeight+"px"}));
+    return {slots,width};
   }
   function drawFallbackDetail(item) {
     const panel=el("photo-detail");
@@ -185,28 +187,47 @@
     el("render-status").textContent=detail && !chosen.photo ? t.textOnly : t.flat;
     if (detail) el("viewer-note").textContent=chosen.photo ? t.photo : t.textOnly;
   }
+  function startInitialModels() {
+    if (location.protocol!=="http:" && location.protocol!=="https:") return;
+    const paths=state.sku ? ["detail/"+state.sku] : currentPage.filter(item=>item.photo).map(item=>"shelf/"+item.sku);
+    const controller=new AbortController();
+    const pending=new Map(paths.map(path=>[path,fetch(assets+path+".glb",{signal:controller.signal,priority:"low"})]));
+    // Navigation can cancel the whole batch before the renderer has consumed it.
+    Promise.allSettled(pending.values());
+    initialModels={controller,pending};
+  }
+  function stopInitialModels() {
+    initialModels?.controller.abort();
+    initialModels=null;
+  }
+  function takeInitialModel(path) {
+    const started=initialModels?.pending.get(path);
+    initialModels?.pending.delete(path);
+    return started;
+  }
   function loadEngine() {
     if (enginePromise) return enginePromise;
     enginePromise=new Promise((resolve,reject)=>{
       let context;
       try { context=canvas.getContext("webgl2",{antialias:true,alpha:false,powerPreference:"low-power"}); } catch {}
       if (!context) {unavailable=true;resolve(null);return;}
-      const script=node("script");script.src=assets+"engine.js";
+      const script=node("script");script.fetchPriority="high";script.src=assets+"engine.js";
       script.onload=()=>{
         try {
           engine=window.ShukhaScene.mount(canvas,context,assets,{
             pick:openSku,
             cardText:item=>({heading:t.textOnly,pack:item.pack[ix]}),
-            shelfLayout,
-            lost:()=>{ unavailable=true; revision++; showFlat(Boolean(state.sku)); },
+            shelfLayout, takeInitialModel,
+            lost:()=>{ stopInitialModels(); unavailable=true; revision++; showFlat(Boolean(state.sku)); },
             restored:()=>{ unavailable=false; render(); },
             layout:()=>{if (!state.sku && state.view==="shelf") render();}
           });
           resolve(engine);
-        } catch(error) { unavailable=true;reject(error); }
+        } catch(error) { stopInitialModels(); unavailable=true;reject(error); }
       };
-      script.onerror=()=>{unavailable=true;reject(new Error("Renderer unavailable"));};
+      script.onerror=()=>{stopInitialModels();unavailable=true;reject(new Error("Renderer unavailable"));};
       document.head.append(script);
+      startInitialModels();
     });
     return enginePromise;
   }
@@ -236,12 +257,17 @@
       if (detail && !unavailable) {photoMode=true;offerPhoto();}
     }
   }
-  function render() {
+  function render(matches=normalize(state),typing=false) {
     const id=++revision;
-    clearTimeout(timer);engine?.suspend();
-    shown=normalize(state);
+    clearTimeout(timer);
+    const lastPage=currentPage;
+    shown=matches;
     currentPage=shown.slice(state.page*limit,(state.page+1)*limit);
     const detail=Boolean(state.sku), list=state.view==="list" && !detail;
+    const keepShelf=typing && !detail && !list && viewport.dataset.mode==="shelf" &&
+      viewport.classList.contains("rendered") && lastPage.length===currentPage.length &&
+      currentPage.every((item,i)=>item===lastPage[i]);
+    if (!keepShelf) { stopInitialModels(); engine?.suspend(); }
     chosen=detail ? bySku.get(state.sku) : currentPage.find(p=>p.sku===state.at) ||
       (state.cat==="featured" ? currentPage.find(p=>p.sku==="7290002954040") : null) || currentPage[0];
     language.href=languagePath+serial(state);
@@ -271,13 +297,17 @@
     el("prev").disabled=state.page===0;
     el("next").disabled=!endOfPilot && (state.page+1)*limit>=shown.length;
     el("next-name").textContent=endOfPilot ? t.all : t.next;
-    if (detail) drawFallbackDetail(chosen); else drawFallbackShelf();
     fillInfo(chosen);
+    if (keepShelf) return;
+    if (detail) drawFallbackDetail(chosen); else drawFallbackShelf();
     showFlat(detail);
     if (photoMode) {offerPhoto();return;}
     if (unavailable || (detail ? chosen.coverage==="none" : !currentPage.some(item=>item.photo))) return;
     el("render-status").textContent=t.loading;
-    timer=setTimeout(()=>displayScene(id),50);
+    // Text and photos update on every keypress. Only build models for the settled query.
+    if (typing) timer=setTimeout(()=>displayScene(id),180);
+    else if (engine) displayScene(id);
+    else timer=setTimeout(()=>displayScene(id),0);
   }
 
   document.addEventListener("click",event=>{
@@ -294,7 +324,7 @@
   });
   el("back").addEventListener("click",closeProduct);
   el("photo-toggle").addEventListener("click",()=>{photoMode=!photoMode;render(); viewport.focus({preventScroll:true});});
-  el("find").addEventListener("input",event=>update({q:event.target.value,page:0,sku:"",at:""},"replace"));
+  el("find").addEventListener("input",event=>update({q:event.target.value,page:0,sku:"",at:""},"replace",{},true));
   el("category").addEventListener("change",event=>update({cat:event.target.value,q:"",page:0,sku:"",at:""}));
   el("clear").addEventListener("click",()=>{update({cat:"all",q:"",page:0,sku:"",at:""});el("find").focus();});
   el("view-shelf").addEventListener("click",()=>update({view:"shelf",sku:""}));
@@ -308,7 +338,7 @@
   }
   window.addEventListener("popstate",restore);
   window.addEventListener("pagehide",event=>{
-    clearTimeout(timer);revision++;
+    clearTimeout(timer);stopInitialModels();revision++;
     if (event.persisted) engine?.suspend(); else engine?.dispose();
   });
   window.addEventListener("pageshow",event=>{if(event.persisted) restore();});
