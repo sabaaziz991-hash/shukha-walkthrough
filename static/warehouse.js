@@ -414,14 +414,20 @@ export async function buildWarehouse(stage, canvas, context, onFallback) {
     active = value && !lost;
     stopFrame();
     stage.classList.toggle("interactive",active);
-    if (active) stage.tabIndex = 0;
+    if (active) { stage.classList.add("ready"); stage.tabIndex = 0; }
     else stage.removeAttribute("tabindex");
     aa.reset();
     invalidate();
   }
   function aim(value) { orbit = THREE.MathUtils.clamp(value,-1,1); invalidate(); }
+  function setOrbit(value) {
+    orbit=THREE.MathUtils.clamp(value,-1,1);
+    camera.position.x=orbit*.82*Math.min(1,camera.aspect/2);
+    camera.lookAt(0,1.60,-3.6);
+    aa.reset();
+    aa.render(scene,camera);
+  }
   layout(true);
-  stage.classList.add("ready");
   stage.setAttribute("aria-keyshortcuts","ArrowLeft ArrowRight Home");
   new ResizeObserver(() => { if (!lost) { layout(); invalidate(); } }).observe(stage);
   new IntersectionObserver(([entry]) => {
@@ -430,6 +436,7 @@ export async function buildWarehouse(stage, canvas, context, onFallback) {
   }).observe(stage);
   stage.addEventListener("pointerdown",e => {
     if (!active || !e.isPrimary || e.button !== 0) return;
+    orbit = camera.position.x/(.82*Math.min(1,camera.aspect/2));
     grip = {x:e.clientX,orbit};
     stage.setPointerCapture(e.pointerId);
   });
@@ -440,7 +447,8 @@ export async function buildWarehouse(stage, canvas, context, onFallback) {
   stage.addEventListener("keydown",e => {
     if (!active || !["ArrowLeft","ArrowRight","Home"].includes(e.key)) return;
     e.preventDefault();
-    aim(e.key==="Home" ? 0 : orbit+(e.key==="ArrowLeft" ? -.2 : .2));
+    const position = camera.position.x/(.82*Math.min(1,camera.aspect/2));
+    aim(e.key==="Home" ? 0 : position+(e.key==="ArrowLeft" ? -.2 : .2));
   });
   document.addEventListener("visibilitychange",()=>{if (document.hidden) stopFrame(); else invalidate();});
   motion.addEventListener("change",invalidate);
@@ -450,5 +458,5 @@ export async function buildWarehouse(stage, canvas, context, onFallback) {
     setActive(false);
     onFallback();
   });
-  return {setActive};
+  return {setActive,setOrbit};
 }

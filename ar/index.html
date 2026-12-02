@@ -7,11 +7,11 @@
   <meta name="robots" content="noindex,nofollow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 
-  <link rel="icon" href="../static/mark.svg?v=1add40e43448"><link rel="stylesheet" href="../static/style.css?v=bc392c35693b">
+  <link rel="icon" href="../static/mark.svg?v=1add40e43448"><link rel="stylesheet" href="../static/style.css?v=e6e130db5035">
 
 
 
-<script defer src="../static/warehouse-controls.js?v=031bd6591cd4"></script>
+<script defer src="../static/warehouse-controls.js?v=c1347a3a4a74"></script>
 </head>
 <body>
 
@@ -41,13 +41,15 @@
     </div>
   </div>
   <div class="warehouse-media">
-  <figure class="warehouse-stage" id="warehouse-view" data-module="../static/warehouse.js?v=cbc6689c0a50"
+  <figure class="warehouse-stage" id="warehouse-view" data-module="../static/warehouse.js?v=55129f304c03"
     aria-label="مستودع شقحة وطاولة التجهيز">
     <picture class="warehouse-poster">
-      <source media="(max-width:700px)" srcset="../static/warehouse-mobile.webp?v=5d8918ad7a70">
-      <img src="../static/warehouse-desktop.webp?v=6e730a76834f" fetchpriority="high" width="1440" height="600"
+      <source media="(max-width:700px)" srcset="../static/warehouse-mobile.webp?v=2aebb36901b1">
+      <img src="../static/warehouse-desktop.webp?v=d63c6a01575b" fetchpriority="high" width="1440" height="600"
         alt="عبوات أرز الياسمين والبقوليات وزيت الذرة من شقحة على طاولة التجهيز في المستودع">
     </picture>
+    <video class="warehouse-film" muted playsinline loop preload="none" aria-hidden="true"
+      data-desktop="../static/warehouse-desktop.mp4?v=3766c7ec6d65" data-mobile="../static/warehouse-mobile.mp4?v=c21f25dc868d"></video>
     <template data-goods><div class="picking-table" aria-hidden="true">
       
       <picture><source media="(max-width:700px)" srcset="../static/products/hero/7290002954187.webp"><img class="pack pack-rice" src="../static/products/hero/7290002954187.webp" srcset="../static/products/hero/7290002954187.webp 1x, ../static/products/7290002954187.webp 2x" alt="" decoding="async"></picture>
@@ -63,12 +65,15 @@
       <picture><source media="(max-width:700px)" srcset="../static/products/hero/7290002954040.webp"><img class="pack pack-oil" src="../static/products/hero/7290002954040.webp" srcset="../static/products/hero/7290002954040.webp 1x, ../static/products/7290002954040.webp 2x" alt="" decoding="async"></picture>
       </div></template>
   </figure>
+    <div class="scene-actions">
     <button type="button" class="scene-toggle" aria-controls="warehouse-view" aria-pressed="false" hidden
-      data-loading="جارٍ تحميل المستودع…"
-      data-pause="إيقاف الاستكشاف مؤقتًا"
-      data-resume="متابعة الاستكشاف"
+      data-pause="إيقاف الحركة مؤقتًا"
+      data-resume="تشغيل الحركة">إيقاف الحركة مؤقتًا</button>
+    <button type="button" class="tour-toggle" aria-controls="warehouse-view" aria-pressed="false" hidden
+      data-return="العودة إلى الجولة"
       data-still="تُعرض صورة المستودع."
-      data-help="اسحبوا أو استخدموا مفاتيح الأسهم لتغيير زاوية العرض.">استكشف بالعرض الثلاثي</button>
+      data-help="اسحبوا أو استخدموا مفاتيح الأسهم لتغيير زاوية العرض.">استكشاف المستودع</button>
+    </div>
   </div>
   <div class="wrap warehouse-bar">
     <nav class="warehouse-categories" aria-label="فئات المنتجات على طاولة التجهيز">
