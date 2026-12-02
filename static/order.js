@@ -1,5 +1,6 @@
-const form = document.querySelector('[data-order]');
-if (form) {
+function initOrder() {
+  const form = document.querySelector('[data-order]');
+  if (!form) return;
   const search = form.querySelector('#product-search');
   const categories = form.querySelector('#product-category');
   const groups = [...form.querySelectorAll('[data-category]')];
@@ -10,17 +11,12 @@ if (form) {
   const empty = form.querySelector('[data-empty]');
   const currency = new Intl.NumberFormat(document.documentElement.lang + '-IL', {style:'currency',currency:'ILS'});
 
-  function normalize(value) {
-    return value.normalize('NFKD').replace(/\p{Mark}/gu,'').replace(/ـ/g,'').toLowerCase()
-      .replace(/[٠-٩]/g, d => String(d.charCodeAt(0)-1632))
-      .replace(/[۰-۹]/g, d => String(d.charCodeAt(0)-1776));
-  }
   const catalog = rows.map(row => ({
-    row, input:row.querySelector('input'), price:Number(row.dataset.price),
-    words:normalize(row.querySelector('.purchase-product').textContent),
+    row, input:row.querySelector('input'), price:row.dataset.price === '' ? null : Number(row.dataset.price),
+    words:searchablePackage(row, row.querySelector('.purchase-product').textContent),
   }));
   function filter() {
-    const words = normalize(search.value).trim().split(/\s+/);
+    const words = normalizeCatalogText(search.value).trim().split(/\s+/);
     for (const item of catalog) item.row.hidden = !words.every(word => item.words.includes(word));
     for (const group of groups) {
       group.hidden = Boolean(categories.value && categories.value !== group.dataset.category)
@@ -30,17 +26,19 @@ if (form) {
   }
   function update() {
     let packages = 0, amount = 0;
+    let requiresQuote = false;
     for (const {input, price, row} of catalog) {
-      const value = normalize(input.value);
+      const value = normalizeCatalogText(input.value);
       const qty = /^\d{1,2}$/.test(value) ? Number(value) : 0;
       packages += qty;
-      amount += price * qty;
+      if (qty && price === null) requiresQuote = true;
+      if (price !== null) amount += price * qty;
       row.classList.toggle('chosen', qty > 0);
       row.querySelector('[data-delta="-1"]').disabled = qty <= 0;
       row.querySelector('[data-delta="1"]').disabled = qty >= 99;
     }
     count.textContent = packages;
-    total.textContent = currency.format(amount / 100);
+    total.textContent = requiresQuote ? total.dataset.quote : currency.format(amount / 100);
     mobileCount.textContent = packages ? '(' + packages + ')' : '';
   }
   form.querySelector('[data-tools]').hidden = false;
@@ -56,7 +54,7 @@ if (form) {
     const button = event.target.closest('[data-delta]');
     if (!button) return;
     const input = button.parentElement.querySelector('input');
-    const current = Number(normalize(input.value)) || 0;
+    const current = Number(normalizeCatalogText(input.value)) || 0;
     input.value = Math.max(0,Math.min(99,Math.trunc(current)+Number(button.dataset.delta)));
     update();
   });
@@ -67,6 +65,11 @@ if (form) {
     search.value = categories.value = '';
     filter();
   },true);
-  window.addEventListener('pageshow',() => { filter(); update(); });
+  form.addEventListener('portal:restore',() => { filter(); update(); });
+  filter();
   update();
 }
+
+initOrder();
+document.addEventListener('portal:form',initOrder);
+window.addEventListener('pageshow',() => document.querySelector('[data-order]')?.dispatchEvent(new Event('portal:restore')));

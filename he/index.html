@@ -6,68 +6,76 @@
   <meta name="description" content="קטלוג מזון לעסקים, בקשה לפתיחת כרטיס לקוח והזמנות סיטונאיות.">
   <meta name="robots" content="noindex,nofollow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
-  
-  <link rel="icon" href="../static/mark.svg"><link rel="stylesheet" href="../static/style.css">
-  
-  
-<link rel="preload" as="fetch" type="model/gltf-binary" crossorigin href="../static/warehouse.glb?v=704db972974e">
-<link rel="modulepreload" href="../static/warehouse-aa.js?v=704db972974e">
-<link rel="modulepreload" href="../static/vendor/three-r183/three.module.min.js"><link rel="modulepreload" href="../static/vendor/three-r183/three.core.min.js"><link rel="modulepreload" href="../static/vendor/three-r183/loaders/GLTFLoader.js">
-<script type="module" src="../static/warehouse.js?v=704db972974e"></script>
+
+  <link rel="icon" href="../static/mark.svg?v=1add40e43448"><link rel="stylesheet" href="../static/style.css?v=bc392c35693b">
+
+
+
+<script defer src="../static/warehouse-controls.js?v=031bd6591cd4"></script>
 </head>
 <body>
+
 
 <a class="skip" href="#main">דילוג לתוכן</a>
 <header class="mast"><div class="wrap headrow">
   <a class="brand" href="./" aria-label="שוקחה, עמוד הבית" dir="ltr">SHUKHA</a>
   <nav class="island" aria-label="ניווט ראשי">
-    <a href="catalog/">קטלוג</a>
+    <a href="../catalog/he/">קטלוג</a>
     <a href="order/">הזמנה חדשה</a>
     <a href="./#process">איך מצטרפים</a>
   </nav>
-  <div class="utilities"><a class="lang" href="../ar/" lang="ar" hreflang="ar">العربية</a>
+  <div class="utilities">
+  <a class="lang" href="../ar/" lang="ar" hreflang="ar">العربية</a>
   <a class="desk" href="order/">להזמנה</a>
   </div>
 </div></header>
+
 <main id="main" tabindex="-1">
 <section class="warehouse-hero">
   <div class="wrap warehouse-heading">
     <div><h1>אספקת מזון לעסקים</h1>
     <p>אורז, שמנים וקטניות של שוקחה לחנויות, למסעדות ולמטבחים מקצועיים.</p></div>
     <div class="actions">
-      <a class="btn" href="catalog/">לקטלוג הסיטונאי <span aria-hidden="true">←</span></a>
+      <a class="btn" href="../catalog/he/">לקטלוג הסיטונאי <span aria-hidden="true">←</span></a>
       <a class="textlink" href="apply/">פתיחת כרטיס לקוח</a>
     </div>
   </div>
-  <figure class="warehouse-stage">
-    <div class="picking-table" role="img" aria-label="על שולחן הליקוט אריזות שוקחה של אורז יסמין, עדשים, חומוס ושמן תירס">
+  <div class="warehouse-media">
+  <figure class="warehouse-stage" id="warehouse-view" data-module="../static/warehouse.js?v=cbc6689c0a50"
+    aria-label="מחסן שוקחה ושולחן הליקוט">
+    <picture class="warehouse-poster">
+      <source media="(max-width:700px)" srcset="../static/warehouse-mobile.webp?v=5d8918ad7a70">
+      <img src="../static/warehouse-desktop.webp?v=6e730a76834f" fetchpriority="high" width="1440" height="600"
+        alt="אריזות אורז יסמין, קטניות ושמן תירס של שוקחה על שולחן הליקוט במחסן">
+    </picture>
+    <template data-goods><div class="picking-table" aria-hidden="true">
       
+      <picture><source media="(max-width:700px)" srcset="../static/products/hero/7290002954187.webp"><img class="pack pack-rice" src="../static/products/hero/7290002954187.webp" srcset="../static/products/hero/7290002954187.webp 1x, ../static/products/7290002954187.webp 2x" alt="" decoding="async"></picture>
       
-      <picture><source media="(max-width:700px)" srcset="../static/products/hero/7290002954187.webp">
-      <img class="pack pack-rice" src="../static/products/hero/7290002954187.webp" srcset="../static/products/hero/7290002954187.webp 1x, ../static/products/7290002954187.webp 2x" alt="" decoding="async"></picture>
+      <picture><source media="(max-width:700px)" srcset="../static/products/hero/7290006439475.webp"><img class="pack pack-green" src="../static/products/hero/7290006439475.webp" srcset="../static/products/hero/7290006439475.webp 1x, ../static/products/7290006439475.webp 2x" alt="" decoding="async"></picture>
       
+      <picture><source media="(max-width:700px)" srcset="../static/products/hero/7290006439468.webp"><img class="pack pack-red" src="../static/products/hero/7290006439468.webp" srcset="../static/products/hero/7290006439468.webp 1x, ../static/products/7290006439468.webp 2x" alt="" decoding="async"></picture>
       
-      <picture><source media="(max-width:700px)" srcset="../static/products/hero/7290006439475.webp">
-      <img class="pack pack-green" src="../static/products/hero/7290006439475.webp" srcset="../static/products/hero/7290006439475.webp 1x, ../static/products/7290006439475.webp 2x" alt="" decoding="async"></picture>
+      <picture><source media="(max-width:700px)" srcset="../static/products/hero/7290002954026.webp"><img class="pack pack-large-oil" src="../static/products/hero/7290002954026.webp" srcset="../static/products/hero/7290002954026.webp 1x, ../static/products/7290002954026.webp 2x" alt="" decoding="async"></picture>
       
+      <picture><source media="(max-width:700px)" srcset="../static/products/hero/7290006439536.webp"><img class="pack pack-chickpeas" src="../static/products/hero/7290006439536.webp" srcset="../static/products/hero/7290006439536.webp 1x, ../static/products/7290006439536.webp 2x" alt="" decoding="async"></picture>
       
-      <picture><source media="(max-width:700px)" srcset="../static/products/hero/7290006439468.webp">
-      <img class="pack pack-red" src="../static/products/hero/7290006439468.webp" srcset="../static/products/hero/7290006439468.webp 1x, ../static/products/7290006439468.webp 2x" alt="" decoding="async"></picture>
-      
-      
-      <picture><source media="(max-width:700px)" srcset="../static/products/hero/7290002954026.webp">
-      <img class="pack pack-large-oil" src="../static/products/hero/7290002954026.webp" srcset="../static/products/hero/7290002954026.webp 1x, ../static/products/7290002954026.webp 2x" alt="" decoding="async"></picture>
-      
-      
-      <picture><source media="(max-width:700px)" srcset="../static/products/hero/7290006439536.webp">
-      <img class="pack pack-chickpeas" src="../static/products/hero/7290006439536.webp" srcset="../static/products/hero/7290006439536.webp 1x, ../static/products/7290006439536.webp 2x" alt="" decoding="async"></picture>
-      
-      
-      <picture><source media="(max-width:700px)" srcset="../static/products/hero/7290002954040.webp">
-      <img class="pack pack-oil" src="../static/products/hero/7290002954040.webp" srcset="../static/products/hero/7290002954040.webp 1x, ../static/products/7290002954040.webp 2x" alt="" decoding="async"></picture>
-      
-    </div>
+      <picture><source media="(max-width:700px)" srcset="../static/products/hero/7290002954040.webp"><img class="pack pack-oil" src="../static/products/hero/7290002954040.webp" srcset="../static/products/hero/7290002954040.webp 1x, ../static/products/7290002954040.webp 2x" alt="" decoding="async"></picture>
+      </div></template>
   </figure>
+    <button type="button" class="scene-toggle" aria-controls="warehouse-view" aria-pressed="false" hidden
+      data-loading="טוען את המחסן…"
+      data-pause="השהיית הסיור"
+      data-resume="המשך הסיור"
+      data-still="מוצגת תמונת המחסן."
+      data-help="גררו או השתמשו במקשי החצים לשינוי זווית המבט.">סיור בתלת־ממד</button>
+  </div>
+  <div class="wrap warehouse-bar">
+    <nav class="warehouse-categories" aria-label="קטגוריות על שולחן הליקוט">
+      <a href="catalog/grains/">אורז ודגנים</a><a href="catalog/pulses/">קטניות</a><a href="catalog/oils/">שמני מאכל</a>
+    </nav>
+    <span class="scene-status" role="status"></span>
+  </div>
 </section>
 <section class="buyer-guide" id="process">
   <div class="wrap guide-inner">
@@ -78,7 +86,7 @@
       </details>
       <details><summary>איך בוחרים אריזה?</summary>
         <p>בקטלוג מופיעים המשקל או הנפח של כל אריזה. לאחר אישור הכרטיס מזינים את מספר האריזות ובודקים את הסכום לפני השליחה.</p>
-        <nav class="category-links" aria-label="קטגוריות מוצרים"><a href="catalog/grains/">אורז ודגנים</a><a href="catalog/pulses/">קטניות</a><a href="catalog/oils/">שמני מאכל</a><a href="catalog/canned/">שימורים</a></nav>
+        <nav class="category-links" aria-label="קטגוריות מוצרים"><a href="catalog/grains/">אורז ודגנים</a><a href="catalog/pulses/">קטניות</a><a href="catalog/oils/">שמני מאכל</a><a href="catalog/canned/">שימורים</a><a href="catalog/fish/">שימורי דגים</a><a href="catalog/cheese/">גבינות</a><a href="catalog/fruit/">פירות יבשים, ממרחים וסירופים</a><a href="catalog/pantry/">מוצרי מזווה ושונות</a><a href="catalog/foodservice/">שימורים למטבח המוסדי</a><a href="catalog/bulk/">קטניות ודגנים ב־5 ק״ג</a></nav>
       </details>
       <details><summary>מה קורה אם מבקשים אשראי?</summary>
         <p>הנציג מעביר את הבקשה לצוות המוסמך, שמתאם את בדיקת המסמכים והערבויות מול העסק.</p>

@@ -49,7 +49,8 @@ export function warehouseAA(renderer, compact) {
   const depths = gl.getInternalformatParameter(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, gl.SAMPLES) || [];
   // Mobile implementations often report only 4, even when 2 was requested.
   const levels = Array.from(supported).filter(n => n > 1 && n <= 4 && depths.includes(n));
-  const samples = levels.length ? (compact ? Math.min(...levels) : Math.max(...levels)) : 0;
+  const sampleCount = small => levels.length ? (small ? Math.min(...levels) : Math.max(...levels)) : 0;
+  let samples = sampleCount(compact);
   const type = hdr ? THREE.HalfFloatType : THREE.UnsignedByteType;
   const target = new THREE.WebGLRenderTarget(1,1,{type, samples,
     depthTexture:new THREE.DepthTexture(1,1,THREE.UnsignedIntType)});
@@ -87,7 +88,9 @@ export function warehouseAA(renderer, compact) {
   return {
     samples,
     reset() { frame = 0; },
-    resize() {
+    resize(small) {
+      samples = sampleCount(small);
+      target.samples = samples;
       renderer.getDrawingBufferSize(size);
       // A fixed spatial footprint also works on GPUs without multisample targets.
       const scale = samples ? 1 : Math.max(1, Math.min(1.5, 2/renderer.getPixelRatio(),

@@ -3,28 +3,33 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>طلبية جديدة | SHUKHA</title>
-  <meta name="description" content="تصفّحوا كتالوج الجملة واطلبوا فتح حساب تجاري أو جهّزوا طلبية.">
+  <meta name="description" content="تصفّحوا دليل منتجات الجملة واطلبوا فتح حساب تجاري أو جهّزوا طلبية.">
   <meta name="robots" content="noindex,nofollow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
-  
-  <link rel="icon" href="../../static/mark.svg"><link rel="stylesheet" href="../../static/style.css">
-  <link rel="stylesheet" href="../../static/forms.css">
-  <script defer src="../../static/order.js"></script>
+
+  <link rel="icon" href="../../static/mark.svg?v=1add40e43448"><link rel="stylesheet" href="../../static/style.css?v=bc392c35693b">
+<link rel="stylesheet" href="../../static/forms.css?v=5fb37eadedca">
+
+<script defer src="../../static/form-language.js?v=84f668afa202"></script>
+<script defer src="../../static/catalog-search.js?v=db92adc3d34a"></script><script defer src="../../static/order.js?v=31fde0a3f3b3"></script>
 </head>
 <body>
+
 
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <header class="mast"><div class="wrap headrow">
   <a class="brand" href="../" aria-label="شقحة، الصفحة الرئيسية" dir="ltr">SHUKHA</a>
   <nav class="island" aria-label="التصفّح الرئيسي">
-    <a href="../catalog/">الكتالوج</a>
+    <a href="../../catalog/ar/">دليل المنتجات</a>
     <a href="./">طلبية جديدة</a>
     <a href="../#process">كيف ننضمّ</a>
   </nav>
-  <div class="utilities"><a class="lang" href="../../he/order/" lang="he" hreflang="he">עברית</a>
+  <div class="utilities"><a class="mobile-catalog" href="../../catalog/ar/">دليل المنتجات</a>
+  <a class="lang" href="../../he/order/" lang="he" hreflang="he">עברית</a>
   <a class="desk" href="./">إعداد طلبية</a>
   </div>
 </div></header>
+
 <main id="main" tabindex="-1">
 <div class="wrap sheet order-sheet">
   <a class="back" href="../">الرئيسية</a>
@@ -40,30 +45,38 @@
     <section class="order-products" aria-labelledby="items">
       <h2 id="items" tabindex="-1">أصناف الطلبية</h2>
       <div class="order-tools" data-tools hidden>
-        <label for="product-search">البحث باسم الصنف أو الباركود</label>
+        <label for="product-search">البحث بالاسم أو رقم الصنف أو الباركود</label>
         <input id="product-search" type="search" dir="auto" autocomplete="off">
         <label for="product-category">الفئة</label>
-        <select id="product-category"><option value="">كل الأصناف</option><option value="grains">الأرز والحبوب</option><option value="pulses">البقوليات</option><option value="oils">زيوت الطعام</option><option value="canned">المعلّبات</option></select>
+        <select id="product-category"><option value="">كل الأصناف</option><option value="grains">الأرز والحبوب</option><option value="pulses">البقوليات</option><option value="oils">زيوت الطعام</option><option value="canned">المعلّبات</option><option value="fish">الأسماك المعلّبة</option><option value="cheese">الأجبان</option><option value="fruit">الفواكه المجففة والمعاجين والشراب المركّز</option><option value="pantry">مستلزمات المطبخ وأصناف متنوعة</option><option value="foodservice">معلّبات للمطابخ الكبيرة</option><option value="bulk">بقوليات وحبوب بعبوات 5 كغم</option></select>
       </div>
       <p data-empty hidden role="status">لم نعثر على أصناف. جرّبوا اسمًا آخر أو باركودًا.</p>
       <section class="order-group" data-category="grains">
         <h3>الأرز والحبوب</h3>
-        
-        <div class="purchase-row" data-price="5200">
+
+
+        <div class="purchase-row" data-price="5200" data-barcode="7290002954187" data-alternate-name="אורז יסמין מדליה שוקחה">
           <img loading="lazy" src="../../static/products/7290002954187.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>أرز ياسمين شقحة</strong><small>كيس 5 كغم</small><bdi class="sku">7290002954187</bdi></div>
+          <div class="purchase-product"><strong>أرز ياسمين ميدالية شقحة</strong><small>كيس 5 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>5</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1002102</bdi></span>
+  <span>باركود <bdi>7290002954187</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 52.00</bdi><small>للعبوة</small></div>
           <div class="qty-control" dir="ltr">
-            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · أرز ياسمين شقحة · كيس 5 كغم">−</button>
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · أرز ياسمين ميدالية شقحة · كيس 5 كغم">−</button>
             <input id="qty-7290002954187" name="7290002954187" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
-              aria-label="عدد العبوات أرز ياسمين شقحة · كيس 5 كغم" >
-            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · أرز ياسمين شقحة · كيس 5 كغم">+</button>
+              aria-label="عدد العبوات أرز ياسمين ميدالية شقحة · كيس 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · أرز ياسمين ميدالية شقحة · كيس 5 كغم">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1200">
+
+        <div class="purchase-row" data-price="1200" data-barcode="7290002954200" data-alternate-name="אורז יסמין שוקחה">
           <img loading="lazy" src="../../static/products/7290002954200.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>أرز ياسمين شقحة</strong><small>عبوة 1 كغم</small><bdi class="sku">7290002954200</bdi></div>
+          <div class="purchase-product"><strong>أرز ياسمين شقحة</strong><small>عبوة 1 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1002106</bdi></span>
+  <span>باركود <bdi>7290002954200</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 12.00</bdi><small>للعبوة</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · أرز ياسمين شقحة · عبوة 1 كغم">−</button>
@@ -71,11 +84,15 @@
               aria-label="عدد العبوات أرز ياسمين شقحة · عبوة 1 كغم" >
             <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · أرز ياسمين شقحة · عبوة 1 كغم">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1800">
+
+        <div class="purchase-row" data-price="1800" data-barcode="8906000596999" data-alternate-name="אורז בסמטי חום שוקחה">
           <img loading="lazy" src="../../static/products/8906000596999.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>أرز بسمتي بني شقحة</strong><small>عبوة 1 كغم</small><bdi class="sku">8906000596999</bdi></div>
+          <div class="purchase-product"><strong>أرز بسمتي بني شقحة</strong><small>عبوة 1 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>20</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1005113</bdi></span>
+  <span>باركود <bdi>8906000596999</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 18.00</bdi><small>للعبوة</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · أرز بسمتي بني شقحة · عبوة 1 كغم">−</button>
@@ -83,11 +100,15 @@
               aria-label="عدد العبوات أرز بسمتي بني شقحة · عبوة 1 كغم" >
             <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · أرز بسمتي بني شقحة · عبوة 1 كغم">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1000">
+
+        <div class="purchase-row" data-price="1000" data-barcode="7290006439550" data-alternate-name="בורגול דק שוקחה">
           <img loading="lazy" src="../../static/products/7290006439550.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>برغل ناعم شقحة</strong><small>عبوة 1 كغم</small><bdi class="sku">7290006439550</bdi></div>
+          <div class="purchase-product"><strong>برغل ناعم شقحة</strong><small>عبوة 1 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1510125</bdi></span>
+  <span>باركود <bdi>7290006439550</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 10.00</bdi><small>للعبوة</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · برغل ناعم شقحة · عبوة 1 كغم">−</button>
@@ -95,11 +116,15 @@
               aria-label="عدد العبوات برغل ناعم شقحة · عبوة 1 كغم" >
             <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · برغل ناعم شقحة · عبوة 1 كغم">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1000">
+
+        <div class="purchase-row" data-price="1000" data-barcode="7290006439543" data-alternate-name="בורגול עבה שוקחה">
           <img loading="lazy" src="../../static/products/7290006439543.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>برغل خشن شقحة</strong><small>عبوة 1 كغم</small><bdi class="sku">7290006439543</bdi></div>
+          <div class="purchase-product"><strong>برغل خشن شقحة</strong><small>عبوة 1 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1510126</bdi></span>
+  <span>باركود <bdi>7290006439543</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 10.00</bdi><small>للعبوة</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · برغل خشن شقحة · عبوة 1 كغم">−</button>
@@ -107,11 +132,15 @@
               aria-label="عدد العبوات برغل خشن شقحة · عبوة 1 كغم" >
             <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · برغل خشن شقحة · عبوة 1 كغم">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1600">
+
+        <div class="purchase-row" data-price="1600" data-barcode="7290006439598" data-alternate-name="פריקה שוקחה">
           <img loading="lazy" src="../../static/products/7290006439598.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>فريكة شقحة</strong><small>عبوة 800 غرام</small><bdi class="sku">7290006439598</bdi></div>
+          <div class="purchase-product"><strong>فريكة شقحة</strong><small>عبوة 800 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1510131</bdi></span>
+  <span>باركود <bdi>7290006439598</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 16.00</bdi><small>للعبوة</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · فريكة شقحة · عبوة 800 غرام">−</button>
@@ -119,11 +148,15 @@
               aria-label="عدد العبوات فريكة شقحة · عبوة 800 غرام" >
             <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · فريكة شقحة · عبوة 800 غرام">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1400">
+
+        <div class="purchase-row" data-price="1400" data-barcode="7290006439765" data-alternate-name="כוסמת שוקחה">
           <img loading="lazy" src="../../static/products/7290006439765.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>حنطة سوداء شقحة</strong><small>عبوة 1 كغم</small><bdi class="sku">7290006439765</bdi></div>
+          <div class="purchase-product"><strong>حنطة سوداء شقحة</strong><small>عبوة 1 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1510138</bdi></span>
+  <span>باركود <bdi>7290006439765</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 14.00</bdi><small>للعبوة</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · حنطة سوداء شقحة · عبوة 1 كغم">−</button>
@@ -131,23 +164,31 @@
               aria-label="عدد العبوات حنطة سوداء شقحة · عبوة 1 كغم" >
             <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · حنطة سوداء شقحة · عبوة 1 كغم">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="2200">
+
+        <div class="purchase-row" data-price="2200" data-barcode="7290015888110" data-alternate-name="קינואה לבנה שוקחה">
           <img loading="lazy" src="../../static/products/7290015888110.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>كينوا شقحة</strong><small>عبوة 1 كغم</small><bdi class="sku">7290015888110</bdi></div>
+          <div class="purchase-product"><strong>كينوا بيضاء شقحة</strong><small>عبوة 1 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1510139</bdi></span>
+  <span>باركود <bdi>7290015888110</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 22.00</bdi><small>للعبوة</small></div>
           <div class="qty-control" dir="ltr">
-            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · كينوا شقحة · عبوة 1 كغم">−</button>
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · كينوا بيضاء شقحة · عبوة 1 كغم">−</button>
             <input id="qty-7290015888110" name="7290015888110" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
-              aria-label="عدد العبوات كينوا شقحة · عبوة 1 كغم" >
-            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · كينوا شقحة · عبوة 1 كغم">+</button>
+              aria-label="عدد العبوات كينوا بيضاء شقحة · عبوة 1 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · كينوا بيضاء شقحة · عبوة 1 كغم">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1000">
+
+        <div class="purchase-row" data-price="1000" data-barcode="7290015888103" data-alternate-name="גריסי פנינה שוקחה">
           <img loading="lazy" src="../../static/products/7290015888103.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>شعير لؤلؤي شقحة</strong><small>عبوة 1 كغم</small><bdi class="sku">7290015888103</bdi></div>
+          <div class="purchase-product"><strong>شعير لؤلؤي شقحة</strong><small>عبوة 1 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1510122</bdi></span>
+  <span>باركود <bdi>7290015888103</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 10.00</bdi><small>للعبوة</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · شعير لؤلؤي شقحة · عبوة 1 كغم">−</button>
@@ -155,14 +196,482 @@
               aria-label="عدد العبوات شعير لؤلؤي شقحة · عبوة 1 كغم" >
             <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · شعير لؤلؤي شقحة · عبوة 1 كغم">+</button>
           </div>
-          
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954477" data-alternate-name="אורז חצי עגול סנווייט">
+          <img loading="lazy" src="../../static/products/1000102.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>أرز متوسط الحبة صنوايت</strong><small>5 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>6</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1000102</bdi></span>
+  <span>باركود <bdi>7290002954477</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · أرز متوسط الحبة صنوايت · 5 كغم">−</button>
+            <input id="qty-1000102" name="1000102" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات أرز متوسط الحبة صنوايت · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · أرز متوسط الحبة صنوايت · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="9310140006215" data-alternate-name="אורז חצי עגול סנווייט">
+          <img loading="lazy" src="../../static/products/1000107.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>أرز متوسط الحبة صنوايت</strong><small>2 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>9</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1000107</bdi></span>
+  <span>باركود <bdi>9310140006215</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · أرز متوسط الحبة صنوايت · 2 كغم">−</button>
+            <input id="qty-1000107" name="1000107" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات أرز متوسط الحبة صنوايت · 2 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · أرز متوسط الحبة صنوايت · 2 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954460" data-alternate-name="אורז חצי עגול סנווייט">
+          <img loading="lazy" src="../../static/products/1000101.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>أرز متوسط الحبة صنوايت</strong><small>1 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>15</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1000101</bdi></span>
+  <span>باركود <bdi>7290002954460</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · أرز متوسط الحبة صنوايت · 1 كغم">−</button>
+            <input id="qty-1000101" name="1000101" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات أرز متوسط الحبة صنوايت · 1 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · أرز متوسط الحبة صنوايت · 1 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="8410184010504" data-alternate-name="אורז חצי עגול סיגאלה">
+          <img loading="lazy" src="../../static/products/1006104.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>أرز متوسط الحبة سيغالا</strong><small>5 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>3</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1006104</bdi></span>
+  <span>باركود <bdi>8410184010504</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · أرز متوسط الحبة سيغالا · 5 كغم">−</button>
+            <input id="qty-1006104" name="1006104" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات أرز متوسط الحبة سيغالا · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · أرز متوسط الحبة سيغالا · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="8410184010108" data-alternate-name="אורז חצי עגול סיגאלה">
+          <img loading="lazy" src="../../static/products/1006101.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>أرز متوسط الحبة سيغالا</strong><small>1 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1006101</bdi></span>
+  <span>باركود <bdi>8410184010108</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · أرز متوسط الحبة سيغالا · 1 كغم">−</button>
+            <input id="qty-1006101" name="1006101" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات أرز متوسط الحبة سيغالا · 1 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · أرز متوسط الحبة سيغالا · 1 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954484" data-alternate-name="אורז חצי עגול סנווייט">
+          <img loading="lazy" src="../../static/products/1000103.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>أرز متوسط الحبة صنوايت</strong><small>10 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>1</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1000103</bdi></span>
+  <span>باركود <bdi>7290002954484</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · أرز متوسط الحبة صنوايت · 10 كغم">−</button>
+            <input id="qty-1000103" name="1000103" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات أرز متوسط الحبة صنوايت · 10 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · أرز متوسط الحبة صنوايت · 10 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888417" data-alternate-name="אורז חצי עגול סיגאלה">
+          <img loading="lazy" src="../../static/products/1006201.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>أرز متوسط الحبة سيغالا</strong><small>25 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>1</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1006201</bdi></span>
+  <span>باركود <bdi>7290015888417</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · أرز متوسط الحبة سيغالا · 25 كغم">−</button>
+            <input id="qty-1006201" name="1006201" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات أرز متوسط الحبة سيغالا · 25 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · أرز متوسط الحبة سيغالا · 25 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="9310140006239" data-alternate-name="אורז חצי עגול סנווייט">
+          <img loading="lazy" src="../../static/products/1000201.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>أرز متوسط الحبة صنوايت</strong><small>25 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>1</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1000201</bdi></span>
+  <span>باركود <bdi>9310140006239</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · أرز متوسط الحبة صنوايت · 25 كغم">−</button>
+            <input id="qty-1000201" name="1000201" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات أرز متوسط الحبة صنوايت · 25 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · أرز متوسط الحبة صنوايت · 25 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954163" data-alternate-name="אורז עגול ברבור שוקחה">
+          <img loading="lazy" src="../../static/products/1009102.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>أرز مستدير الحبة بجعة شقحة</strong><small>5 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>4</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1009102</bdi></span>
+  <span>باركود <bdi>7290002954163</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · أرز مستدير الحبة بجعة شقحة · 5 كغم">−</button>
+            <input id="qty-1009102" name="1009102" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات أرز مستدير الحبة بجعة شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · أرز مستدير الحبة بجعة شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954156" data-alternate-name="אורז עגול ברבור שוקחה">
+          <img loading="lazy" src="../../static/products/1009104.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>أرز مستدير الحبة بجعة شقحة</strong><small>1 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1009104</bdi></span>
+  <span>باركود <bdi>7290002954156</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · أرز مستدير الحبة بجعة شقحة · 1 كغم">−</button>
+            <input id="qty-1009104" name="1009104" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات أرز مستدير الحبة بجعة شقحة · 1 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · أرز مستدير الحبة بجعة شقحة · 1 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954200" data-alternate-name="אורז יסמין שוקחה באריזה אדומה">
+          <img loading="lazy" src="../../static/products/1002101.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>أرز ياسمين شقحة بالعبوة الحمراء</strong><small>1 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1002101</bdi></span>
+  <span>باركود <bdi>7290002954200</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · أرز ياسمين شقحة بالعبوة الحمراء · 1 كغم">−</button>
+            <input id="qty-1002101" name="1002101" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات أرز ياسمين شقحة بالعبوة الحمراء · 1 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · أرز ياسمين شقحة بالعبوة الحمراء · 1 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954620" data-alternate-name="אורז פלא ASFAR">
+          <img loading="lazy" src="../../static/products/1004102.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>أرز أصفر مسلوق جزئيًا ASFAR</strong><small>5 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>5</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1004102</bdi></span>
+  <span>باركود <bdi>7290002954620</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · أرز أصفر مسلوق جزئيًا ASFAR · 5 كغم">−</button>
+            <input id="qty-1004102" name="1004102" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات أرز أصفر مسلوق جزئيًا ASFAR · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · أرز أصفر مسلوق جزئيًا ASFAR · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439376" data-alternate-name="אורז פרסי ברבור שוקחה">
+          <img loading="lazy" src="../../static/products/1009107.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>أرز فارسي بجعة شقحة</strong><small>1 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1009107</bdi></span>
+  <span>باركود <bdi>7290006439376</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · أرز فارسي بجعة شقحة · 1 كغم">−</button>
+            <input id="qty-1009107" name="1009107" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات أرز فارسي بجعة شقحة · 1 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · أرز فارسي بجعة شقحة · 1 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439390" data-alternate-name="אורז יסמין ברבור שוקחה">
+          <img loading="lazy" src="../../static/products/1009105.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>أرز ياسمين بجعة شقحة</strong><small>1 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1009105</bdi></span>
+  <span>باركود <bdi>7290006439390</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · أرز ياسمين بجعة شقحة · 1 كغم">−</button>
+            <input id="qty-1009105" name="1009105" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات أرز ياسمين بجعة شقحة · 1 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · أرز ياسمين بجعة شقحة · 1 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954316" data-alternate-name="אורז כוכבים">
+          <img loading="lazy" src="../../static/products/1003201.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>أرز النجوم</strong><small>25 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>1</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1003201</bdi></span>
+  <span>باركود <bdi>7290002954316</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · أرز النجوم · 25 كغم">−</button>
+            <input id="qty-1003201" name="1003201" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات أرز النجوم · 25 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · أرز النجوم · 25 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954217" data-alternate-name="אורז יסמין מדליה שוקחה">
+          <img loading="lazy" src="../../static/products/1002201.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>أرز ياسمين ميدالية شقحة</strong><small>25 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>1</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1002201</bdi></span>
+  <span>باركود <bdi>7290002954217</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · أرز ياسمين ميدالية شقحة · 25 كغم">−</button>
+            <input id="qty-1002201" name="1002201" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات أرز ياسمين ميدالية شقحة · 25 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · أرز ياسمين ميدالية شقحة · 25 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888431" data-alternate-name="אורז פלא ASFAR">
+          <img loading="lazy" src="../../static/products/1004201.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>أرز أصفر مسلوق جزئيًا ASFAR</strong><small>25 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>1</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1004201</bdi></span>
+  <span>باركود <bdi>7290015888431</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · أرز أصفر مسلوق جزئيًا ASFAR · 25 كغم">−</button>
+            <input id="qty-1004201" name="1004201" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات أرز أصفر مسلوق جزئيًا ASFAR · 25 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · أرز أصفر مسلوق جزئيًا ASFAR · 25 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888028" data-alternate-name="אורז בסמטי ריהן">
+          <img loading="lazy" src="../../static/products/1005117.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>أرز بسمتي ريحان</strong><small>1 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>20</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1005117</bdi></span>
+  <span>باركود <bdi>7290015888028</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · أرز بسمتي ريحان · 1 كغم">−</button>
+            <input id="qty-1005117" name="1005117" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات أرز بسمتي ريحان · 1 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · أرز بسمتي ريحان · 1 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439451" data-alternate-name="אורז בסמטי גולדן">
+          <img loading="lazy" src="../../static/products/1005111.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>أرز بسمتي غولدن</strong><small>5 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>4</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1005111</bdi></span>
+  <span>باركود <bdi>7290006439451</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · أرز بسمتي غولدن · 5 كغم">−</button>
+            <input id="qty-1005111" name="1005111" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات أرز بسمتي غولدن · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · أرز بسمتي غولدن · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439444" data-alternate-name="אורז בסמטי גולדן">
+          <img loading="lazy" src="../../static/products/1005110.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>أرز بسمتي غولدن</strong><small>1 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>20</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1005110</bdi></span>
+  <span>باركود <bdi>7290006439444</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · أرز بسمتي غولدن · 1 كغم">−</button>
+            <input id="qty-1005110" name="1005110" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات أرز بسمتي غولدن · 1 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · أرز بسمتي غولدن · 1 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290008969017" data-alternate-name="אורז בסמטי רוזאנה בצנצנת">
+          <img loading="lazy" src="../../static/products/1005107.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>أرز بسمتي روزانا في مرطبان</strong><small>5 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>4</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1005107</bdi></span>
+  <span>باركود <bdi>7290008969017</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · أرز بسمتي روزانا في مرطبان · 5 كغم">−</button>
+            <input id="qty-1005107" name="1005107" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات أرز بسمتي روزانا في مرطبان · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · أرز بسمتي روزانا في مرطبان · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290008969000" data-alternate-name="אורז בסמטי רוזאנה בצנצנת">
+          <img loading="lazy" src="../../static/products/1005106.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>أرز بسمتي روزانا في مرطبان</strong><small>2 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>10</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1005106</bdi></span>
+  <span>باركود <bdi>7290008969000</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · أرز بسمتي روزانا في مرطبان · 2 كغم">−</button>
+            <input id="qty-1005106" name="1005106" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات أرز بسمتي روزانا في مرطبان · 2 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · أرز بسمتي روزانا في مرطبان · 2 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888042" data-alternate-name="אורז בסמטי ריהן">
+          <img loading="lazy" src="../../static/products/1005118.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>أرز بسمتي ريحان</strong><small>5 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>4</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1005118</bdi></span>
+  <span>باركود <bdi>7290015888042</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · أرز بسمتي ريحان · 5 كغم">−</button>
+            <input id="qty-1005118" name="1005118" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات أرز بسمتي ريحان · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · أرز بسمتي ريحان · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="183837123408" data-alternate-name="אורז בסמטי אוצרות הודו">
+          <img loading="lazy" src="../../static/products/1005120.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>أرز بسمتي كنوز الهند</strong><small>5 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>4</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1005120</bdi></span>
+  <span>باركود <bdi>183837123408</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · أرز بسمتي كنوز الهند · 5 كغم">−</button>
+            <input id="qty-1005120" name="1005120" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات أرز بسمتي كنوز الهند · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · أرز بسمتي كنوز الهند · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439574" data-alternate-name="בורגול גס שוקחה">
+          <img loading="lazy" src="../../static/products/1510141.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>برغل خشن جدًا شقحة</strong><small>1 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1510141</bdi></span>
+  <span>باركود <bdi>7290006439574</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · برغل خشن جدًا شقحة · 1 كغم">−</button>
+            <input id="qty-1510141" name="1510141" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات برغل خشن جدًا شقحة · 1 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · برغل خشن جدًا شقحة · 1 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439697" data-alternate-name="חיטה שוקחה">
+          <img loading="lazy" src="../../static/products/1510121.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>قمح شقحة</strong><small>1 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1510121</bdi></span>
+  <span>باركود <bdi>7290006439697</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · قمح شقحة · 1 كغم">−</button>
+            <input id="qty-1510121" name="1510121" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات قمح شقحة · 1 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · قمح شقحة · 1 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954958" data-alternate-name="שיבולת שועל עבה">
+          <img loading="lazy" src="../../static/products/1510143.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>رقائق شوفان سميكة</strong><small>500 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1510143</bdi></span>
+  <span>باركود <bdi>7290002954958</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · رقائق شوفان سميكة · 500 غرام">−</button>
+            <input id="qty-1510143" name="1510143" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات رقائق شوفان سميكة · 500 غرام" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · رقائق شوفان سميكة · 500 غرام">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439680" data-alternate-name="גריסים שוקחה">
+          <img loading="lazy" src="../../static/products/1510137.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>شعير مقشور شقحة</strong><small>1 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1510137</bdi></span>
+  <span>باركود <bdi>7290006439680</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · شعير مقشور شقحة · 1 كغم">−</button>
+            <input id="qty-1510137" name="1510137" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات شعير مقشور شقحة · 1 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · شعير مقشور شقحة · 1 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439499" data-alternate-name="פופקורן שוקחה">
+          <img loading="lazy" src="../../static/products/1510130.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>ذرة فشار شقحة</strong><small>1 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1510130</bdi></span>
+  <span>باركود <bdi>7290006439499</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · ذرة فشار شقحة · 1 كغم">−</button>
+            <input id="qty-1510130" name="1510130" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات ذرة فشار شقحة · 1 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · ذرة فشار شقحة · 1 كغم">+</button>
+          </div>
+
         </div>
       </section><section class="order-group" data-category="pulses">
         <h3>البقوليات</h3>
-        
-        <div class="purchase-row" data-price="1200">
+
+
+        <div class="purchase-row" data-price="1200" data-barcode="7290006439475" data-alternate-name="עדשים ירוקות שוקחה">
           <img loading="lazy" src="../../static/products/7290006439475.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>عدس أخضر شقحة</strong><small>عبوة 1 كغم</small><bdi class="sku">7290006439475</bdi></div>
+          <div class="purchase-product"><strong>عدس أخضر شقحة</strong><small>عبوة 1 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1510128</bdi></span>
+  <span>باركود <bdi>7290006439475</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 12.00</bdi><small>للعبوة</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · عدس أخضر شقحة · عبوة 1 كغم">−</button>
@@ -170,11 +679,15 @@
               aria-label="عدد العبوات عدس أخضر شقحة · عبوة 1 كغم" >
             <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · عدس أخضر شقحة · عبوة 1 كغم">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1200">
+
+        <div class="purchase-row" data-price="1200" data-barcode="7290006439468" data-alternate-name="עדשים אדומות שוקחה">
           <img loading="lazy" src="../../static/products/7290006439468.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>عدس أحمر شقحة</strong><small>عبوة 1 كغم</small><bdi class="sku">7290006439468</bdi></div>
+          <div class="purchase-product"><strong>عدس أحمر شقحة</strong><small>عبوة 1 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1510129</bdi></span>
+  <span>باركود <bdi>7290006439468</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 12.00</bdi><small>للعبوة</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · عدس أحمر شقحة · عبوة 1 كغم">−</button>
@@ -182,11 +695,15 @@
               aria-label="عدد العبوات عدس أحمر شقحة · عبوة 1 كغم" >
             <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · عدس أحمر شقحة · عبوة 1 كغم">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1400">
+
+        <div class="purchase-row" data-price="1400" data-barcode="7290006439536" data-alternate-name="חומוס שוקחה">
           <img loading="lazy" src="../../static/products/7290006439536.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>حمّص شقحة</strong><small>عبوة 1 كغم</small><bdi class="sku">7290006439536</bdi></div>
+          <div class="purchase-product"><strong>حمّص شقحة</strong><small>عبوة 1 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1510124</bdi></span>
+  <span>باركود <bdi>7290006439536</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 14.00</bdi><small>للعبوة</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · حمّص شقحة · عبوة 1 كغم">−</button>
@@ -194,11 +711,15 @@
               aria-label="عدد العبوات حمّص شقحة · عبوة 1 كغم" >
             <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · حمّص شقحة · عبوة 1 كغم">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1600">
+
+        <div class="purchase-row" data-price="1600" data-barcode="7290002954736" data-alternate-name="עדשים שחורות שוקחה">
           <img loading="lazy" src="../../static/products/7290002954736.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>عدس أسود شقحة</strong><small>عبوة 1 كغم</small><bdi class="sku">7290002954736</bdi></div>
+          <div class="purchase-product"><strong>عدس أسود شقحة</strong><small>عبوة 1 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1510134</bdi></span>
+  <span>باركود <bdi>7290002954736</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 16.00</bdi><small>للعبوة</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · عدس أسود شقحة · عبوة 1 كغم">−</button>
@@ -206,11 +727,15 @@
               aria-label="عدد العبوات عدس أسود شقحة · عبوة 1 كغم" >
             <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · عدس أسود شقحة · عبوة 1 كغم">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1400">
+
+        <div class="purchase-row" data-price="1400" data-barcode="7290006439482" data-alternate-name="שעועית לבנה שוקחה">
           <img loading="lazy" src="../../static/products/7290006439482.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>فاصولياء بيضاء شقحة</strong><small>عبوة 1 كغم</small><bdi class="sku">7290006439482</bdi></div>
+          <div class="purchase-product"><strong>فاصولياء بيضاء شقحة</strong><small>عبوة 1 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1510127</bdi></span>
+  <span>باركود <bdi>7290006439482</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 14.00</bdi><small>للعبوة</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · فاصولياء بيضاء شقحة · عبوة 1 كغم">−</button>
@@ -218,11 +743,15 @@
               aria-label="عدد العبوات فاصولياء بيضاء شقحة · عبوة 1 كغم" >
             <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · فاصولياء بيضاء شقحة · عبوة 1 كغم">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1500">
+
+        <div class="purchase-row" data-price="1500" data-barcode="7290006439710" data-alternate-name="שעועית אדומה שוקחה">
           <img loading="lazy" src="../../static/products/7290006439710.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>فاصولياء حمراء شقحة</strong><small>عبوة 1 كغم</small><bdi class="sku">7290006439710</bdi></div>
+          <div class="purchase-product"><strong>فاصولياء حمراء شقحة</strong><small>عبوة 1 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1510140</bdi></span>
+  <span>باركود <bdi>7290006439710</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 15.00</bdi><small>للعبوة</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · فاصولياء حمراء شقحة · عبوة 1 كغم">−</button>
@@ -230,11 +759,15 @@
               aria-label="عدد العبوات فاصولياء حمراء شقحة · عبوة 1 كغم" >
             <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · فاصولياء حمراء شقحة · عبوة 1 كغم">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1200">
+
+        <div class="purchase-row" data-price="1200" data-barcode="7290006439529" data-alternate-name="פול קטן שוקחה">
           <img loading="lazy" src="../../static/products/7290006439529.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>فول صغير شقحة</strong><small>عبوة 1 كغم</small><bdi class="sku">7290006439529</bdi></div>
+          <div class="purchase-product"><strong>فول صغير شقحة</strong><small>عبوة 1 كغم</small><small class="package-ids">
+
+  <span>باركود <bdi>7290006439529</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 12.00</bdi><small>للعبوة</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · فول صغير شقحة · عبوة 1 كغم">−</button>
@@ -242,11 +775,15 @@
               aria-label="عدد العبوات فول صغير شقحة · عبوة 1 كغم" >
             <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · فول صغير شقحة · عبوة 1 كغم">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1400">
+
+        <div class="purchase-row" data-price="1400" data-barcode="7290006439581" data-alternate-name="תורמוס מתוק שוקחה">
           <img loading="lazy" src="../../static/products/7290006439581.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>ترمس حلو شقحة</strong><small>عبوة 1 كغم</small><bdi class="sku">7290006439581</bdi></div>
+          <div class="purchase-product"><strong>ترمس حلو شقحة</strong><small>عبوة 1 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1510132</bdi></span>
+  <span>باركود <bdi>7290006439581</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 14.00</bdi><small>للعبوة</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · ترمس حلو شقحة · عبوة 1 كغم">−</button>
@@ -254,11 +791,15 @@
               aria-label="عدد العبوات ترمس حلو شقحة · عبوة 1 كغم" >
             <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · ترمس حلو شقحة · عبوة 1 كغم">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1000">
+
+        <div class="purchase-row" data-price="1000" data-barcode="7290006439703" data-alternate-name="אפונה חצאים שוקחה">
           <img loading="lazy" src="../../static/products/7290006439703.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>بازلاء مجروشة شقحة</strong><small>عبوة 1 كغم</small><bdi class="sku">7290006439703</bdi></div>
+          <div class="purchase-product"><strong>بازلاء مجروشة شقحة</strong><small>عبوة 1 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1510136</bdi></span>
+  <span>باركود <bdi>7290006439703</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 10.00</bdi><small>للعبوة</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · بازلاء مجروشة شقحة · عبوة 1 كغم">−</button>
@@ -266,14 +807,50 @@
               aria-label="عدد العبوات بازلاء مجروشة شقحة · عبوة 1 كغم" >
             <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · بازلاء مجروشة شقحة · عبوة 1 كغم">+</button>
           </div>
-          
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888325" data-alternate-name="חומוס ענק שוקחה">
+          <img loading="lazy" src="../../static/products/1510118.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>حمّص عملاق شقحة</strong><small>1 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1510118</bdi></span>
+  <span>باركود <bdi>7290015888325</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · حمّص عملاق شقحة · 1 كغم">−</button>
+            <input id="qty-1510118" name="1510118" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات حمّص عملاق شقحة · 1 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · حمّص عملاق شقحة · 1 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439512" data-alternate-name="פול גדול שוקחה">
+          <img loading="lazy" src="../../static/products/1510133.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>فول كبير شقحة</strong><small>750 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1510133</bdi></span>
+  <span>باركود <bdi>7290006439512</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · فول كبير شقحة · 750 غرام">−</button>
+            <input id="qty-1510133" name="1510133" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات فول كبير شقحة · 750 غرام" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · فول كبير شقحة · 750 غرام">+</button>
+          </div>
+
         </div>
       </section><section class="order-group" data-category="oils">
         <h3>زيوت الطعام</h3>
-        
-        <div class="purchase-row" data-price="1200">
+
+
+        <div class="purchase-row" data-price="1200" data-barcode="7290002954040" data-alternate-name="שמן תירס שוקחה">
           <img loading="lazy" src="../../static/products/7290002954040.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>زيت ذرة شقحة</strong><small>عبوة 1 لتر</small><bdi class="sku">7290002954040</bdi></div>
+          <div class="purchase-product"><strong>زيت ذرة شقحة</strong><small>عبوة 1 لتر</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1202106</bdi></span>
+  <span>باركود <bdi>7290002954040</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 12.00</bdi><small>للعبوة</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · زيت ذرة شقحة · عبوة 1 لتر">−</button>
@@ -281,11 +858,15 @@
               aria-label="عدد العبوات زيت ذرة شقحة · عبوة 1 لتر" >
             <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · زيت ذرة شقحة · عبوة 1 لتر">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="3200">
+
+        <div class="purchase-row" data-price="3200" data-barcode="7290002954026" data-alternate-name="שמן תירס שוקחה">
           <img loading="lazy" src="../../static/products/7290002954026.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>زيت ذرة شقحة</strong><small>عبوة 3 لترات</small><bdi class="sku">7290002954026</bdi></div>
+          <div class="purchase-product"><strong>زيت ذرة شقحة</strong><small>عبوة 3 لترات</small><small class="case-size">عدد العبوات في الكرتون · <bdi>6</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1202103</bdi></span>
+  <span>باركود <bdi>7290002954026</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 32.00</bdi><small>للعبوة</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · زيت ذرة شقحة · عبوة 3 لترات">−</button>
@@ -293,11 +874,15 @@
               aria-label="عدد العبوات زيت ذرة شقحة · عبوة 3 لترات" >
             <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · زيت ذرة شقحة · عبوة 3 لترات">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="2200">
+
+        <div class="purchase-row" data-price="2200" data-barcode="7290015888004" data-alternate-name="שמן תירס שוקחה">
           <img loading="lazy" src="../../static/products/7290015888004.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>زيت ذرة شقحة</strong><small>عبوة 2 لتر</small><bdi class="sku">7290015888004</bdi></div>
+          <div class="purchase-product"><strong>زيت ذرة شقحة</strong><small>عبوة 2 لتر</small><small class="case-size">عدد العبوات في الكرتون · <bdi>6</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1202102</bdi></span>
+  <span>باركود <bdi>7290015888004</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 22.00</bdi><small>للعبوة</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · زيت ذرة شقحة · عبوة 2 لتر">−</button>
@@ -305,11 +890,15 @@
               aria-label="عدد العبوات زيت ذرة شقحة · عبوة 2 لتر" >
             <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · زيت ذرة شقحة · عبوة 2 لتر">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="5000">
+
+        <div class="purchase-row" data-price="5000" data-barcode="7290002954095" data-alternate-name="שמן תירס שוקחה">
           <img loading="lazy" src="../../static/products/7290002954095.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>زيت ذرة شقحة</strong><small>عبوة 5 لترات</small><bdi class="sku">7290002954095</bdi></div>
+          <div class="purchase-product"><strong>زيت ذرة شقحة</strong><small>عبوة 5 لترات</small><small class="case-size">عدد العبوات في الكرتون · <bdi>4</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1202104</bdi></span>
+  <span>باركود <bdi>7290002954095</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 50.00</bdi><small>للعبوة</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · زيت ذرة شقحة · عبوة 5 لترات">−</button>
@@ -317,14 +906,178 @@
               aria-label="عدد العبوات زيت ذرة شقحة · عبوة 5 لترات" >
             <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · زيت ذرة شقحة · عبوة 5 لترات">+</button>
           </div>
-          
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439048" data-alternate-name="שמן קנולה שוקחה">
+          <img loading="lazy" src="../../static/products/1203111.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>زيت كانولا شقحة</strong><small>3 لتر</small><small class="case-size">عدد العبوات في الكرتون · <bdi>6</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1203111</bdi></span>
+  <span>باركود <bdi>7290006439048</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · زيت كانولا شقحة · 3 لتر">−</button>
+            <input id="qty-1203111" name="1203111" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات زيت كانولا شقحة · 3 لتر" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · زيت كانولا شقحة · 3 لتر">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439031" data-alternate-name="שמן קנולה שוקחה">
+          <img loading="lazy" src="../../static/products/1203104.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>زيت كانولا شقحة</strong><small>1 لتر</small><small class="case-size">عدد العبوات في الكرتون · <bdi>15</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1203104</bdi></span>
+  <span>باركود <bdi>7290006439031</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · زيت كانولا شقحة · 1 لتر">−</button>
+            <input id="qty-1203104" name="1203104" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات زيت كانولا شقحة · 1 لتر" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · زيت كانولا شقحة · 1 لتر">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888301" data-alternate-name="שמן חמניות שוקחה">
+          <img loading="lazy" src="../../static/products/1201103.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>زيت دوّار الشمس شقحة</strong><small>3 لتر</small><small class="case-size">عدد العبوات في الكرتون · <bdi>6</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1201103</bdi></span>
+  <span>باركود <bdi>7290015888301</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · زيت دوّار الشمس شقحة · 3 لتر">−</button>
+            <input id="qty-1201103" name="1201103" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات زيت دوّار الشمس شقحة · 3 لتر" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · زيت دوّار الشمس شقحة · 3 لتر">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888202" data-alternate-name="שמן חמניות שוקחה">
+          <img loading="lazy" src="../../static/products/1201105.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>زيت دوّار الشمس شقحة</strong><small>2 لتر</small><small class="case-size">عدد العبوات في الكرتون · <bdi>6</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1201105</bdi></span>
+  <span>باركود <bdi>7290015888202</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · زيت دوّار الشمس شقحة · 2 لتر">−</button>
+            <input id="qty-1201105" name="1201105" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات زيت دوّار الشمس شقحة · 2 لتر" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · زيت دوّار الشمس شقحة · 2 لتر">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888196" data-alternate-name="שמן חמניות שוקחה">
+          <img loading="lazy" src="../../static/products/1201101.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>زيت دوّار الشمس شقحة</strong><small>1 لتر</small><small class="case-size">عدد العبوات في الكرتون · <bdi>15</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1201101</bdi></span>
+  <span>باركود <bdi>7290015888196</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · زيت دوّار الشمس شقحة · 1 لتر">−</button>
+            <input id="qty-1201101" name="1201101" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات زيت دوّار الشمس شقحة · 1 لتر" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · زيت دوّار الشمس شقحة · 1 لتر">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954552" data-alternate-name="שמן סויה שוקחה">
+          <img loading="lazy" src="../../static/products/1200104.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>زيت صويا شقحة</strong><small>3 لتر</small><small class="case-size">عدد العبوات في الكرتون · <bdi>6</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1200104</bdi></span>
+  <span>باركود <bdi>7290002954552</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · زيت صويا شقحة · 3 لتر">−</button>
+            <input id="qty-1200104" name="1200104" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات زيت صويا شقحة · 3 لتر" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · زيت صويا شقحة · 3 لتر">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888479" data-alternate-name="שמן סויה שוקחה">
+          <img loading="lazy" src="../../static/products/1200101.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>زيت صويا شقحة</strong><small>2.5 لتر</small><small class="case-size">عدد العبوات في الكرتون · <bdi>6</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1200101</bdi></span>
+  <span>باركود <bdi>7290015888479</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · زيت صويا شقحة · 2.5 لتر">−</button>
+            <input id="qty-1200101" name="1200101" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات زيت صويا شقحة · 2.5 لتر" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · زيت صويا شقحة · 2.5 لتر">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888219" data-alternate-name="שמן חמניות שוקחה">
+          <img loading="lazy" src="../../static/products/1201104.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>زيت دوّار الشمس شقحة</strong><small>5 لتر</small><small class="case-size">عدد العبوات في الكرتون · <bdi>3</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1201104</bdi></span>
+  <span>باركود <bdi>7290015888219</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · زيت دوّار الشمس شقحة · 5 لتر">−</button>
+            <input id="qty-1201104" name="1201104" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات زيت دوّار الشمس شقحة · 5 لتر" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · زيت دوّار الشمس شقحة · 5 لتر">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954354" data-alternate-name="שמן דקל לא מוקשה">
+          <img loading="lazy" src="../../static/products/2302107.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>زيت نخيل غير مهدرج</strong><small>1 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2302107</bdi></span>
+  <span>باركود <bdi>7290002954354</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · زيت نخيل غير مهدرج · 1 كغم">−</button>
+            <input id="qty-2302107" name="2302107" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات زيت نخيل غير مهدرج · 1 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · زيت نخيل غير مهدرج · 1 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888516" data-alternate-name="שמן סויה שוקחה">
+          <img loading="lazy" src="../../static/products/1200103.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>زيت صويا شقحة</strong><small>5 لتر</small><small class="case-size">عدد العبوات في الكرتون · <bdi>4</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1200103</bdi></span>
+  <span>باركود <bdi>7290015888516</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · زيت صويا شقحة · 5 لتر">−</button>
+            <input id="qty-1200103" name="1200103" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات زيت صويا شقحة · 5 لتر" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · زيت صويا شقحة · 5 لتر">+</button>
+          </div>
+
         </div>
       </section><section class="order-group" data-category="canned">
         <h3>المعلّبات</h3>
-        
-        <div class="purchase-row" data-price="600">
+
+
+        <div class="purchase-row" data-price="600" data-barcode="7290015888387" data-alternate-name="פול מצרי שוקחה">
           <img loading="lazy" src="../../static/products/7290015888387.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>فول مدمّس شقحة</strong><small>علبة 400 غرام</small><bdi class="sku">7290015888387</bdi></div>
+          <div class="purchase-product"><strong>فول مدمّس شقحة</strong><small>علبة 400 غرام</small><small class="package-ids">
+
+  <span>باركود <bdi>7290015888387</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 6.00</bdi><small>للعبوة</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · فول مدمّس شقحة · علبة 400 غرام">−</button>
@@ -332,11 +1085,15 @@
               aria-label="عدد العبوات فول مدمّس شقحة · علبة 400 غرام" >
             <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · فول مدمّس شقحة · علبة 400 غرام">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="650">
+
+        <div class="purchase-row" data-price="650" data-barcode="7290015888394" data-alternate-name="פול מצרי חריף שוקחה">
           <img loading="lazy" src="../../static/products/7290015888394.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>فول مدمّس حار شقحة</strong><small>علبة 400 غرام</small><bdi class="sku">7290015888394</bdi></div>
+          <div class="purchase-product"><strong>فول مدمّس حار شقحة</strong><small>علبة 400 غرام</small><small class="package-ids">
+
+  <span>باركود <bdi>7290015888394</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 6.50</bdi><small>للعبوة</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · فول مدمّس حار شقحة · علبة 400 غرام">−</button>
@@ -344,23 +1101,31 @@
               aria-label="عدد العبوات فول مدمّس حار شقحة · علبة 400 غرام" >
             <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · فول مدمّس حار شقحة · علبة 400 غرام">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1200">
+
+        <div class="purchase-row" data-price="1200" data-barcode="7290008969840" data-alternate-name="אננס שוקחה בפרוסות שלמות">
           <img loading="lazy" src="../../static/products/7290008969840.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>شرائح أناناس شقحة</strong><small>علبة 800 غرام</small><bdi class="sku">7290008969840</bdi></div>
+          <div class="purchase-product"><strong>شرائح أناناس كاملة شقحة</strong><small>علبة 800 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1904154</bdi></span>
+  <span>باركود <bdi>7290008969840</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 12.00</bdi><small>للعبوة</small></div>
           <div class="qty-control" dir="ltr">
-            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · شرائح أناناس شقحة · علبة 800 غرام">−</button>
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · شرائح أناناس كاملة شقحة · علبة 800 غرام">−</button>
             <input id="qty-7290008969840" name="7290008969840" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
-              aria-label="عدد العبوات شرائح أناناس شقحة · علبة 800 غرام" >
-            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · شرائح أناناس شقحة · علبة 800 غرام">+</button>
+              aria-label="عدد العبوات شرائح أناناس كاملة شقحة · علبة 800 غرام" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · شرائح أناناس كاملة شقحة · علبة 800 غرام">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1200">
+
+        <div class="purchase-row" data-price="1200" data-barcode="7290015888158" data-alternate-name="קוקטייל פירות שוקחה">
           <img loading="lazy" src="../../static/products/7290015888158.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>كوكتيل فواكه شقحة</strong><small>علبة 800 غرام</small><bdi class="sku">7290015888158</bdi></div>
+          <div class="purchase-product"><strong>كوكتيل فواكه شقحة</strong><small>علبة 800 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1904152</bdi></span>
+  <span>باركود <bdi>7290015888158</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 12.00</bdi><small>للعبوة</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · كوكتيل فواكه شقحة · علبة 800 غرام">−</button>
@@ -368,7 +1133,1369 @@
               aria-label="عدد العبوات كوكتيل فواكه شقحة · علبة 800 غرام" >
             <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · كوكتيل فواكه شقحة · علبة 800 غرام">+</button>
           </div>
-          
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439185" data-alternate-name="אננס חתוך שוקחה">
+          <img loading="lazy" src="../../static/products/1904142.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>قطع أناناس شقحة</strong><small>565 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>24</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1904142</bdi></span>
+  <span>باركود <bdi>7290006439185</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · قطع أناناس شقحة · 565 غرام">−</button>
+            <input id="qty-1904142" name="1904142" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات قطع أناناس شقحة · 565 غرام" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · قطع أناناس شقحة · 565 غرام">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290008969208" data-alternate-name="אננס חתוך שוקחה">
+          <img loading="lazy" src="../../static/products/1904157.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>قطع أناناس شقحة</strong><small>800 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1904157</bdi></span>
+  <span>باركود <bdi>7290008969208</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · قطع أناناس شقحة · 800 غرام">−</button>
+            <input id="qty-1904157" name="1904157" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات قطع أناناس شقحة · 800 غرام" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · قطع أناناس شقحة · 800 غرام">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="38900014278" data-alternate-name="חתיכות אננס Dole">
+          <img loading="lazy" src="../../static/products/2401142.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>قطع أناناس دول</strong><small>عبوة 3 × 227 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>8</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2401142</bdi></span>
+  <span>باركود <bdi>38900014278</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · قطع أناناس دول · عبوة 3 × 227 غرام">−</button>
+            <input id="qty-2401142" name="2401142" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات قطع أناناس دول · عبوة 3 × 227 غرام" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · قطع أناناس دول · عبوة 3 × 227 غرام">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="38900770204" data-alternate-name="קוקטייל פירות Dole">
+          <img loading="lazy" src="../../static/products/2401146.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>كوكتيل فواكه دول</strong><small>عبوة 3 × 227 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>8</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2401146</bdi></span>
+  <span>باركود <bdi>38900770204</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · كوكتيل فواكه دول · عبوة 3 × 227 غرام">−</button>
+            <input id="qty-2401146" name="2401146" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات كوكتيل فواكه دول · عبوة 3 × 227 غرام" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · كوكتيل فواكه دول · عبوة 3 × 227 غرام">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006884473" data-alternate-name="צלפים בחומץ">
+          <img loading="lazy" src="../../static/products/2401190.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>كبّر بالخل</strong><small>350 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2401190</bdi></span>
+  <span>باركود <bdi>7290006884473</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · كبّر بالخل · 350 غرام">−</button>
+            <input id="qty-2401190" name="2401190" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات كبّر بالخل · 350 غرام" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · كبّر بالخل · 350 غرام">+</button>
+          </div>
+
+        </div>
+      </section><section class="order-group" data-category="fish">
+        <h3>الأسماك المعلّبة</h3>
+
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888400" data-alternate-name="נתחי טונה בהירה שוקחה">
+          <img loading="lazy" src="../../static/products/1903110.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>قطع تونة فاتحة شقحة</strong><small>عبوة 4 × 140 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1903110</bdi></span>
+  <span>باركود <bdi>7290015888400</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · قطع تونة فاتحة شقحة · عبوة 4 × 140 غرام">−</button>
+            <input id="qty-1903110" name="1903110" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات قطع تونة فاتحة شقحة · عبوة 4 × 140 غرام" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · قطع تونة فاتحة شقحة · عبوة 4 × 140 غرام">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888363" data-alternate-name="סרדינים שוקחה בשמן צמחי חריף">
+          <img loading="lazy" src="../../static/products/1901102.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>سردين شقحة بالزيت النباتي الحار</strong><small>125 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>50</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1901102</bdi></span>
+  <span>باركود <bdi>7290015888363</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · سردين شقحة بالزيت النباتي الحار · 125 غرام">−</button>
+            <input id="qty-1901102" name="1901102" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات سردين شقحة بالزيت النباتي الحار · 125 غرام" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · سردين شقحة بالزيت النباتي الحار · 125 غرام">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888356" data-alternate-name="סרדינים שוקחה בשמן צמחי">
+          <img loading="lazy" src="../../static/products/1901101.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>سردين شقحة بالزيت النباتي</strong><small>125 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>50</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1901101</bdi></span>
+  <span>باركود <bdi>7290015888356</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · سردين شقحة بالزيت النباتي · 125 غرام">−</button>
+            <input id="qty-1901101" name="1901101" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات سردين شقحة بالزيت النباتي · 125 غرام" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · سردين شقحة بالزيت النباتي · 125 غرام">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="5600395034748" data-alternate-name="מקרלים קטנים בשמן זית אורגני GOODAY">
+          <img loading="lazy" src="../../static/products/2401225.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>ماكريل صغير بزيت الزيتون العضوي GOODAY</strong><small>120 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>50</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2401225</bdi></span>
+  <span>باركود <bdi>5600395034748</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · ماكريل صغير بزيت الزيتون العضوي GOODAY · 120 غرام">−</button>
+            <input id="qty-2401225" name="2401225" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات ماكريل صغير بزيت الزيتون العضوي GOODAY · 120 غرام" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · ماكريل صغير بزيت الزيتون العضوي GOODAY · 120 غرام">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="5600395034076" data-alternate-name="נתחי טונה בהירה בשמן זית אורגני GOODAY">
+          <img loading="lazy" src="../../static/products/2401216.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>قطع تونة فاتحة بزيت الزيتون العضوي GOODAY</strong><small>110 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>50</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2401216</bdi></span>
+  <span>باركود <bdi>5600395034076</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · قطع تونة فاتحة بزيت الزيتون العضوي GOODAY · 110 غرام">−</button>
+            <input id="qty-2401216" name="2401216" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات قطع تونة فاتحة بزيت الزيتون العضوي GOODAY · 110 غرام" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · قطع تونة فاتحة بزيت الزيتون العضوي GOODAY · 110 غرام">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="5600395034083" data-alternate-name="סרדינים בשמן זית אורגני GOODAY">
+          <img loading="lazy" src="../../static/products/2401215.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>سردين بزيت الزيتون العضوي GOODAY</strong><small>120 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>50</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2401215</bdi></span>
+  <span>باركود <bdi>5600395034083</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · سردين بزيت الزيتون العضوي GOODAY · 120 غرام">−</button>
+            <input id="qty-2401215" name="2401215" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات سردين بزيت الزيتون العضوي GOODAY · 120 غرام" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · سردين بزيت الزيتون العضوي GOODAY · 120 غرام">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7027110217930" data-alternate-name="כבד דג שיבוט בשמן הדג King Oscar">
+          <img loading="lazy" src="../../static/products/2401222.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>كبد سمك القد في زيته كينغ أوسكار</strong><small>121 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2401222</bdi></span>
+  <span>باركود <bdi>7027110217930</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · كبد سمك القد في زيته كينغ أوسكار · 121 غرام">−</button>
+            <input id="qty-2401222" name="2401222" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات كبد سمك القد في زيته كينغ أوسكار · 121 غرام" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · كبد سمك القد في زيته كينغ أوسكار · 121 غرام">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="5705550300963" data-alternate-name="ביצי דג שיבוט">
+          <img loading="lazy" src="../../static/products/2401164.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>بطارخ سمك القد</strong><small>200 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>24</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2401164</bdi></span>
+  <span>باركود <bdi>5705550300963</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · بطارخ سمك القد · 200 غرام">−</button>
+            <input id="qty-2401164" name="2401164" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات بطارخ سمك القد · 200 غرام" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · بطارخ سمك القد · 200 غرام">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="8412604985157" data-alternate-name="גושי טונה לבנה אלבקור בשמן זית Janus">
+          <img loading="lazy" src="../../static/products/2401227.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>قطع تونة ألباكور بيضاء بزيت الزيتون Janus</strong><small>160 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>24</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2401227</bdi></span>
+  <span>باركود <bdi>8412604985157</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · قطع تونة ألباكور بيضاء بزيت الزيتون Janus · 160 غرام">−</button>
+            <input id="qty-2401227" name="2401227" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات قطع تونة ألباكور بيضاء بزيت الزيتون Janus · 160 غرام" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · قطع تونة ألباكور بيضاء بزيت الزيتون Janus · 160 غرام">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="8412604985164" data-alternate-name="טונה בהירה בשמן זית Janus">
+          <img loading="lazy" src="../../static/products/2401229.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>تونة فاتحة بزيت الزيتون Janus</strong><small>110 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>24</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2401229</bdi></span>
+  <span>باركود <bdi>8412604985164</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · تونة فاتحة بزيت الزيتون Janus · 110 غرام">−</button>
+            <input id="qty-2401229" name="2401229" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات تونة فاتحة بزيت الزيتون Janus · 110 غرام" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · تونة فاتحة بزيت الزيتون Janus · 110 غرام">+</button>
+          </div>
+
+        </div>
+      </section><section class="order-group" data-category="cheese">
+        <h3>الأجبان</h3>
+
+
+        <div class="purchase-row" data-price="" data-barcode="3073781161700" data-alternate-name="גבינת משולשים לה ואש קי רי">
+          <img loading="lazy" src="../../static/products/2004103.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>جبنة مثلثات البقرة الضاحكة</strong><small>32 مثلثًا · 480 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>16</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2004103</bdi></span>
+  <span>باركود <bdi>3073781161700</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · جبنة مثلثات البقرة الضاحكة · 32 مثلثًا · 480 غرام">−</button>
+            <input id="qty-2004103" name="2004103" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات جبنة مثلثات البقرة الضاحكة · 32 مثلثًا · 480 غرام" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · جبنة مثلثات البقرة الضاحكة · 32 مثلثًا · 480 غرام">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="3073781161687" data-alternate-name="גבינת משולשים לה ואש קי רי">
+          <img loading="lazy" src="../../static/products/2004102.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>جبنة مثلثات البقرة الضاحكة</strong><small>16 مثلثًا · 256 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>40</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2004102</bdi></span>
+  <span>باركود <bdi>3073781161687</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · جبنة مثلثات البقرة الضاحكة · 16 مثلثًا · 256 غرام">−</button>
+            <input id="qty-2004102" name="2004102" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات جبنة مثلثات البقرة الضاحكة · 16 مثلثًا · 256 غرام" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · جبنة مثلثات البقرة الضاحكة · 16 مثلثًا · 256 غرام">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="3073781161663" data-alternate-name="גבינת משולשים לה ואש קי רי">
+          <img loading="lazy" src="../../static/products/2004101.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>جبنة مثلثات البقرة الضاحكة</strong><small>8 مثلثًا · 128 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>48</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2004101</bdi></span>
+  <span>باركود <bdi>3073781161663</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · جبنة مثلثات البقرة الضاحكة · 8 مثلثًا · 128 غرام">−</button>
+            <input id="qty-2004101" name="2004101" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات جبنة مثلثات البقرة الضاحكة · 8 مثلثًا · 128 غرام" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · جبنة مثلثات البقرة الضاحكة · 8 مثلثًا · 128 غرام">+</button>
+          </div>
+
+        </div>
+      </section><section class="order-group" data-category="fruit">
+        <h3>الفواكه المجففة والمعاجين والشراب المركّز</h3>
+
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954392" data-alternate-name="סירופ חרובים שוקחה">
+          <img loading="lazy" src="../../static/products/2302101.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>دبس خرّوب شقحة</strong><small>400 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2302101</bdi></span>
+  <span>باركود <bdi>7290002954392</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · دبس خرّوب شقحة · 400 غرام">−</button>
+            <input id="qty-2302101" name="2302101" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات دبس خرّوب شقحة · 400 غرام" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · دبس خرّوب شقحة · 400 غرام">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="070450113285" data-alternate-name="משקה שזיפים סנסוויט">
+          <img loading="lazy" src="../../static/products/1807219.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>شراب البرقوق صن سويت</strong><small>946 مل</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1807219</bdi></span>
+  <span>باركود <bdi>070450113285</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · شراب البرقوق صن سويت · 946 مل">−</button>
+            <input id="qty-1807219" name="1807219" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات شراب البرقوق صن سويت · 946 مل" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · شراب البرقوق صن سويت · 946 مل">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="070450020873" data-alternate-name="שזיפים מיובשים סנסוויט">
+          <img loading="lazy" src="../../static/products/1800103.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>برقوق مجفف صن سويت</strong><small>500 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1800103</bdi></span>
+  <span>باركود <bdi>070450020873</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · برقوق مجفف صن سويت · 500 غرام">−</button>
+            <input id="qty-1800103" name="1800103" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات برقوق مجفف صن سويت · 500 غرام" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · برقوق مجفف صن سويت · 500 غرام">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290104570629" data-alternate-name="ממרח תמרים">
+          <img loading="lazy" src="../../static/products/1802103.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>معجون تمر</strong><small>450 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>24</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1802103</bdi></span>
+  <span>باركود <bdi>7290104570629</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · معجون تمر · 450 غرام">−</button>
+            <input id="qty-1802103" name="1802103" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات معجون تمر · 450 غرام" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · معجون تمر · 450 غرام">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954507" data-alternate-name="דבש טהור שוקחה">
+          <img loading="lazy" src="../../static/products/2302110.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>عسل نقي شقحة</strong><small>1 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>6</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2302110</bdi></span>
+  <span>باركود <bdi>7290002954507</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · عسل نقي شقحة · 1 كغم">−</button>
+            <input id="qty-2302110" name="2302110" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات عسل نقي شقحة · 1 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · عسل نقي شقحة · 1 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290008328913" data-alternate-name="סילאן תמרים טהור">
+          <img loading="lazy" src="../../static/products/2302108.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>دبس تمر نقي</strong><small>900 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2302108</bdi></span>
+  <span>باركود <bdi>7290008328913</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · دبس تمر نقي · 900 غرام">−</button>
+            <input id="qty-2302108" name="2302108" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات دبس تمر نقي · 900 غرام" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · دبس تمر نقي · 900 غرام">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="038900779238" data-alternate-name="מיץ אננס Dole">
+          <img loading="lazy" src="../../static/products/2401154.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>عصير أناناس دول</strong><small>عبوة 4 × 250 مل</small><small class="case-size">عدد العبوات في الكرتون · <bdi>6</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2401154</bdi></span>
+  <span>باركود <bdi>038900779238</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · عصير أناناس دول · عبوة 4 × 250 مل">−</button>
+            <input id="qty-2401154" name="2401154" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات عصير أناناس دول · عبوة 4 × 250 مل" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · عصير أناناس دول · عبوة 4 × 250 مل">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439321" data-alternate-name="רכז רימונים שוקחה">
+          <img loading="lazy" src="../../static/products/2302149.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>مركّز رمّان شقحة</strong><small>330 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2302149</bdi></span>
+  <span>باركود <bdi>7290006439321</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · مركّز رمّان شقحة · 330 غرام">−</button>
+            <input id="qty-2302149" name="2302149" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات مركّز رمّان شقحة · 330 غرام" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · مركّز رمّان شقحة · 330 غرام">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290104570162" data-alternate-name="תמרים כבושים בית שאן">
+          <img loading="lazy" src="../../static/products/1802101.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>تمر مكبوس بيسان</strong><small>500 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>36</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1802101</bdi></span>
+  <span>باركود <bdi>7290104570162</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · تمر مكبوس بيسان · 500 غرام">−</button>
+            <input id="qty-1802101" name="1802101" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات تمر مكبوس بيسان · 500 غرام" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · تمر مكبوس بيسان · 500 غرام">+</button>
+          </div>
+
+        </div>
+      </section><section class="order-group" data-category="pantry">
+        <h3>مستلزمات المطبخ وأصناف متنوعة</h3>
+
+
+        <div class="purchase-row" data-price="" data-barcode="7502231540858" data-alternate-name="שמרים מאוריפאן">
+          <img loading="lazy" src="../../static/products/2300102.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>خميرة موريبان</strong><small>500 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>20</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2300102</bdi></span>
+  <span>باركود <bdi>7502231540858</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · خميرة موريبان · 500 غرام">−</button>
+            <input id="qty-2300102" name="2300102" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات خميرة موريبان · 500 غرام" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · خميرة موريبان · 500 غرام">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290008328463" data-alternate-name="ערמונים אורגניים קלויים">
+          <img loading="lazy" src="../../static/products/2302178.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>كستناء عضوية محمّصة</strong><small>100 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>50</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2302178</bdi></span>
+  <span>باركود <bdi>7290008328463</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · كستناء عضوية محمّصة · 100 غرام">−</button>
+            <input id="qty-2302178" name="2302178" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات كستناء عضوية محمّصة · 100 غرام" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · كستناء عضوية محمّصة · 100 غرام">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954330" data-alternate-name="תה פרח בתפזורת שוקחה">
+          <img loading="lazy" src="../../static/products/1600107.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>شاي الزهرة فرط شقحة</strong><small>1 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>12</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1600107</bdi></span>
+  <span>باركود <bdi>7290002954330</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · شاي الزهرة فرط شقحة · 1 كغم">−</button>
+            <input id="qty-1600107" name="1600107" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات شاي الزهرة فرط شقحة · 1 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · شاي الزهرة فرط شقحة · 1 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="6901913288582" data-alternate-name="סוכר קנדל">
+          <img loading="lazy" src="../../static/products/1701103.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>سكّر نبات</strong><small>300 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>50</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1701103</bdi></span>
+  <span>باركود <bdi>6901913288582</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · سكّر نبات · 300 غرام">−</button>
+            <input id="qty-1701103" name="1701103" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات سكّر نبات · 300 غرام" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · سكّر نبات · 300 غرام">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="3516663260004" data-alternate-name="שמרים DCL">
+          <img loading="lazy" src="../../static/products/2300104.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>خميرة DCL</strong><small>125 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>36</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2300104</bdi></span>
+  <span>باركود <bdi>3516663260004</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · خميرة DCL · 125 غرام">−</button>
+            <input id="qty-2300104" name="2300104" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات خميرة DCL · 125 غرام" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · خميرة DCL · 125 غرام">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="3516664460007" data-alternate-name="שמרים DCL">
+          <img loading="lazy" src="../../static/products/2300101.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>خميرة DCL</strong><small>500 غرام</small><small class="case-size">عدد العبوات في الكرتون · <bdi>20</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2300101</bdi></span>
+  <span>باركود <bdi>3516664460007</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · خميرة DCL · 500 غرام">−</button>
+            <input id="qty-2300101" name="2300101" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات خميرة DCL · 500 غرام" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · خميرة DCL · 500 غرام">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888066" data-alternate-name="פחם מעץ הדרים שוקחה">
+          <img loading="lazy" src="../../static/products/2302181.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>فحم خشب الحمضيات شقحة</strong><small>4 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>4</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2302181</bdi></span>
+  <span>باركود <bdi>7290015888066</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · فحم خشب الحمضيات شقحة · 4 كغم">−</button>
+            <input id="qty-2302181" name="2302181" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات فحم خشب الحمضيات شقحة · 4 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · فحم خشب الحمضيات شقحة · 4 كغم">+</button>
+          </div>
+
+        </div>
+      </section><section class="order-group" data-category="foodservice">
+        <h3>معلّبات للمطابخ الكبيرة</h3>
+
+
+        <div class="purchase-row" data-price="" data-barcode="7290008328593" data-alternate-name="פטריות חתוכות EuroFood">
+          <img loading="lazy" src="../../static/products/1902113.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>فطر مقطّع يوروفود</strong><small>2.5 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>6</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1902113</bdi></span>
+  <span>باركود <bdi>7290008328593</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · فطر مقطّع يوروفود · 2.5 كغم">−</button>
+            <input id="qty-1902113" name="1902113" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات فطر مقطّع يوروفود · 2.5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · فطر مقطّع يوروفود · 2.5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290008328968" data-alternate-name="פטריות שלמות EuroFood">
+          <img loading="lazy" src="../../static/products/1902112.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>فطر كامل يوروفود</strong><small>2.5 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>6</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1902112</bdi></span>
+  <span>باركود <bdi>7290008328968</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · فطر كامل يوروفود · 2.5 كغم">−</button>
+            <input id="qty-1902112" name="1902112" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات فطر كامل يوروفود · 2.5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · فطر كامل يوروفود · 2.5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="6953092400262" data-alternate-name="מחית חצילים קלויים על האש EuroFood">
+          <img loading="lazy" src="../../static/products/2401141.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>مهروس باذنجان مشوي على النار يوروفود</strong><small>2.5 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>6</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2401141</bdi></span>
+  <span>باركود <bdi>6953092400262</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · مهروس باذنجان مشوي على النار يوروفود · 2.5 كغم">−</button>
+            <input id="qty-2401141" name="2401141" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات مهروس باذنجان مشوي على النار يوروفود · 2.5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · مهروس باذنجان مشوي على النار يوروفود · 2.5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006884534" data-alternate-name="תחתיות ארטישוק EuroFood">
+          <img loading="lazy" src="../../static/products/2401144.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>قواعد أرضي شوكي يوروفود</strong><small>2.5 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>6</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2401144</bdi></span>
+  <span>باركود <bdi>7290006884534</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · قواعد أرضي شوكي يوروفود · 2.5 كغم">−</button>
+            <input id="qty-2401144" name="2401144" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات قواعد أرضي شوكي يوروفود · 2.5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · قواعد أرضي شوكي يوروفود · 2.5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006884268" data-alternate-name="עלי גפן ממולאים באורז EuroFood">
+          <img loading="lazy" src="../../static/products/2401140.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>ورق عنب محشو بالأرز يوروفود</strong><small>1.8 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>6</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2401140</bdi></span>
+  <span>باركود <bdi>7290006884268</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · ورق عنب محشو بالأرز يوروفود · 1.8 كغم">−</button>
+            <input id="qty-2401140" name="2401140" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات ورق عنب محشو بالأرز يوروفود · 1.8 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · ورق عنب محشو بالأرز يوروفود · 1.8 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006884428" data-alternate-name="פלפלים אדומים קלויים על האש EuroFood">
+          <img loading="lazy" src="../../static/products/2401147.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>فلفل أحمر مشوي على النار يوروفود</strong><small>2.5 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>6</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2401147</bdi></span>
+  <span>باركود <bdi>7290006884428</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · فلفل أحمر مشوي على النار يوروفود · 2.5 كغم">−</button>
+            <input id="qty-2401147" name="2401147" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات فلفل أحمر مشوي على النار يوروفود · 2.5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · فلفل أحمر مشوي على النار يوروفود · 2.5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290008328920" data-alternate-name="פרוסות אננס שלמות בסירופ EuroFood">
+          <img loading="lazy" src="../../static/products/2401161.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>شرائح أناناس كاملة بالقطر يوروفود</strong><small>علبة A10 · 3 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>6</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2401161</bdi></span>
+  <span>باركود <bdi>7290008328920</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · شرائح أناناس كاملة بالقطر يوروفود · علبة A10 · 3 كغم">−</button>
+            <input id="qty-2401161" name="2401161" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات شرائح أناناس كاملة بالقطر يوروفود · علبة A10 · 3 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · شرائح أناناس كاملة بالقطر يوروفود · علبة A10 · 3 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290008328401" data-alternate-name="תירס צעיר חתוך EuroFood">
+          <img loading="lazy" src="../../static/products/2401163.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>ذرة صغيرة مقطّعة يوروفود</strong><small>2.9 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>6</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2401163</bdi></span>
+  <span>باركود <bdi>7290008328401</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · ذرة صغيرة مقطّعة يوروفود · 2.9 كغم">−</button>
+            <input id="qty-2401163" name="2401163" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات ذرة صغيرة مقطّعة يوروفود · 2.9 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · ذرة صغيرة مقطّعة يوروفود · 2.9 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006884275" data-alternate-name="תירס צעיר שלם EuroFood">
+          <img loading="lazy" src="../../static/products/2401153.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>ذرة صغيرة كاملة يوروفود</strong><small>2.9 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>6</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2401153</bdi></span>
+  <span>باركود <bdi>7290006884275</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · ذرة صغيرة كاملة يوروفود · 2.9 كغم">−</button>
+            <input id="qty-2401153" name="2401153" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات ذرة صغيرة كاملة يوروفود · 2.9 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · ذرة صغيرة كاملة يوروفود · 2.9 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006884411" data-alternate-name="קוקטייל פירות בסירופ קל EuroFood">
+          <img loading="lazy" src="../../static/products/2401191.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>كوكتيل فواكه بقطر خفيف يوروفود</strong><small>2.5 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>6</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2401191</bdi></span>
+  <span>باركود <bdi>7290006884411</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · كوكتيل فواكه بقطر خفيف يوروفود · 2.5 كغم">−</button>
+            <input id="qty-2401191" name="2401191" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات كوكتيل فواكه بقطر خفيف يوروفود · 2.5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · كوكتيل فواكه بقطر خفيف يوروفود · 2.5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290008328838" data-alternate-name="חצאי אגסים בסירופ EuroFood">
+          <img loading="lazy" src="../../static/products/2401168.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>أنصاف إجاص بالقطر يوروفود</strong><small>علبة A10 · 2.5 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>6</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>2401168</bdi></span>
+  <span>باركود <bdi>7290008328838</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · أنصاف إجاص بالقطر يوروفود · علبة A10 · 2.5 كغم">−</button>
+            <input id="qty-2401168" name="2401168" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات أنصاف إجاص بالقطر يوروفود · علبة A10 · 2.5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · أنصاف إجاص بالقطر يوروفود · علبة A10 · 2.5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290008328661" data-alternate-name="חתיכות אננס בסירופ קל EuroFood">
+          <img loading="lazy" src="../../static/products/1904203.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>قطع أناناس بقطر خفيف يوروفود</strong><small>2.9 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>6</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1904203</bdi></span>
+  <span>باركود <bdi>7290008328661</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · قطع أناناس بقطر خفيف يوروفود · 2.9 كغم">−</button>
+            <input id="qty-1904203" name="1904203" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات قطع أناناس بقطر خفيف يوروفود · 2.9 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · قطع أناناس بقطر خفيف يوروفود · 2.9 كغم">+</button>
+          </div>
+
+        </div>
+      </section><section class="order-group" data-category="bulk">
+        <h3>بقوليات وحبوب بعبوات 5 كغم</h3>
+
+
+        <div class="purchase-row" data-price="" data-barcode="7290006884824" data-alternate-name="קוסקוס בינוני איטלקי">
+          <img loading="lazy" src="../../static/products/1509241.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>كسكس إيطالي متوسط</strong><small>5 كغم</small><small class="case-size">عدد العبوات في الكرتون · <bdi>2</bdi></small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509241</bdi></span>
+  <span>باركود <bdi>7290006884824</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · كسكس إيطالي متوسط · 5 كغم">−</button>
+            <input id="qty-1509241" name="1509241" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات كسكس إيطالي متوسط · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · كسكس إيطالي متوسط · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888264" data-alternate-name="אורז מלא ארוך שוקחה">
+
+          <div class="purchase-product"><strong>أرز أسمر طويل الحبة شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509237</bdi></span>
+  <span>باركود <bdi>7290015888264</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · أرز أسمر طويل الحبة شقحة · 5 كغم">−</button>
+            <input id="qty-1509237" name="1509237" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات أرز أسمر طويل الحبة شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · أرز أسمر طويل الحبة شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954408" data-alternate-name="אפונה ירוקה חצאים שוקחה">
+
+          <div class="purchase-product"><strong>بازلاء خضراء مجروشة شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509225</bdi></span>
+  <span>باركود <bdi>7290002954408</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · بازلاء خضراء مجروشة شقحة · 5 كغم">−</button>
+            <input id="qty-1509225" name="1509225" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات بازلاء خضراء مجروشة شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · بازلاء خضراء مجروشة شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439833" data-alternate-name="בורגול גס שוקחה">
+
+          <div class="purchase-product"><strong>برغل خشن جدًا شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509203</bdi></span>
+  <span>باركود <bdi>7290006439833</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · برغل خشن جدًا شقحة · 5 كغم">−</button>
+            <input id="qty-1509203" name="1509203" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات برغل خشن جدًا شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · برغل خشن جدًا شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439819" data-alternate-name="בורגול דק שוקחה">
+
+          <div class="purchase-product"><strong>برغل ناعم شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509201</bdi></span>
+  <span>باركود <bdi>7290006439819</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · برغل ناعم شقحة · 5 كغم">−</button>
+            <input id="qty-1509201" name="1509201" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات برغل ناعم شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · برغل ناعم شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439826" data-alternate-name="בורגול עבה שוקחה">
+
+          <div class="purchase-product"><strong>برغل خشن شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509202</bdi></span>
+  <span>باركود <bdi>7290006439826</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · برغل خشن شقحة · 5 كغم">−</button>
+            <input id="qty-1509202" name="1509202" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات برغل خشن شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · برغل خشن شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290008969826" data-alternate-name="גריסי פנינה שוקחה">
+
+          <div class="purchase-product"><strong>شعير لؤلؤي شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509234</bdi></span>
+  <span>باركود <bdi>7290008969826</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · شعير لؤلؤي شقحة · 5 كغم">−</button>
+            <input id="qty-1509234" name="1509234" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات شعير لؤلؤي شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · شعير لؤلؤي شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439840" data-alternate-name="גריסים שוקחה">
+
+          <div class="purchase-product"><strong>شعير مقشور شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509204</bdi></span>
+  <span>باركود <bdi>7290006439840</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · شعير مقشور شقحة · 5 كغم">−</button>
+            <input id="qty-1509204" name="1509204" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات شعير مقشور شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · شعير مقشور شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954422" data-alternate-name="גרעיני חמניות מקולפים שוקחה">
+
+          <div class="purchase-product"><strong>لبّ دوّار الشمس المقشّر شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509232</bdi></span>
+  <span>باركود <bdi>7290002954422</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · لبّ دوّار الشمس المقشّر شقحة · 5 كغم">−</button>
+            <input id="qty-1509232" name="1509232" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات لبّ دوّار الشمس المقشّر شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · لبّ دوّار الشمس المقشّر شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888509" data-alternate-name="חומוס 7 מ״מ שוקחה">
+
+          <div class="purchase-product"><strong>حمّص 7 ملم شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509243</bdi></span>
+  <span>باركود <bdi>7290015888509</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · حمّص 7 ملم شقحة · 5 كغم">−</button>
+            <input id="qty-1509243" name="1509243" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات حمّص 7 ملم شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · حمّص 7 ملم شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439932" data-alternate-name="חומוס בולגרי שוקחה">
+
+          <div class="purchase-product"><strong>حمّص بلغاري شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509215</bdi></span>
+  <span>باركود <bdi>7290006439932</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · حمّص بلغاري شقحة · 5 كغم">−</button>
+            <input id="qty-1509215" name="1509215" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات حمّص بلغاري شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · حمّص بلغاري شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439901" data-alternate-name="חומוס הדס שוקחה">
+
+          <div class="purchase-product"><strong>حمّص هداس شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509212</bdi></span>
+  <span>باركود <bdi>7290006439901</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · حمّص هداس شقحة · 5 كغم">−</button>
+            <input id="qty-1509212" name="1509212" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات حمّص هداس شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · حمّص هداس شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439918" data-alternate-name="חומוס מקסיקני שוקחה">
+
+          <div class="purchase-product"><strong>حمّص مكسيكي شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509213</bdi></span>
+  <span>باركود <bdi>7290006439918</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · حمّص مكسيكي شقحة · 5 كغم">−</button>
+            <input id="qty-1509213" name="1509213" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات حمّص مكسيكي شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · حمّص مكسيكي شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439871" data-alternate-name="חיטה מקולפת שוקחה">
+
+          <div class="purchase-product"><strong>قمح مقشور شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509207</bdi></span>
+  <span>باركود <bdi>7290006439871</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · قمح مقشور شقحة · 5 كغم">−</button>
+            <input id="qty-1509207" name="1509207" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات قمح مقشور شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · قمح مقشور شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290008969819" data-alternate-name="כוסמת קלויה שוקחה">
+
+          <div class="purchase-product"><strong>حنطة سوداء محمّصة شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509231</bdi></span>
+  <span>باركود <bdi>7290008969819</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · حنطة سوداء محمّصة شقحة · 5 كغم">−</button>
+            <input id="qty-1509231" name="1509231" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات حنطة سوداء محمّصة شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · حنطة سوداء محمّصة شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439888" data-alternate-name="לוביה שוקחה">
+
+          <div class="purchase-product"><strong>لوبيا شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509208</bdi></span>
+  <span>باركود <bdi>7290006439888</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · لوبيا شقحة · 5 كغم">−</button>
+            <input id="qty-1509208" name="1509208" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات لوبيا شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · لوبيا شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888080" data-alternate-name="מאש שוקחה">
+
+          <div class="purchase-product"><strong>ماش شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509209</bdi></span>
+  <span>باركود <bdi>7290015888080</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · ماش شقحة · 5 كغم">−</button>
+            <input id="qty-1509209" name="1509209" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات ماش شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · ماش شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954125" data-alternate-name="עדשים אדומות גרוסות ללא שמן שוקחה">
+
+          <div class="purchase-product"><strong>عدس أحمر مجروش بلا زيت شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509227</bdi></span>
+  <span>باركود <bdi>7290002954125</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · عدس أحمر مجروش بلا زيت شقحة · 5 كغم">−</button>
+            <input id="qty-1509227" name="1509227" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات عدس أحمر مجروش بلا زيت شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · عدس أحمر مجروش بلا زيت شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954347" data-alternate-name="עדשים אדומות גרוסות עם שמן שוקחה">
+
+          <div class="purchase-product"><strong>عدس أحمر مجروش بالزيت شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509224</bdi></span>
+  <span>باركود <bdi>7290002954347</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · عدس أحمر مجروش بالزيت شقحة · 5 كغم">−</button>
+            <input id="qty-1509224" name="1509224" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات عدس أحمر مجروش بالزيت شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · عدس أحمر مجروش بالزيت شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954231" data-alternate-name="עדשים אדומות פוטבול שוקחה">
+
+          <div class="purchase-product"><strong>عدس أحمر فوتبول شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509228</bdi></span>
+  <span>باركود <bdi>7290002954231</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · عدس أحمر فوتبول شقحة · 5 كغم">−</button>
+            <input id="qty-1509228" name="1509228" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات عدس أحمر فوتبول شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · عدس أحمر فوتبول شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439994" data-alternate-name="עדשים ירוקות גדולות שוקחה">
+
+          <div class="purchase-product"><strong>عدس أخضر كبير شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509222</bdi></span>
+  <span>باركود <bdi>7290006439994</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · عدس أخضر كبير شقحة · 5 كغم">−</button>
+            <input id="qty-1509222" name="1509222" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات عدس أخضر كبير شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · عدس أخضر كبير شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439987" data-alternate-name="עדשים ירוקות קטנות שוקחה">
+
+          <div class="purchase-product"><strong>عدس أخضر صغير شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509221</bdi></span>
+  <span>باركود <bdi>7290006439987</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · عدس أخضر صغير شقحة · 5 كغم">−</button>
+            <input id="qty-1509221" name="1509221" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات عدس أخضر صغير شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · عدس أخضر صغير شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888257" data-alternate-name="עדשים שחורות מבריקות שוקחה">
+
+          <div class="purchase-product"><strong>عدس أسود لامع شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509236</bdi></span>
+  <span>باركود <bdi>7290015888257</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · عدس أسود لامع شقحة · 5 كغم">−</button>
+            <input id="qty-1509236" name="1509236" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات عدس أسود لامع شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · عدس أسود لامع شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439727" data-alternate-name="פול גדול ירוק שוקחה">
+
+          <div class="purchase-product"><strong>فول أخضر كبير شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509223</bdi></span>
+  <span>باركود <bdi>7290006439727</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · فول أخضر كبير شقحة · 5 كغم">−</button>
+            <input id="qty-1509223" name="1509223" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات فول أخضر كبير شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · فول أخضر كبير شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439970" data-alternate-name="פול קטן שוקחה">
+
+          <div class="purchase-product"><strong>فول صغير شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509219</bdi></span>
+  <span>باركود <bdi>7290006439970</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · فول صغير شقحة · 5 كغم">−</button>
+            <input id="qty-1509219" name="1509219" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات فول صغير شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · فول صغير شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954439" data-alternate-name="פול שבור שוקחה">
+
+          <div class="purchase-product"><strong>فول مجروش شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509230</bdi></span>
+  <span>باركود <bdi>7290002954439</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · فول مجروش شقحة · 5 كغم">−</button>
+            <input id="qty-1509230" name="1509230" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات فول مجروش شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · فول مجروش شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888455" data-alternate-name="פריקה עבה שוקחה">
+
+          <div class="purchase-product"><strong>فريكة خشنة شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509240</bdi></span>
+  <span>باركود <bdi>7290015888455</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · فريكة خشنة شقحة · 5 كغم">−</button>
+            <input id="qty-1509240" name="1509240" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات فريكة خشنة شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · فريكة خشنة شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="" data-alternate-name="פשתן">
+
+          <div class="purchase-product"><strong>بذور كتّان</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509242</bdi></span>
+
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · بذور كتّان · 5 كغم">−</button>
+            <input id="qty-1509242" name="1509242" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات بذور كتّان · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · بذور كتّان · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888240" data-alternate-name="קינואה אדומה שוקחה">
+
+          <div class="purchase-product"><strong>كينوا حمراء شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509235</bdi></span>
+  <span>باركود <bdi>7290015888240</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · كينوا حمراء شقحة · 5 كغم">−</button>
+            <input id="qty-1509235" name="1509235" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات كينوا حمراء شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · كينوا حمراء شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954514" data-alternate-name="קינואה לבנה שוקחה">
+
+          <div class="purchase-product"><strong>كينوا بيضاء شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509233</bdi></span>
+  <span>باركود <bdi>7290002954514</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · كينوا بيضاء شقحة · 5 كغم">−</button>
+            <input id="qty-1509233" name="1509233" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات كينوا بيضاء شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · كينوا بيضاء شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954415" data-alternate-name="שומשום חום שוקחה">
+
+          <div class="purchase-product"><strong>سمسم بني شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509220</bdi></span>
+  <span>باركود <bdi>7290002954415</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · سمسم بني شقحة · 5 كغم">−</button>
+            <input id="qty-1509220" name="1509220" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات سمسم بني شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · سمسم بني شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439963" data-alternate-name="שומשום לבן שוקחה">
+
+          <div class="purchase-product"><strong>سمسم أبيض شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509218</bdi></span>
+  <span>باركود <bdi>7290006439963</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · سمسم أبيض شقحة · 5 كغم">−</button>
+            <input id="qty-1509218" name="1509218" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات سمسم أبيض شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · سمسم أبيض شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439857" data-alternate-name="שיבולת שועל דקה שוקחה">
+
+          <div class="purchase-product"><strong>رقائق شوفان ناعمة شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509205</bdi></span>
+  <span>باركود <bdi>7290006439857</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · رقائق شوفان ناعمة شقحة · 5 كغم">−</button>
+            <input id="qty-1509205" name="1509205" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات رقائق شوفان ناعمة شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · رقائق شوفان ناعمة شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439864" data-alternate-name="שיבולת שועל עבה שוקחה">
+
+          <div class="purchase-product"><strong>رقائق شوفان سميكة شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509206</bdi></span>
+  <span>باركود <bdi>7290006439864</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · رقائق شوفان سميكة شقحة · 5 كغم">−</button>
+            <input id="qty-1509206" name="1509206" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات رقائق شوفان سميكة شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · رقائق شوفان سميكة شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954637" data-alternate-name="שעועית אדומה שוקחה">
+
+          <div class="purchase-product"><strong>فاصولياء حمراء شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509229</bdi></span>
+  <span>باركود <bdi>7290002954637</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · فاصولياء حمراء شقحة · 5 كغم">−</button>
+            <input id="qty-1509229" name="1509229" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات فاصولياء حمراء شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · فاصولياء حمراء شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439949" data-alternate-name="שעועית בינונית שוקחה">
+
+          <div class="purchase-product"><strong>فاصولياء متوسطة شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509216</bdi></span>
+  <span>باركود <bdi>7290006439949</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · فاصولياء متوسطة شقحة · 5 كغم">−</button>
+            <input id="qty-1509216" name="1509216" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات فاصولياء متوسطة شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · فاصولياء متوسطة شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888370" data-alternate-name="שעועית ברבוניה שוקחה">
+
+          <div class="purchase-product"><strong>فاصولياء بورلوتي شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509239</bdi></span>
+  <span>باركود <bdi>7290015888370</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · فاصولياء بورلوتي شقحة · 5 كغم">−</button>
+            <input id="qty-1509239" name="1509239" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات فاصولياء بورلوتي شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · فاصولياء بورلوتي شقحة · 5 كغم">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439895" data-alternate-name="תורמוס מתוק שוקחה">
+
+          <div class="purchase-product"><strong>ترمس حلو شقحة</strong><small>5 كغم</small><small class="package-ids">
+  <span>رقم الصنف <bdi>1509210</bdi></span>
+  <span>باركود <bdi>7290006439895</bdi></span>
+</small></div>
+          <div class="unit-price"><small>السعر حسب العرض</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="إنقاص عبوة · ترمس حلو شقحة · 5 كغم">−</button>
+            <input id="qty-1509210" name="1509210" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="عدد العبوات ترمس حلو شقحة · 5 كغم" >
+            <button type="button" data-delta="1" hidden aria-label="إضافة عبوة · ترمس حلو شقحة · 5 كغم">+</button>
+          </div>
+
         </div>
       </section>
     <a class="mobile-basket" href="#basket">إلى ملخص الطلبية <bdi data-mobile-count></bdi> ←</a>
@@ -377,9 +2504,9 @@
       <h2 id="basket-title">ملخص الطلبية</h2>
       <div class="basket-overview" data-live aria-live="polite" aria-atomic="true" hidden>
         <div><span>عدد العبوات</span><bdi data-packages>0</bdi></div>
-        <div class="basket-total"><strong>المجموع</strong><bdi data-total>₪ 0.00</bdi></div>
+        <div class="basket-total"><strong>المجموع</strong><bdi data-total data-quote="يُحدّد في عرض السعر">₪ 0.00</bdi></div>
       </div>
-      <p class="field-help">للتجربة فقط. الأصناف والأسعار لا تشكّل طلبية لدى شقحة.</p>
+      <p class="field-help">إذا أضفتم صنفًا بلا سعر، تصبح السلّة طلب عرض سعر. الأسعار المعروضة توضيحية.</p>
       <h3>التوصيل</h3><p>شارع افتراضي 8, حيفا</p>
       
       <div class="form-field"><label for="purchase_ref">رقم أمر الشراء <small>(اختياري)</small></label>
@@ -392,19 +2519,19 @@
     </aside>
   </form>
   <section data-review-order hidden tabindex="-1">
-  <h2>مراجعة الطلبية</h2>
+  <h2 data-quote-heading="مراجعة طلب عرض السعر">مراجعة الطلبية</h2>
   <p>شارع افتراضي 8, حيفا</p>
   <div data-review-lines></div>
   <div class="total"><strong>المجموع</strong><bdi data-review-total></bdi></div>
   <p data-detail="purchase_ref" hidden>رقم أمر الشراء · <bdi></bdi></p>
   <p data-detail="order_note" hidden>تعليمات لهذه الشحنة · <bdi></bdi></p>
   <div class="actions"><button class="btn" type="button" data-finish>إنهاء التجربة</button>
-  <button class="plain" type="button" data-edit>تعديل الطلبية</button></div>
+  <button class="plain" type="button" data-edit>تعديل السلّة</button></div>
 </section>
 <section data-order-done hidden tabindex="-1"><h2>اكتملت التجربة</h2>
-  <p>في الطلبية الفعلية تصل الأصناف التي راجعتموها إلى المندوب للموافقة. لم تُرسل طلبية في هذه التجربة.</p>
+  <p>اكتملت مراجعة السلّة. تبقى تفاصيل التجربة في هذه الصفحة.</p>
   <div class="actions"><a class="btn" href="../">العودة إلى الرئيسية</a></div>
-</section><script defer src="../../static/walkthrough.js"></script>
+</section><script defer src="../../static/walkthrough.js?v=88abdc2748fa"></script>
 </div></main>
 <footer><div class="wrap foot"><span dir="ltr" class="footmark">SHUKHA</span>
 <a href="../privacy/">الخصوصية</a>

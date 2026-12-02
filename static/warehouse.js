@@ -2,15 +2,11 @@ import * as THREE from "./vendor/three-r183/three.module.min.js";
 import { GLTFLoader } from "./vendor/three-r183/loaders/GLTFLoader.js";
 import { Reflector } from "./vendor/three-r183/objects/Reflector.js";
 
-const stage = document.querySelector(".warehouse-stage");
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 function sceneAsset(filename) {
   const url = new URL(filename, import.meta.url);
   url.search = new URL(import.meta.url).search;
   return url.href;
-}
-if (stage) {
-  buildWarehouse(stage).catch(() => stage.classList.remove("ready"));
 }
 
 
@@ -228,17 +224,17 @@ function warehouseMaterials(root) {
   });
 }
 
-async function buildWarehouse(stage) {
+export async function buildWarehouse(stage, canvas, context, onFallback) {
   const images = [...stage.querySelectorAll(".pack")];
   const model = await new GLTFLoader().loadAsync(sceneAsset("./warehouse.glb"));
-  const renderer = new THREE.WebGLRenderer({antialias:true,powerPreference:"default"});
+  const renderer = new THREE.WebGLRenderer({canvas, context, antialias:true});
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.08;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.shadowMap.autoUpdate = false;
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xeaf4f9);
-  scene.fog = new THREE.FogExp2(0xd9e9f3,.012);
+  scene.fog = new THREE.FogExp2(0xdce6e9,.026);
   const originals = new Map();
   model.scene.traverse(part => {
     if (!part.isMesh) return;
@@ -263,19 +259,19 @@ async function buildWarehouse(stage) {
   const fill = new THREE.DirectionalLight(0xd2e7fa,.54);
   fill.position.set(2,3,5);
   scene.add(fill);
-  const compact = stage.clientWidth < 720;
+  let compact = stage.clientWidth < 720;
   // Nothing on the bench comes within 40 cm. Keeping the near plane here
   // preserves depth precision for tape, labels and shelf hardware down the aisle.
   const camera = new THREE.PerspectiveCamera(42,1,.4,75);
   camera.position.set(0,1.6,0);
   camera.layers.enable(1);
-  const canvas = renderer.domElement;
   canvas.setAttribute("aria-hidden","true");
   stage.append(canvas);
 
   let bufferWidth = 0, bufferHeight = 0, bufferRatio = 0;
   function frameSize() {
     const width = stage.clientWidth, height = stage.clientHeight;
+    compact = width < 720;
     const ratio = Math.min(devicePixelRatio,compact ? 2 : 1.75,2048/Math.max(width,1));
     if (!width || !height || (width===bufferWidth && height===bufferHeight && ratio===bufferRatio)) return false;
     bufferWidth = width;
@@ -289,17 +285,12 @@ async function buildWarehouse(stage) {
     return true;
   }
   frameSize();
-  renderer.render(scene,camera);
-  stage.classList.add("first-frame");
 
-  // Present the actual aisle, with the HTML packs over it, before starting
-  // the environment convolution or compiling the more expensive materials.
-  const nextPaint = new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  // Keep the responsive poster visible until the packages and finished scene are ready.
   const [{warehouseAA}] = await Promise.all([
-    import(sceneAsset("./warehouse-aa.js")), nextPaint, ...images.map(image => image.decode())
+    import(sceneAsset("./warehouse-aa.js")), ...images.map(image => image.decode())
   ]);
-  // The cubemap supplies broad, fixed room lighting. Reuse the warm diffuse
-  // shaders for its six views. Fine reflections use the live floor/bench passes.
+  // Render the fixed room lighting into the cubemap using the diffuse materials.
   const probe = new THREE.PMREMGenerator(renderer);
   const environment = probe.fromScene(scene,0,.15,75,{position:new THREE.Vector3(0,1.8,-4.5),size:64});
   probe.dispose();
@@ -311,8 +302,10 @@ async function buildWarehouse(stage) {
   renderer.shadowMap.enabled = true;
   scene.environment = environment.texture;
   scene.environmentIntensity = .62;
-  scene.add(reflectiveSurface({width:8.19,length:2.025,y:1.041,z:-2.675,steel:true,compact}));
-  scene.add(reflectiveSurface({width:6.38,length:33.8,y:.0015,z:-20.2,steel:false,compact}));
+  const benchReflection = reflectiveSurface({width:8.19,length:2.025,y:1.041,z:-2.675,steel:true,compact});
+  scene.add(benchReflection);
+  // The floor initially uses the stationary environment map shared by its material.
+  let floorReflection = null;
 
   const aa = warehouseAA(renderer,compact);
   const contact = contactMaterial();
@@ -356,7 +349,9 @@ async function buildWarehouse(stage) {
 
   function layout(force = false) {
     if (!frameSize() && !force) return;
-    aa.resize();
+    aa.resize(compact);
+    benchReflection.getRenderTarget().setSize(compact ? 320 : 640,compact ? 208 : 352);
+    if (compact) { fastFrames = 0; chooseFloor(false); }
     const frustum = 2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
     for (const {image,pack,shadow,bottle} of goods) {
       const style = getComputedStyle(image);
@@ -377,65 +372,83 @@ async function buildWarehouse(stage) {
     aa.render(scene,camera);
   }
 
-  layout(true);
-  const observer = new ResizeObserver(() => layout());
-  observer.observe(stage);
-  const aim = new THREE.Vector2();
-  let visible = false, lost = false, request = 0, lastFrame = 0, elapsed = 0;
-  let grip = null, orbit = 0;
-  function animate(now) {
-    request = 0;
-    if (!visible || document.hidden || motion.matches || lost) return;
-    request = requestAnimationFrame(animate);
-    const step = now - lastFrame;
-    lastFrame = now;
-    const dt = THREE.MathUtils.clamp(step/1000,0,.09);
-    elapsed += dt;
-    const follow = 1-Math.exp(-4*dt);
-    const scroll = THREE.MathUtils.clamp(-stage.getBoundingClientRect().top/stage.clientHeight,-.5,1);
-    const travel = Math.min(1,camera.aspect/2);
-    const x = (.12*Math.sin(elapsed*.35) + aim.x*.21 + orbit*.82)*travel;
-    camera.position.x += (x - camera.position.x)*follow;
-    camera.position.y += (1.6 + aim.y*.028 + scroll*.045 - camera.position.y)*follow;
-    camera.position.z += (-.032 + Math.cos(elapsed*.37)*.032 - scroll*.105 - camera.position.z)*follow;
-    camera.lookAt(0,1.60,-3.6);
-    aa.render(scene,camera,true);
-  }
-  function schedule() {
+  let active = false, visible = true, lost = false, frame = 0, previousTime = 0;
+  let grip = null, orbit = 0, fastFrames = 0, fullQuality = false;
+  function chooseFloor(enable) {
+    if (enable === fullQuality) return;
+    fullQuality = enable;
+    if (enable && !floorReflection) {
+      floorReflection = reflectiveSurface({width:6.38,length:33.8,y:.0015,z:-20.2,steel:false,compact:false});
+      scene.add(floorReflection);
+    }
+    if (floorReflection) floorReflection.visible = enable;
     aa.reset();
-    stage.classList.toggle("first-frame", !lost);
-    stage.classList.toggle("ready", !lost);
-    if (!visible || document.hidden || motion.matches || lost) {
-      cancelAnimationFrame(request);
-      request = 0;
-    }
-    if (motion.matches && !lost) {
-      camera.position.set(0,1.6,0);
-      camera.rotation.set(0,0,0);
-      aa.render(scene,camera);
-    }
-    if (!request && visible && !document.hidden && !motion.matches && !lost) {
-      lastFrame = performance.now();
-      request = requestAnimationFrame(animate);
-    }
   }
-  new IntersectionObserver(([entry]) => {visible=entry.isIntersecting; schedule();}).observe(stage);
+  function draw(now) {
+    frame = 0;
+    if (!active || !visible || document.hidden || lost) return;
+    const delta = previousTime ? now-previousTime : 0;
+    const desired = orbit * .82 * Math.min(1, camera.aspect/2);
+    if (delta > 0 && !compact) {
+      fastFrames = delta <= 21 ? fastFrames+1 : 0;
+      if (fullQuality && delta > 42) chooseFloor(false);
+      else if (fastFrames >= 16) chooseFloor(true);
+    }
+    const remaining = desired-camera.position.x;
+    const settle = motion.matches || Math.abs(remaining) < .001;
+    camera.position.x = settle ? desired : camera.position.x + remaining*(1-Math.exp(-12*Math.min(delta || 16,90)/1000));
+    camera.lookAt(0,1.60,-3.6);
+    aa.render(scene,camera,!settle);
+    if (settle) previousTime = 0;
+    else { previousTime = now; frame = requestAnimationFrame(draw); }
+  }
+  function invalidate() {
+    if (!frame && active && visible && !document.hidden && !lost) frame = requestAnimationFrame(draw);
+  }
+  function stopFrame() {
+    cancelAnimationFrame(frame);
+    frame = previousTime = 0;
+    grip = null;
+  }
+  function setActive(value) {
+    active = value && !lost;
+    stopFrame();
+    stage.classList.toggle("interactive",active);
+    if (active) stage.tabIndex = 0;
+    else stage.removeAttribute("tabindex");
+    aa.reset();
+    invalidate();
+  }
+  function aim(value) { orbit = THREE.MathUtils.clamp(value,-1,1); invalidate(); }
+  layout(true);
+  stage.classList.add("ready");
+  stage.setAttribute("aria-keyshortcuts","ArrowLeft ArrowRight Home");
+  new ResizeObserver(() => { if (!lost) { layout(); invalidate(); } }).observe(stage);
+  new IntersectionObserver(([entry]) => {
+    visible=entry.isIntersecting;
+    if (visible) invalidate(); else stopFrame();
+  }).observe(stage);
   stage.addEventListener("pointerdown",e => {
-    if (!e.isPrimary || e.button !== 0) return;
-    grip = {x:e.clientX, orbit};
+    if (!active || !e.isPrimary || e.button !== 0) return;
+    grip = {x:e.clientX,orbit};
     stage.setPointerCapture(e.pointerId);
   });
   stage.addEventListener("pointermove",e => {
-    if (!e.isPrimary) return;
-    const rect = stage.getBoundingClientRect();
-    if (grip) orbit = THREE.MathUtils.clamp(grip.orbit - (e.clientX-grip.x)*2.4/rect.width,-1,1);
-    else if (e.pointerType !== "touch") aim.set((e.clientX-rect.left)/rect.width*2-1,1-(e.clientY-rect.top)/rect.height*2);
+    if (active && e.isPrimary && grip) aim(grip.orbit-(e.clientX-grip.x)*2.4/stage.clientWidth);
   }, {passive:true});
-  stage.addEventListener("lostpointercapture",() => {grip=null;});
-  stage.addEventListener("pointerleave",() => {if (!grip) aim.set(0,0);});
-  document.addEventListener("visibilitychange",schedule);
-  motion.addEventListener("change",schedule);
-  canvas.addEventListener("webglcontextlost",event => {event.preventDefault(); lost=true; schedule();});
-  canvas.addEventListener("webglcontextrestored",() => {lost=false; layout(true); schedule();});
-  schedule();
+  stage.addEventListener("lostpointercapture",()=>{grip=null;});
+  stage.addEventListener("keydown",e => {
+    if (!active || !["ArrowLeft","ArrowRight","Home"].includes(e.key)) return;
+    e.preventDefault();
+    aim(e.key==="Home" ? 0 : orbit+(e.key==="ArrowLeft" ? -.2 : .2));
+  });
+  document.addEventListener("visibilitychange",()=>{if (document.hidden) stopFrame(); else invalidate();});
+  motion.addEventListener("change",invalidate);
+  canvas.addEventListener("webglcontextlost",event=>{
+    event.preventDefault();
+    lost=true;
+    setActive(false);
+    onFallback();
+  });
+  return {setActive};
 }

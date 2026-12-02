@@ -6,25 +6,30 @@
   <meta name="description" content="קטלוג מזון לעסקים, בקשה לפתיחת כרטיס לקוח והזמנות סיטונאיות.">
   <meta name="robots" content="noindex,nofollow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
-  
-  <link rel="icon" href="../../static/mark.svg"><link rel="stylesheet" href="../../static/style.css">
-  <link rel="stylesheet" href="../../static/forms.css">
-  <script defer src="../../static/order.js"></script>
+
+  <link rel="icon" href="../../static/mark.svg?v=1add40e43448"><link rel="stylesheet" href="../../static/style.css?v=bc392c35693b">
+<link rel="stylesheet" href="../../static/forms.css?v=5fb37eadedca">
+
+<script defer src="../../static/form-language.js?v=84f668afa202"></script>
+<script defer src="../../static/catalog-search.js?v=db92adc3d34a"></script><script defer src="../../static/order.js?v=31fde0a3f3b3"></script>
 </head>
 <body>
+
 
 <a class="skip" href="#main">דילוג לתוכן</a>
 <header class="mast"><div class="wrap headrow">
   <a class="brand" href="../" aria-label="שוקחה, עמוד הבית" dir="ltr">SHUKHA</a>
   <nav class="island" aria-label="ניווט ראשי">
-    <a href="../catalog/">קטלוג</a>
+    <a href="../../catalog/he/">קטלוג</a>
     <a href="./">הזמנה חדשה</a>
     <a href="../#process">איך מצטרפים</a>
   </nav>
-  <div class="utilities"><a class="lang" href="../../ar/order/" lang="ar" hreflang="ar">العربية</a>
+  <div class="utilities"><a class="mobile-catalog" href="../../catalog/he/">קטלוג</a>
+  <a class="lang" href="../../ar/order/" lang="ar" hreflang="ar">العربية</a>
   <a class="desk" href="./">להזמנה</a>
   </div>
 </div></header>
+
 <main id="main" tabindex="-1">
 <div class="wrap sheet order-sheet">
   <a class="back" href="../">דף הבית</a>
@@ -40,30 +45,38 @@
     <section class="order-products" aria-labelledby="items">
       <h2 id="items" tabindex="-1">מוצרים להזמנה</h2>
       <div class="order-tools" data-tools hidden>
-        <label for="product-search">חיפוש לפי שם מוצר או ברקוד</label>
+        <label for="product-search">חיפוש לפי שם, מק״ט או ברקוד</label>
         <input id="product-search" type="search" dir="auto" autocomplete="off">
         <label for="product-category">קטגוריה</label>
-        <select id="product-category"><option value="">כל המוצרים</option><option value="grains">אורז ודגנים</option><option value="pulses">קטניות</option><option value="oils">שמני מאכל</option><option value="canned">שימורים</option></select>
+        <select id="product-category"><option value="">כל המוצרים</option><option value="grains">אורז ודגנים</option><option value="pulses">קטניות</option><option value="oils">שמני מאכל</option><option value="canned">שימורים</option><option value="fish">שימורי דגים</option><option value="cheese">גבינות</option><option value="fruit">פירות יבשים, ממרחים וסירופים</option><option value="pantry">מוצרי מזווה ושונות</option><option value="foodservice">שימורים למטבח המוסדי</option><option value="bulk">קטניות ודגנים ב־5 ק״ג</option></select>
       </div>
       <p data-empty hidden role="status">לא נמצאו מוצרים. נסו שם אחר או ברקוד.</p>
       <section class="order-group" data-category="grains">
         <h3>אורז ודגנים</h3>
-        
-        <div class="purchase-row" data-price="5200">
+
+
+        <div class="purchase-row" data-price="5200" data-barcode="7290002954187" data-alternate-name="أرز ياسمين ميدالية شقحة">
           <img loading="lazy" src="../../static/products/7290002954187.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>אורז יסמין שוקחה</strong><small>שק 5 ק״ג</small><bdi class="sku">7290002954187</bdi></div>
+          <div class="purchase-product"><strong>אורז יסמין מדליה שוקחה</strong><small>שק 5 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>5</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1002102</bdi></span>
+  <span>ברקוד <bdi>7290002954187</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 52.00</bdi><small>לאריזה</small></div>
           <div class="qty-control" dir="ltr">
-            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אורז יסמין שוקחה · שק 5 ק״ג">−</button>
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אורז יסמין מדליה שוקחה · שק 5 ק״ג">−</button>
             <input id="qty-7290002954187" name="7290002954187" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
-              aria-label="מספר אריזות אורז יסמין שוקחה · שק 5 ק״ג" >
-            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אורז יסמין שוקחה · שק 5 ק״ג">+</button>
+              aria-label="מספר אריזות אורז יסמין מדליה שוקחה · שק 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אורז יסמין מדליה שוקחה · שק 5 ק״ג">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1200">
+
+        <div class="purchase-row" data-price="1200" data-barcode="7290002954200" data-alternate-name="أرز ياسمين شقحة">
           <img loading="lazy" src="../../static/products/7290002954200.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>אורז יסמין שוקחה</strong><small>אריזה 1 ק״ג</small><bdi class="sku">7290002954200</bdi></div>
+          <div class="purchase-product"><strong>אורז יסמין שוקחה</strong><small>אריזה 1 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1002106</bdi></span>
+  <span>ברקוד <bdi>7290002954200</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 12.00</bdi><small>לאריזה</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אורז יסמין שוקחה · אריזה 1 ק״ג">−</button>
@@ -71,11 +84,15 @@
               aria-label="מספר אריזות אורז יסמין שוקחה · אריזה 1 ק״ג" >
             <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אורז יסמין שוקחה · אריזה 1 ק״ג">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1800">
+
+        <div class="purchase-row" data-price="1800" data-barcode="8906000596999" data-alternate-name="أرز بسمتي بني شقحة">
           <img loading="lazy" src="../../static/products/8906000596999.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>אורז בסמטי חום שוקחה</strong><small>אריזה 1 ק״ג</small><bdi class="sku">8906000596999</bdi></div>
+          <div class="purchase-product"><strong>אורז בסמטי חום שוקחה</strong><small>אריזה 1 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>20</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1005113</bdi></span>
+  <span>ברקוד <bdi>8906000596999</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 18.00</bdi><small>לאריזה</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אורז בסמטי חום שוקחה · אריזה 1 ק״ג">−</button>
@@ -83,11 +100,15 @@
               aria-label="מספר אריזות אורז בסמטי חום שוקחה · אריזה 1 ק״ג" >
             <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אורז בסמטי חום שוקחה · אריזה 1 ק״ג">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1000">
+
+        <div class="purchase-row" data-price="1000" data-barcode="7290006439550" data-alternate-name="برغل ناعم شقحة">
           <img loading="lazy" src="../../static/products/7290006439550.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>בורגול דק שוקחה</strong><small>אריזה 1 ק״ג</small><bdi class="sku">7290006439550</bdi></div>
+          <div class="purchase-product"><strong>בורגול דק שוקחה</strong><small>אריזה 1 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1510125</bdi></span>
+  <span>ברקוד <bdi>7290006439550</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 10.00</bdi><small>לאריזה</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · בורגול דק שוקחה · אריזה 1 ק״ג">−</button>
@@ -95,11 +116,15 @@
               aria-label="מספר אריזות בורגול דק שוקחה · אריזה 1 ק״ג" >
             <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · בורגול דק שוקחה · אריזה 1 ק״ג">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1000">
+
+        <div class="purchase-row" data-price="1000" data-barcode="7290006439543" data-alternate-name="برغل خشن شقحة">
           <img loading="lazy" src="../../static/products/7290006439543.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>בורגול עבה שוקחה</strong><small>אריזה 1 ק״ג</small><bdi class="sku">7290006439543</bdi></div>
+          <div class="purchase-product"><strong>בורגול עבה שוקחה</strong><small>אריזה 1 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1510126</bdi></span>
+  <span>ברקוד <bdi>7290006439543</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 10.00</bdi><small>לאריזה</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · בורגול עבה שוקחה · אריזה 1 ק״ג">−</button>
@@ -107,11 +132,15 @@
               aria-label="מספר אריזות בורגול עבה שוקחה · אריזה 1 ק״ג" >
             <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · בורגול עבה שוקחה · אריזה 1 ק״ג">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1600">
+
+        <div class="purchase-row" data-price="1600" data-barcode="7290006439598" data-alternate-name="فريكة شقحة">
           <img loading="lazy" src="../../static/products/7290006439598.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>פריקה שוקחה</strong><small>אריזה 800 גרם</small><bdi class="sku">7290006439598</bdi></div>
+          <div class="purchase-product"><strong>פריקה שוקחה</strong><small>אריזה 800 גרם</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1510131</bdi></span>
+  <span>ברקוד <bdi>7290006439598</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 16.00</bdi><small>לאריזה</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · פריקה שוקחה · אריזה 800 גרם">−</button>
@@ -119,11 +148,15 @@
               aria-label="מספר אריזות פריקה שוקחה · אריזה 800 גרם" >
             <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · פריקה שוקחה · אריזה 800 גרם">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1400">
+
+        <div class="purchase-row" data-price="1400" data-barcode="7290006439765" data-alternate-name="حنطة سوداء شقحة">
           <img loading="lazy" src="../../static/products/7290006439765.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>כוסמת שוקחה</strong><small>אריזה 1 ק״ג</small><bdi class="sku">7290006439765</bdi></div>
+          <div class="purchase-product"><strong>כוסמת שוקחה</strong><small>אריזה 1 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1510138</bdi></span>
+  <span>ברקוד <bdi>7290006439765</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 14.00</bdi><small>לאריזה</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · כוסמת שוקחה · אריזה 1 ק״ג">−</button>
@@ -131,23 +164,31 @@
               aria-label="מספר אריזות כוסמת שוקחה · אריזה 1 ק״ג" >
             <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · כוסמת שוקחה · אריזה 1 ק״ג">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="2200">
+
+        <div class="purchase-row" data-price="2200" data-barcode="7290015888110" data-alternate-name="كينوا بيضاء شقحة">
           <img loading="lazy" src="../../static/products/7290015888110.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>קינואה שוקחה</strong><small>אריזה 1 ק״ג</small><bdi class="sku">7290015888110</bdi></div>
+          <div class="purchase-product"><strong>קינואה לבנה שוקחה</strong><small>אריזה 1 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1510139</bdi></span>
+  <span>ברקוד <bdi>7290015888110</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 22.00</bdi><small>לאריזה</small></div>
           <div class="qty-control" dir="ltr">
-            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · קינואה שוקחה · אריזה 1 ק״ג">−</button>
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · קינואה לבנה שוקחה · אריזה 1 ק״ג">−</button>
             <input id="qty-7290015888110" name="7290015888110" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
-              aria-label="מספר אריזות קינואה שוקחה · אריזה 1 ק״ג" >
-            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · קינואה שוקחה · אריזה 1 ק״ג">+</button>
+              aria-label="מספר אריזות קינואה לבנה שוקחה · אריזה 1 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · קינואה לבנה שוקחה · אריזה 1 ק״ג">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1000">
+
+        <div class="purchase-row" data-price="1000" data-barcode="7290015888103" data-alternate-name="شعير لؤلؤي شقحة">
           <img loading="lazy" src="../../static/products/7290015888103.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>גריסי פנינה שוקחה</strong><small>אריזה 1 ק״ג</small><bdi class="sku">7290015888103</bdi></div>
+          <div class="purchase-product"><strong>גריסי פנינה שוקחה</strong><small>אריזה 1 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1510122</bdi></span>
+  <span>ברקוד <bdi>7290015888103</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 10.00</bdi><small>לאריזה</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · גריסי פנינה שוקחה · אריזה 1 ק״ג">−</button>
@@ -155,14 +196,482 @@
               aria-label="מספר אריזות גריסי פנינה שוקחה · אריזה 1 ק״ג" >
             <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · גריסי פנינה שוקחה · אריזה 1 ק״ג">+</button>
           </div>
-          
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954477" data-alternate-name="أرز متوسط الحبة صنوايت">
+          <img loading="lazy" src="../../static/products/1000102.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>אורז חצי עגול סנווייט</strong><small>5 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>6</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1000102</bdi></span>
+  <span>ברקוד <bdi>7290002954477</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אורז חצי עגול סנווייט · 5 ק״ג">−</button>
+            <input id="qty-1000102" name="1000102" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות אורז חצי עגול סנווייט · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אורז חצי עגול סנווייט · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="9310140006215" data-alternate-name="أرز متوسط الحبة صنوايت">
+          <img loading="lazy" src="../../static/products/1000107.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>אורז חצי עגול סנווייט</strong><small>2 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>9</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1000107</bdi></span>
+  <span>ברקוד <bdi>9310140006215</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אורז חצי עגול סנווייט · 2 ק״ג">−</button>
+            <input id="qty-1000107" name="1000107" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות אורז חצי עגול סנווייט · 2 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אורז חצי עגול סנווייט · 2 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954460" data-alternate-name="أرز متوسط الحبة صنوايت">
+          <img loading="lazy" src="../../static/products/1000101.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>אורז חצי עגול סנווייט</strong><small>1 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>15</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1000101</bdi></span>
+  <span>ברקוד <bdi>7290002954460</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אורז חצי עגול סנווייט · 1 ק״ג">−</button>
+            <input id="qty-1000101" name="1000101" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות אורז חצי עגול סנווייט · 1 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אורז חצי עגול סנווייט · 1 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="8410184010504" data-alternate-name="أرز متوسط الحبة سيغالا">
+          <img loading="lazy" src="../../static/products/1006104.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>אורז חצי עגול סיגאלה</strong><small>5 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>3</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1006104</bdi></span>
+  <span>ברקוד <bdi>8410184010504</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אורז חצי עגול סיגאלה · 5 ק״ג">−</button>
+            <input id="qty-1006104" name="1006104" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות אורז חצי עגול סיגאלה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אורז חצי עגול סיגאלה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="8410184010108" data-alternate-name="أرز متوسط الحبة سيغالا">
+          <img loading="lazy" src="../../static/products/1006101.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>אורז חצי עגול סיגאלה</strong><small>1 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1006101</bdi></span>
+  <span>ברקוד <bdi>8410184010108</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אורז חצי עגול סיגאלה · 1 ק״ג">−</button>
+            <input id="qty-1006101" name="1006101" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות אורז חצי עגול סיגאלה · 1 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אורז חצי עגול סיגאלה · 1 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954484" data-alternate-name="أرز متوسط الحبة صنوايت">
+          <img loading="lazy" src="../../static/products/1000103.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>אורז חצי עגול סנווייט</strong><small>10 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>1</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1000103</bdi></span>
+  <span>ברקוד <bdi>7290002954484</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אורז חצי עגול סנווייט · 10 ק״ג">−</button>
+            <input id="qty-1000103" name="1000103" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות אורז חצי עגול סנווייט · 10 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אורז חצי עגול סנווייט · 10 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888417" data-alternate-name="أرز متوسط الحبة سيغالا">
+          <img loading="lazy" src="../../static/products/1006201.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>אורז חצי עגול סיגאלה</strong><small>25 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>1</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1006201</bdi></span>
+  <span>ברקוד <bdi>7290015888417</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אורז חצי עגול סיגאלה · 25 ק״ג">−</button>
+            <input id="qty-1006201" name="1006201" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות אורז חצי עגול סיגאלה · 25 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אורז חצי עגול סיגאלה · 25 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="9310140006239" data-alternate-name="أرز متوسط الحبة صنوايت">
+          <img loading="lazy" src="../../static/products/1000201.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>אורז חצי עגול סנווייט</strong><small>25 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>1</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1000201</bdi></span>
+  <span>ברקוד <bdi>9310140006239</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אורז חצי עגול סנווייט · 25 ק״ג">−</button>
+            <input id="qty-1000201" name="1000201" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות אורז חצי עגול סנווייט · 25 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אורז חצי עגול סנווייט · 25 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954163" data-alternate-name="أرز مستدير الحبة بجعة شقحة">
+          <img loading="lazy" src="../../static/products/1009102.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>אורז עגול ברבור שוקחה</strong><small>5 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>4</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1009102</bdi></span>
+  <span>ברקוד <bdi>7290002954163</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אורז עגול ברבור שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1009102" name="1009102" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות אורז עגול ברבור שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אורז עגול ברבור שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954156" data-alternate-name="أرز مستدير الحبة بجعة شقحة">
+          <img loading="lazy" src="../../static/products/1009104.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>אורז עגול ברבור שוקחה</strong><small>1 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1009104</bdi></span>
+  <span>ברקוד <bdi>7290002954156</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אורז עגול ברבור שוקחה · 1 ק״ג">−</button>
+            <input id="qty-1009104" name="1009104" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות אורז עגול ברבור שוקחה · 1 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אורז עגול ברבור שוקחה · 1 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954200" data-alternate-name="أرز ياسمين شقحة بالعبوة الحمراء">
+          <img loading="lazy" src="../../static/products/1002101.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>אורז יסמין שוקחה באריזה אדומה</strong><small>1 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1002101</bdi></span>
+  <span>ברקוד <bdi>7290002954200</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אורז יסמין שוקחה באריזה אדומה · 1 ק״ג">−</button>
+            <input id="qty-1002101" name="1002101" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות אורז יסמין שוקחה באריזה אדומה · 1 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אורז יסמין שוקחה באריזה אדומה · 1 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954620" data-alternate-name="أرز أصفر مسلوق جزئيًا ASFAR">
+          <img loading="lazy" src="../../static/products/1004102.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>אורז פלא ASFAR</strong><small>5 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>5</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1004102</bdi></span>
+  <span>ברקוד <bdi>7290002954620</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אורז פלא ASFAR · 5 ק״ג">−</button>
+            <input id="qty-1004102" name="1004102" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות אורז פלא ASFAR · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אורז פלא ASFAR · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439376" data-alternate-name="أرز فارسي بجعة شقحة">
+          <img loading="lazy" src="../../static/products/1009107.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>אורז פרסי ברבור שוקחה</strong><small>1 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1009107</bdi></span>
+  <span>ברקוד <bdi>7290006439376</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אורז פרסי ברבור שוקחה · 1 ק״ג">−</button>
+            <input id="qty-1009107" name="1009107" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות אורז פרסי ברבור שוקחה · 1 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אורז פרסי ברבור שוקחה · 1 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439390" data-alternate-name="أرز ياسمين بجعة شقحة">
+          <img loading="lazy" src="../../static/products/1009105.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>אורז יסמין ברבור שוקחה</strong><small>1 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1009105</bdi></span>
+  <span>ברקוד <bdi>7290006439390</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אורז יסמין ברבור שוקחה · 1 ק״ג">−</button>
+            <input id="qty-1009105" name="1009105" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות אורז יסמין ברבור שוקחה · 1 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אורז יסמין ברבור שוקחה · 1 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954316" data-alternate-name="أرز النجوم">
+          <img loading="lazy" src="../../static/products/1003201.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>אורז כוכבים</strong><small>25 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>1</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1003201</bdi></span>
+  <span>ברקוד <bdi>7290002954316</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אורז כוכבים · 25 ק״ג">−</button>
+            <input id="qty-1003201" name="1003201" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות אורז כוכבים · 25 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אורז כוכבים · 25 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954217" data-alternate-name="أرز ياسمين ميدالية شقحة">
+          <img loading="lazy" src="../../static/products/1002201.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>אורז יסמין מדליה שוקחה</strong><small>25 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>1</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1002201</bdi></span>
+  <span>ברקוד <bdi>7290002954217</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אורז יסמין מדליה שוקחה · 25 ק״ג">−</button>
+            <input id="qty-1002201" name="1002201" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות אורז יסמין מדליה שוקחה · 25 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אורז יסמין מדליה שוקחה · 25 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888431" data-alternate-name="أرز أصفر مسلوق جزئيًا ASFAR">
+          <img loading="lazy" src="../../static/products/1004201.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>אורז פלא ASFAR</strong><small>25 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>1</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1004201</bdi></span>
+  <span>ברקוד <bdi>7290015888431</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אורז פלא ASFAR · 25 ק״ג">−</button>
+            <input id="qty-1004201" name="1004201" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות אורז פלא ASFAR · 25 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אורז פלא ASFAR · 25 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888028" data-alternate-name="أرز بسمتي ريحان">
+          <img loading="lazy" src="../../static/products/1005117.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>אורז בסמטי ריהן</strong><small>1 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>20</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1005117</bdi></span>
+  <span>ברקוד <bdi>7290015888028</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אורז בסמטי ריהן · 1 ק״ג">−</button>
+            <input id="qty-1005117" name="1005117" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות אורז בסמטי ריהן · 1 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אורז בסמטי ריהן · 1 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439451" data-alternate-name="أرز بسمتي غولدن">
+          <img loading="lazy" src="../../static/products/1005111.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>אורז בסמטי גולדן</strong><small>5 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>4</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1005111</bdi></span>
+  <span>ברקוד <bdi>7290006439451</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אורז בסמטי גולדן · 5 ק״ג">−</button>
+            <input id="qty-1005111" name="1005111" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות אורז בסמטי גולדן · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אורז בסמטי גולדן · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439444" data-alternate-name="أرز بسمتي غولدن">
+          <img loading="lazy" src="../../static/products/1005110.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>אורז בסמטי גולדן</strong><small>1 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>20</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1005110</bdi></span>
+  <span>ברקוד <bdi>7290006439444</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אורז בסמטי גולדן · 1 ק״ג">−</button>
+            <input id="qty-1005110" name="1005110" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות אורז בסמטי גולדן · 1 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אורז בסמטי גולדן · 1 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290008969017" data-alternate-name="أرز بسمتي روزانا في مرطبان">
+          <img loading="lazy" src="../../static/products/1005107.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>אורז בסמטי רוזאנה בצנצנת</strong><small>5 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>4</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1005107</bdi></span>
+  <span>ברקוד <bdi>7290008969017</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אורז בסמטי רוזאנה בצנצנת · 5 ק״ג">−</button>
+            <input id="qty-1005107" name="1005107" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות אורז בסמטי רוזאנה בצנצנת · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אורז בסמטי רוזאנה בצנצנת · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290008969000" data-alternate-name="أرز بسمتي روزانا في مرطبان">
+          <img loading="lazy" src="../../static/products/1005106.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>אורז בסמטי רוזאנה בצנצנת</strong><small>2 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>10</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1005106</bdi></span>
+  <span>ברקוד <bdi>7290008969000</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אורז בסמטי רוזאנה בצנצנת · 2 ק״ג">−</button>
+            <input id="qty-1005106" name="1005106" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות אורז בסמטי רוזאנה בצנצנת · 2 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אורז בסמטי רוזאנה בצנצנת · 2 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888042" data-alternate-name="أرز بسمتي ريحان">
+          <img loading="lazy" src="../../static/products/1005118.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>אורז בסמטי ריהן</strong><small>5 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>4</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1005118</bdi></span>
+  <span>ברקוד <bdi>7290015888042</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אורז בסמטי ריהן · 5 ק״ג">−</button>
+            <input id="qty-1005118" name="1005118" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות אורז בסמטי ריהן · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אורז בסמטי ריהן · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="183837123408" data-alternate-name="أرز بسمتي كنوز الهند">
+          <img loading="lazy" src="../../static/products/1005120.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>אורז בסמטי אוצרות הודו</strong><small>5 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>4</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1005120</bdi></span>
+  <span>ברקוד <bdi>183837123408</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אורז בסמטי אוצרות הודו · 5 ק״ג">−</button>
+            <input id="qty-1005120" name="1005120" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות אורז בסמטי אוצרות הודו · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אורז בסמטי אוצרות הודו · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439574" data-alternate-name="برغل خشن جدًا شقحة">
+          <img loading="lazy" src="../../static/products/1510141.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>בורגול גס שוקחה</strong><small>1 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1510141</bdi></span>
+  <span>ברקוד <bdi>7290006439574</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · בורגול גס שוקחה · 1 ק״ג">−</button>
+            <input id="qty-1510141" name="1510141" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות בורגול גס שוקחה · 1 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · בורגול גס שוקחה · 1 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439697" data-alternate-name="قمح شقحة">
+          <img loading="lazy" src="../../static/products/1510121.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>חיטה שוקחה</strong><small>1 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1510121</bdi></span>
+  <span>ברקוד <bdi>7290006439697</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · חיטה שוקחה · 1 ק״ג">−</button>
+            <input id="qty-1510121" name="1510121" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות חיטה שוקחה · 1 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · חיטה שוקחה · 1 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954958" data-alternate-name="رقائق شوفان سميكة">
+          <img loading="lazy" src="../../static/products/1510143.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>שיבולת שועל עבה</strong><small>500 גרם</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1510143</bdi></span>
+  <span>ברקוד <bdi>7290002954958</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · שיבולת שועל עבה · 500 גרם">−</button>
+            <input id="qty-1510143" name="1510143" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות שיבולת שועל עבה · 500 גרם" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · שיבולת שועל עבה · 500 גרם">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439680" data-alternate-name="شعير مقشور شقحة">
+          <img loading="lazy" src="../../static/products/1510137.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>גריסים שוקחה</strong><small>1 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1510137</bdi></span>
+  <span>ברקוד <bdi>7290006439680</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · גריסים שוקחה · 1 ק״ג">−</button>
+            <input id="qty-1510137" name="1510137" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות גריסים שוקחה · 1 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · גריסים שוקחה · 1 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439499" data-alternate-name="ذرة فشار شقحة">
+          <img loading="lazy" src="../../static/products/1510130.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>פופקורן שוקחה</strong><small>1 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1510130</bdi></span>
+  <span>ברקוד <bdi>7290006439499</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · פופקורן שוקחה · 1 ק״ג">−</button>
+            <input id="qty-1510130" name="1510130" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות פופקורן שוקחה · 1 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · פופקורן שוקחה · 1 ק״ג">+</button>
+          </div>
+
         </div>
       </section><section class="order-group" data-category="pulses">
         <h3>קטניות</h3>
-        
-        <div class="purchase-row" data-price="1200">
+
+
+        <div class="purchase-row" data-price="1200" data-barcode="7290006439475" data-alternate-name="عدس أخضر شقحة">
           <img loading="lazy" src="../../static/products/7290006439475.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>עדשים ירוקות שוקחה</strong><small>אריזה 1 ק״ג</small><bdi class="sku">7290006439475</bdi></div>
+          <div class="purchase-product"><strong>עדשים ירוקות שוקחה</strong><small>אריזה 1 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1510128</bdi></span>
+  <span>ברקוד <bdi>7290006439475</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 12.00</bdi><small>לאריזה</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · עדשים ירוקות שוקחה · אריזה 1 ק״ג">−</button>
@@ -170,11 +679,15 @@
               aria-label="מספר אריזות עדשים ירוקות שוקחה · אריזה 1 ק״ג" >
             <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · עדשים ירוקות שוקחה · אריזה 1 ק״ג">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1200">
+
+        <div class="purchase-row" data-price="1200" data-barcode="7290006439468" data-alternate-name="عدس أحمر شقحة">
           <img loading="lazy" src="../../static/products/7290006439468.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>עדשים אדומות שוקחה</strong><small>אריזה 1 ק״ג</small><bdi class="sku">7290006439468</bdi></div>
+          <div class="purchase-product"><strong>עדשים אדומות שוקחה</strong><small>אריזה 1 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1510129</bdi></span>
+  <span>ברקוד <bdi>7290006439468</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 12.00</bdi><small>לאריזה</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · עדשים אדומות שוקחה · אריזה 1 ק״ג">−</button>
@@ -182,11 +695,15 @@
               aria-label="מספר אריזות עדשים אדומות שוקחה · אריזה 1 ק״ג" >
             <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · עדשים אדומות שוקחה · אריזה 1 ק״ג">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1400">
+
+        <div class="purchase-row" data-price="1400" data-barcode="7290006439536" data-alternate-name="حمّص شقحة">
           <img loading="lazy" src="../../static/products/7290006439536.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>חומוס שוקחה</strong><small>אריזה 1 ק״ג</small><bdi class="sku">7290006439536</bdi></div>
+          <div class="purchase-product"><strong>חומוס שוקחה</strong><small>אריזה 1 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1510124</bdi></span>
+  <span>ברקוד <bdi>7290006439536</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 14.00</bdi><small>לאריזה</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · חומוס שוקחה · אריזה 1 ק״ג">−</button>
@@ -194,11 +711,15 @@
               aria-label="מספר אריזות חומוס שוקחה · אריזה 1 ק״ג" >
             <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · חומוס שוקחה · אריזה 1 ק״ג">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1600">
+
+        <div class="purchase-row" data-price="1600" data-barcode="7290002954736" data-alternate-name="عدس أسود شقحة">
           <img loading="lazy" src="../../static/products/7290002954736.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>עדשים שחורות שוקחה</strong><small>אריזה 1 ק״ג</small><bdi class="sku">7290002954736</bdi></div>
+          <div class="purchase-product"><strong>עדשים שחורות שוקחה</strong><small>אריזה 1 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1510134</bdi></span>
+  <span>ברקוד <bdi>7290002954736</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 16.00</bdi><small>לאריזה</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · עדשים שחורות שוקחה · אריזה 1 ק״ג">−</button>
@@ -206,11 +727,15 @@
               aria-label="מספר אריזות עדשים שחורות שוקחה · אריזה 1 ק״ג" >
             <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · עדשים שחורות שוקחה · אריזה 1 ק״ג">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1400">
+
+        <div class="purchase-row" data-price="1400" data-barcode="7290006439482" data-alternate-name="فاصولياء بيضاء شقحة">
           <img loading="lazy" src="../../static/products/7290006439482.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>שעועית לבנה שוקחה</strong><small>אריזה 1 ק״ג</small><bdi class="sku">7290006439482</bdi></div>
+          <div class="purchase-product"><strong>שעועית לבנה שוקחה</strong><small>אריזה 1 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1510127</bdi></span>
+  <span>ברקוד <bdi>7290006439482</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 14.00</bdi><small>לאריזה</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · שעועית לבנה שוקחה · אריזה 1 ק״ג">−</button>
@@ -218,11 +743,15 @@
               aria-label="מספר אריזות שעועית לבנה שוקחה · אריזה 1 ק״ג" >
             <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · שעועית לבנה שוקחה · אריזה 1 ק״ג">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1500">
+
+        <div class="purchase-row" data-price="1500" data-barcode="7290006439710" data-alternate-name="فاصولياء حمراء شقحة">
           <img loading="lazy" src="../../static/products/7290006439710.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>שעועית אדומה שוקחה</strong><small>אריזה 1 ק״ג</small><bdi class="sku">7290006439710</bdi></div>
+          <div class="purchase-product"><strong>שעועית אדומה שוקחה</strong><small>אריזה 1 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1510140</bdi></span>
+  <span>ברקוד <bdi>7290006439710</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 15.00</bdi><small>לאריזה</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · שעועית אדומה שוקחה · אריזה 1 ק״ג">−</button>
@@ -230,11 +759,15 @@
               aria-label="מספר אריזות שעועית אדומה שוקחה · אריזה 1 ק״ג" >
             <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · שעועית אדומה שוקחה · אריזה 1 ק״ג">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1200">
+
+        <div class="purchase-row" data-price="1200" data-barcode="7290006439529" data-alternate-name="فول صغير شقحة">
           <img loading="lazy" src="../../static/products/7290006439529.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>פול קטן שוקחה</strong><small>אריזה 1 ק״ג</small><bdi class="sku">7290006439529</bdi></div>
+          <div class="purchase-product"><strong>פול קטן שוקחה</strong><small>אריזה 1 ק״ג</small><small class="package-ids">
+
+  <span>ברקוד <bdi>7290006439529</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 12.00</bdi><small>לאריזה</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · פול קטן שוקחה · אריזה 1 ק״ג">−</button>
@@ -242,11 +775,15 @@
               aria-label="מספר אריזות פול קטן שוקחה · אריזה 1 ק״ג" >
             <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · פול קטן שוקחה · אריזה 1 ק״ג">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1400">
+
+        <div class="purchase-row" data-price="1400" data-barcode="7290006439581" data-alternate-name="ترمس حلو شقحة">
           <img loading="lazy" src="../../static/products/7290006439581.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>תורמוס מתוק שוקחה</strong><small>אריזה 1 ק״ג</small><bdi class="sku">7290006439581</bdi></div>
+          <div class="purchase-product"><strong>תורמוס מתוק שוקחה</strong><small>אריזה 1 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1510132</bdi></span>
+  <span>ברקוד <bdi>7290006439581</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 14.00</bdi><small>לאריזה</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · תורמוס מתוק שוקחה · אריזה 1 ק״ג">−</button>
@@ -254,11 +791,15 @@
               aria-label="מספר אריזות תורמוס מתוק שוקחה · אריזה 1 ק״ג" >
             <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · תורמוס מתוק שוקחה · אריזה 1 ק״ג">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1000">
+
+        <div class="purchase-row" data-price="1000" data-barcode="7290006439703" data-alternate-name="بازلاء مجروشة شقحة">
           <img loading="lazy" src="../../static/products/7290006439703.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>אפונה חצאים שוקחה</strong><small>אריזה 1 ק״ג</small><bdi class="sku">7290006439703</bdi></div>
+          <div class="purchase-product"><strong>אפונה חצאים שוקחה</strong><small>אריזה 1 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1510136</bdi></span>
+  <span>ברקוד <bdi>7290006439703</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 10.00</bdi><small>לאריזה</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אפונה חצאים שוקחה · אריזה 1 ק״ג">−</button>
@@ -266,14 +807,50 @@
               aria-label="מספר אריזות אפונה חצאים שוקחה · אריזה 1 ק״ג" >
             <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אפונה חצאים שוקחה · אריזה 1 ק״ג">+</button>
           </div>
-          
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888325" data-alternate-name="حمّص عملاق شقحة">
+          <img loading="lazy" src="../../static/products/1510118.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>חומוס ענק שוקחה</strong><small>1 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1510118</bdi></span>
+  <span>ברקוד <bdi>7290015888325</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · חומוס ענק שוקחה · 1 ק״ג">−</button>
+            <input id="qty-1510118" name="1510118" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות חומוס ענק שוקחה · 1 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · חומוס ענק שוקחה · 1 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439512" data-alternate-name="فول كبير شقحة">
+          <img loading="lazy" src="../../static/products/1510133.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>פול גדול שוקחה</strong><small>750 גרם</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1510133</bdi></span>
+  <span>ברקוד <bdi>7290006439512</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · פול גדול שוקחה · 750 גרם">−</button>
+            <input id="qty-1510133" name="1510133" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות פול גדול שוקחה · 750 גרם" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · פול גדול שוקחה · 750 גרם">+</button>
+          </div>
+
         </div>
       </section><section class="order-group" data-category="oils">
         <h3>שמני מאכל</h3>
-        
-        <div class="purchase-row" data-price="1200">
+
+
+        <div class="purchase-row" data-price="1200" data-barcode="7290002954040" data-alternate-name="زيت ذرة شقحة">
           <img loading="lazy" src="../../static/products/7290002954040.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>שמן תירס שוקחה</strong><small>בקבוק 1 ליטר</small><bdi class="sku">7290002954040</bdi></div>
+          <div class="purchase-product"><strong>שמן תירס שוקחה</strong><small>בקבוק 1 ליטר</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1202106</bdi></span>
+  <span>ברקוד <bdi>7290002954040</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 12.00</bdi><small>לאריזה</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · שמן תירס שוקחה · בקבוק 1 ליטר">−</button>
@@ -281,11 +858,15 @@
               aria-label="מספר אריזות שמן תירס שוקחה · בקבוק 1 ליטר" >
             <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · שמן תירס שוקחה · בקבוק 1 ליטר">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="3200">
+
+        <div class="purchase-row" data-price="3200" data-barcode="7290002954026" data-alternate-name="زيت ذرة شقحة">
           <img loading="lazy" src="../../static/products/7290002954026.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>שמן תירס שוקחה</strong><small>בקבוק 3 ליטר</small><bdi class="sku">7290002954026</bdi></div>
+          <div class="purchase-product"><strong>שמן תירס שוקחה</strong><small>בקבוק 3 ליטר</small><small class="case-size">אריזות בקרטון · <bdi>6</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1202103</bdi></span>
+  <span>ברקוד <bdi>7290002954026</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 32.00</bdi><small>לאריזה</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · שמן תירס שוקחה · בקבוק 3 ליטר">−</button>
@@ -293,11 +874,15 @@
               aria-label="מספר אריזות שמן תירס שוקחה · בקבוק 3 ליטר" >
             <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · שמן תירס שוקחה · בקבוק 3 ליטר">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="2200">
+
+        <div class="purchase-row" data-price="2200" data-barcode="7290015888004" data-alternate-name="زيت ذرة شقحة">
           <img loading="lazy" src="../../static/products/7290015888004.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>שמן תירס שוקחה</strong><small>בקבוק 2 ליטר</small><bdi class="sku">7290015888004</bdi></div>
+          <div class="purchase-product"><strong>שמן תירס שוקחה</strong><small>בקבוק 2 ליטר</small><small class="case-size">אריזות בקרטון · <bdi>6</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1202102</bdi></span>
+  <span>ברקוד <bdi>7290015888004</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 22.00</bdi><small>לאריזה</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · שמן תירס שוקחה · בקבוק 2 ליטר">−</button>
@@ -305,11 +890,15 @@
               aria-label="מספר אריזות שמן תירס שוקחה · בקבוק 2 ליטר" >
             <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · שמן תירס שוקחה · בקבוק 2 ליטר">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="5000">
+
+        <div class="purchase-row" data-price="5000" data-barcode="7290002954095" data-alternate-name="زيت ذرة شقحة">
           <img loading="lazy" src="../../static/products/7290002954095.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>שמן תירס שוקחה</strong><small>בקבוק 5 ליטר</small><bdi class="sku">7290002954095</bdi></div>
+          <div class="purchase-product"><strong>שמן תירס שוקחה</strong><small>בקבוק 5 ליטר</small><small class="case-size">אריזות בקרטון · <bdi>4</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1202104</bdi></span>
+  <span>ברקוד <bdi>7290002954095</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 50.00</bdi><small>לאריזה</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · שמן תירס שוקחה · בקבוק 5 ליטר">−</button>
@@ -317,14 +906,178 @@
               aria-label="מספר אריזות שמן תירס שוקחה · בקבוק 5 ליטר" >
             <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · שמן תירס שוקחה · בקבוק 5 ליטר">+</button>
           </div>
-          
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439048" data-alternate-name="زيت كانولا شقحة">
+          <img loading="lazy" src="../../static/products/1203111.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>שמן קנולה שוקחה</strong><small>3 ליטר</small><small class="case-size">אריזות בקרטון · <bdi>6</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1203111</bdi></span>
+  <span>ברקוד <bdi>7290006439048</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · שמן קנולה שוקחה · 3 ליטר">−</button>
+            <input id="qty-1203111" name="1203111" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות שמן קנולה שוקחה · 3 ליטר" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · שמן קנולה שוקחה · 3 ליטר">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439031" data-alternate-name="زيت كانولا شقحة">
+          <img loading="lazy" src="../../static/products/1203104.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>שמן קנולה שוקחה</strong><small>1 ליטר</small><small class="case-size">אריזות בקרטון · <bdi>15</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1203104</bdi></span>
+  <span>ברקוד <bdi>7290006439031</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · שמן קנולה שוקחה · 1 ליטר">−</button>
+            <input id="qty-1203104" name="1203104" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות שמן קנולה שוקחה · 1 ליטר" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · שמן קנולה שוקחה · 1 ליטר">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888301" data-alternate-name="زيت دوّار الشمس شقحة">
+          <img loading="lazy" src="../../static/products/1201103.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>שמן חמניות שוקחה</strong><small>3 ליטר</small><small class="case-size">אריזות בקרטון · <bdi>6</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1201103</bdi></span>
+  <span>ברקוד <bdi>7290015888301</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · שמן חמניות שוקחה · 3 ליטר">−</button>
+            <input id="qty-1201103" name="1201103" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות שמן חמניות שוקחה · 3 ליטר" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · שמן חמניות שוקחה · 3 ליטר">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888202" data-alternate-name="زيت دوّار الشمس شقحة">
+          <img loading="lazy" src="../../static/products/1201105.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>שמן חמניות שוקחה</strong><small>2 ליטר</small><small class="case-size">אריזות בקרטון · <bdi>6</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1201105</bdi></span>
+  <span>ברקוד <bdi>7290015888202</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · שמן חמניות שוקחה · 2 ליטר">−</button>
+            <input id="qty-1201105" name="1201105" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות שמן חמניות שוקחה · 2 ליטר" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · שמן חמניות שוקחה · 2 ליטר">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888196" data-alternate-name="زيت دوّار الشمس شقحة">
+          <img loading="lazy" src="../../static/products/1201101.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>שמן חמניות שוקחה</strong><small>1 ליטר</small><small class="case-size">אריזות בקרטון · <bdi>15</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1201101</bdi></span>
+  <span>ברקוד <bdi>7290015888196</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · שמן חמניות שוקחה · 1 ליטר">−</button>
+            <input id="qty-1201101" name="1201101" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות שמן חמניות שוקחה · 1 ליטר" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · שמן חמניות שוקחה · 1 ליטר">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954552" data-alternate-name="زيت صويا شقحة">
+          <img loading="lazy" src="../../static/products/1200104.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>שמן סויה שוקחה</strong><small>3 ליטר</small><small class="case-size">אריזות בקרטון · <bdi>6</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1200104</bdi></span>
+  <span>ברקוד <bdi>7290002954552</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · שמן סויה שוקחה · 3 ליטר">−</button>
+            <input id="qty-1200104" name="1200104" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות שמן סויה שוקחה · 3 ליטר" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · שמן סויה שוקחה · 3 ליטר">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888479" data-alternate-name="زيت صويا شقحة">
+          <img loading="lazy" src="../../static/products/1200101.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>שמן סויה שוקחה</strong><small>2.5 ליטר</small><small class="case-size">אריזות בקרטון · <bdi>6</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1200101</bdi></span>
+  <span>ברקוד <bdi>7290015888479</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · שמן סויה שוקחה · 2.5 ליטר">−</button>
+            <input id="qty-1200101" name="1200101" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות שמן סויה שוקחה · 2.5 ליטר" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · שמן סויה שוקחה · 2.5 ליטר">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888219" data-alternate-name="زيت دوّار الشمس شقحة">
+          <img loading="lazy" src="../../static/products/1201104.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>שמן חמניות שוקחה</strong><small>5 ליטר</small><small class="case-size">אריזות בקרטון · <bdi>3</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1201104</bdi></span>
+  <span>ברקוד <bdi>7290015888219</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · שמן חמניות שוקחה · 5 ליטר">−</button>
+            <input id="qty-1201104" name="1201104" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות שמן חמניות שוקחה · 5 ליטר" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · שמן חמניות שוקחה · 5 ליטר">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954354" data-alternate-name="زيت نخيل غير مهدرج">
+          <img loading="lazy" src="../../static/products/2302107.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>שמן דקל לא מוקשה</strong><small>1 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2302107</bdi></span>
+  <span>ברקוד <bdi>7290002954354</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · שמן דקל לא מוקשה · 1 ק״ג">−</button>
+            <input id="qty-2302107" name="2302107" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות שמן דקל לא מוקשה · 1 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · שמן דקל לא מוקשה · 1 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888516" data-alternate-name="زيت صويا شقحة">
+          <img loading="lazy" src="../../static/products/1200103.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>שמן סויה שוקחה</strong><small>5 ליטר</small><small class="case-size">אריזות בקרטון · <bdi>4</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1200103</bdi></span>
+  <span>ברקוד <bdi>7290015888516</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · שמן סויה שוקחה · 5 ליטר">−</button>
+            <input id="qty-1200103" name="1200103" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות שמן סויה שוקחה · 5 ליטר" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · שמן סויה שוקחה · 5 ליטר">+</button>
+          </div>
+
         </div>
       </section><section class="order-group" data-category="canned">
         <h3>שימורים</h3>
-        
-        <div class="purchase-row" data-price="600">
+
+
+        <div class="purchase-row" data-price="600" data-barcode="7290015888387" data-alternate-name="فول مدمّس شقحة">
           <img loading="lazy" src="../../static/products/7290015888387.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>פול מצרי שוקחה</strong><small>פחית 400 גרם</small><bdi class="sku">7290015888387</bdi></div>
+          <div class="purchase-product"><strong>פול מצרי שוקחה</strong><small>פחית 400 גרם</small><small class="package-ids">
+
+  <span>ברקוד <bdi>7290015888387</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 6.00</bdi><small>לאריזה</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · פול מצרי שוקחה · פחית 400 גרם">−</button>
@@ -332,11 +1085,15 @@
               aria-label="מספר אריזות פול מצרי שוקחה · פחית 400 גרם" >
             <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · פול מצרי שוקחה · פחית 400 גרם">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="650">
+
+        <div class="purchase-row" data-price="650" data-barcode="7290015888394" data-alternate-name="فول مدمّس حار شقحة">
           <img loading="lazy" src="../../static/products/7290015888394.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>פול מצרי חריף שוקחה</strong><small>פחית 400 גרם</small><bdi class="sku">7290015888394</bdi></div>
+          <div class="purchase-product"><strong>פול מצרי חריף שוקחה</strong><small>פחית 400 גרם</small><small class="package-ids">
+
+  <span>ברקוד <bdi>7290015888394</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 6.50</bdi><small>לאריזה</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · פול מצרי חריף שוקחה · פחית 400 גרם">−</button>
@@ -344,23 +1101,31 @@
               aria-label="מספר אריזות פול מצרי חריף שוקחה · פחית 400 גרם" >
             <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · פול מצרי חריף שוקחה · פחית 400 גרם">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1200">
+
+        <div class="purchase-row" data-price="1200" data-barcode="7290008969840" data-alternate-name="شرائح أناناس كاملة شقحة">
           <img loading="lazy" src="../../static/products/7290008969840.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>פרוסות אננס שוקחה</strong><small>פחית 800 גרם</small><bdi class="sku">7290008969840</bdi></div>
+          <div class="purchase-product"><strong>אננס שוקחה בפרוסות שלמות</strong><small>פחית 800 גרם</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1904154</bdi></span>
+  <span>ברקוד <bdi>7290008969840</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 12.00</bdi><small>לאריזה</small></div>
           <div class="qty-control" dir="ltr">
-            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · פרוסות אננס שוקחה · פחית 800 גרם">−</button>
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אננס שוקחה בפרוסות שלמות · פחית 800 גרם">−</button>
             <input id="qty-7290008969840" name="7290008969840" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
-              aria-label="מספר אריזות פרוסות אננס שוקחה · פחית 800 גרם" >
-            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · פרוסות אננס שוקחה · פחית 800 גרם">+</button>
+              aria-label="מספר אריזות אננס שוקחה בפרוסות שלמות · פחית 800 גרם" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אננס שוקחה בפרוסות שלמות · פחית 800 גרם">+</button>
           </div>
-          
+
         </div>
-        <div class="purchase-row" data-price="1200">
+
+        <div class="purchase-row" data-price="1200" data-barcode="7290015888158" data-alternate-name="كوكتيل فواكه شقحة">
           <img loading="lazy" src="../../static/products/7290015888158.webp" alt="" width="48" height="60">
-          <div class="purchase-product"><strong>קוקטייל פירות שוקחה</strong><small>פחית 800 גרם</small><bdi class="sku">7290015888158</bdi></div>
+          <div class="purchase-product"><strong>קוקטייל פירות שוקחה</strong><small>פחית 800 גרם</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1904152</bdi></span>
+  <span>ברקוד <bdi>7290015888158</bdi></span>
+</small></div>
           <div class="unit-price"><bdi>₪ 12.00</bdi><small>לאריזה</small></div>
           <div class="qty-control" dir="ltr">
             <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · קוקטייל פירות שוקחה · פחית 800 גרם">−</button>
@@ -368,7 +1133,1369 @@
               aria-label="מספר אריזות קוקטייל פירות שוקחה · פחית 800 גרם" >
             <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · קוקטייל פירות שוקחה · פחית 800 גרם">+</button>
           </div>
-          
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439185" data-alternate-name="قطع أناناس شقحة">
+          <img loading="lazy" src="../../static/products/1904142.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>אננס חתוך שוקחה</strong><small>565 גרם</small><small class="case-size">אריזות בקרטון · <bdi>24</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1904142</bdi></span>
+  <span>ברקוד <bdi>7290006439185</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אננס חתוך שוקחה · 565 גרם">−</button>
+            <input id="qty-1904142" name="1904142" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות אננס חתוך שוקחה · 565 גרם" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אננס חתוך שוקחה · 565 גרם">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290008969208" data-alternate-name="قطع أناناس شقحة">
+          <img loading="lazy" src="../../static/products/1904157.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>אננס חתוך שוקחה</strong><small>800 גרם</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1904157</bdi></span>
+  <span>ברקוד <bdi>7290008969208</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אננס חתוך שוקחה · 800 גרם">−</button>
+            <input id="qty-1904157" name="1904157" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות אננס חתוך שוקחה · 800 גרם" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אננס חתוך שוקחה · 800 גרם">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="38900014278" data-alternate-name="قطع أناناس دول">
+          <img loading="lazy" src="../../static/products/2401142.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>חתיכות אננס Dole</strong><small>מארז 3 × 227 גרם</small><small class="case-size">אריזות בקרטון · <bdi>8</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2401142</bdi></span>
+  <span>ברקוד <bdi>38900014278</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · חתיכות אננס Dole · מארז 3 × 227 גרם">−</button>
+            <input id="qty-2401142" name="2401142" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות חתיכות אננס Dole · מארז 3 × 227 גרם" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · חתיכות אננס Dole · מארז 3 × 227 גרם">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="38900770204" data-alternate-name="كوكتيل فواكه دول">
+          <img loading="lazy" src="../../static/products/2401146.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>קוקטייל פירות Dole</strong><small>מארז 3 × 227 גרם</small><small class="case-size">אריזות בקרטון · <bdi>8</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2401146</bdi></span>
+  <span>ברקוד <bdi>38900770204</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · קוקטייל פירות Dole · מארז 3 × 227 גרם">−</button>
+            <input id="qty-2401146" name="2401146" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות קוקטייל פירות Dole · מארז 3 × 227 גרם" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · קוקטייל פירות Dole · מארז 3 × 227 גרם">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006884473" data-alternate-name="كبّر بالخل">
+          <img loading="lazy" src="../../static/products/2401190.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>צלפים בחומץ</strong><small>350 גרם</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2401190</bdi></span>
+  <span>ברקוד <bdi>7290006884473</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · צלפים בחומץ · 350 גרם">−</button>
+            <input id="qty-2401190" name="2401190" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות צלפים בחומץ · 350 גרם" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · צלפים בחומץ · 350 גרם">+</button>
+          </div>
+
+        </div>
+      </section><section class="order-group" data-category="fish">
+        <h3>שימורי דגים</h3>
+
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888400" data-alternate-name="قطع تونة فاتحة شقحة">
+          <img loading="lazy" src="../../static/products/1903110.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>נתחי טונה בהירה שוקחה</strong><small>מארז 4 × 140 גרם</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1903110</bdi></span>
+  <span>ברקוד <bdi>7290015888400</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · נתחי טונה בהירה שוקחה · מארז 4 × 140 גרם">−</button>
+            <input id="qty-1903110" name="1903110" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות נתחי טונה בהירה שוקחה · מארז 4 × 140 גרם" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · נתחי טונה בהירה שוקחה · מארז 4 × 140 גרם">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888363" data-alternate-name="سردين شقحة بالزيت النباتي الحار">
+          <img loading="lazy" src="../../static/products/1901102.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>סרדינים שוקחה בשמן צמחי חריף</strong><small>125 גרם</small><small class="case-size">אריזות בקרטון · <bdi>50</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1901102</bdi></span>
+  <span>ברקוד <bdi>7290015888363</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · סרדינים שוקחה בשמן צמחי חריף · 125 גרם">−</button>
+            <input id="qty-1901102" name="1901102" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות סרדינים שוקחה בשמן צמחי חריף · 125 גרם" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · סרדינים שוקחה בשמן צמחי חריף · 125 גרם">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888356" data-alternate-name="سردين شقحة بالزيت النباتي">
+          <img loading="lazy" src="../../static/products/1901101.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>סרדינים שוקחה בשמן צמחי</strong><small>125 גרם</small><small class="case-size">אריזות בקרטון · <bdi>50</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1901101</bdi></span>
+  <span>ברקוד <bdi>7290015888356</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · סרדינים שוקחה בשמן צמחי · 125 גרם">−</button>
+            <input id="qty-1901101" name="1901101" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות סרדינים שוקחה בשמן צמחי · 125 גרם" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · סרדינים שוקחה בשמן צמחי · 125 גרם">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="5600395034748" data-alternate-name="ماكريل صغير بزيت الزيتون العضوي GOODAY">
+          <img loading="lazy" src="../../static/products/2401225.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>מקרלים קטנים בשמן זית אורגני GOODAY</strong><small>120 גרם</small><small class="case-size">אריזות בקרטון · <bdi>50</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2401225</bdi></span>
+  <span>ברקוד <bdi>5600395034748</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · מקרלים קטנים בשמן זית אורגני GOODAY · 120 גרם">−</button>
+            <input id="qty-2401225" name="2401225" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות מקרלים קטנים בשמן זית אורגני GOODAY · 120 גרם" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · מקרלים קטנים בשמן זית אורגני GOODAY · 120 גרם">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="5600395034076" data-alternate-name="قطع تونة فاتحة بزيت الزيتون العضوي GOODAY">
+          <img loading="lazy" src="../../static/products/2401216.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>נתחי טונה בהירה בשמן זית אורגני GOODAY</strong><small>110 גרם</small><small class="case-size">אריזות בקרטון · <bdi>50</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2401216</bdi></span>
+  <span>ברקוד <bdi>5600395034076</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · נתחי טונה בהירה בשמן זית אורגני GOODAY · 110 גרם">−</button>
+            <input id="qty-2401216" name="2401216" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות נתחי טונה בהירה בשמן זית אורגני GOODAY · 110 גרם" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · נתחי טונה בהירה בשמן זית אורגני GOODAY · 110 גרם">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="5600395034083" data-alternate-name="سردين بزيت الزيتون العضوي GOODAY">
+          <img loading="lazy" src="../../static/products/2401215.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>סרדינים בשמן זית אורגני GOODAY</strong><small>120 גרם</small><small class="case-size">אריזות בקרטון · <bdi>50</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2401215</bdi></span>
+  <span>ברקוד <bdi>5600395034083</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · סרדינים בשמן זית אורגני GOODAY · 120 גרם">−</button>
+            <input id="qty-2401215" name="2401215" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות סרדינים בשמן זית אורגני GOODAY · 120 גרם" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · סרדינים בשמן זית אורגני GOODAY · 120 גרם">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7027110217930" data-alternate-name="كبد سمك القد في زيته كينغ أوسكار">
+          <img loading="lazy" src="../../static/products/2401222.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>כבד דג שיבוט בשמן הדג King Oscar</strong><small>121 גרם</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2401222</bdi></span>
+  <span>ברקוד <bdi>7027110217930</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · כבד דג שיבוט בשמן הדג King Oscar · 121 גרם">−</button>
+            <input id="qty-2401222" name="2401222" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות כבד דג שיבוט בשמן הדג King Oscar · 121 גרם" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · כבד דג שיבוט בשמן הדג King Oscar · 121 גרם">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="5705550300963" data-alternate-name="بطارخ سمك القد">
+          <img loading="lazy" src="../../static/products/2401164.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>ביצי דג שיבוט</strong><small>200 גרם</small><small class="case-size">אריזות בקרטון · <bdi>24</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2401164</bdi></span>
+  <span>ברקוד <bdi>5705550300963</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · ביצי דג שיבוט · 200 גרם">−</button>
+            <input id="qty-2401164" name="2401164" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות ביצי דג שיבוט · 200 גרם" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · ביצי דג שיבוט · 200 גרם">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="8412604985157" data-alternate-name="قطع تونة ألباكور بيضاء بزيت الزيتون Janus">
+          <img loading="lazy" src="../../static/products/2401227.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>גושי טונה לבנה אלבקור בשמן זית Janus</strong><small>160 גרם</small><small class="case-size">אריזות בקרטון · <bdi>24</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2401227</bdi></span>
+  <span>ברקוד <bdi>8412604985157</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · גושי טונה לבנה אלבקור בשמן זית Janus · 160 גרם">−</button>
+            <input id="qty-2401227" name="2401227" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות גושי טונה לבנה אלבקור בשמן זית Janus · 160 גרם" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · גושי טונה לבנה אלבקור בשמן זית Janus · 160 גרם">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="8412604985164" data-alternate-name="تونة فاتحة بزيت الزيتون Janus">
+          <img loading="lazy" src="../../static/products/2401229.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>טונה בהירה בשמן זית Janus</strong><small>110 גרם</small><small class="case-size">אריזות בקרטון · <bdi>24</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2401229</bdi></span>
+  <span>ברקוד <bdi>8412604985164</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · טונה בהירה בשמן זית Janus · 110 גרם">−</button>
+            <input id="qty-2401229" name="2401229" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות טונה בהירה בשמן זית Janus · 110 גרם" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · טונה בהירה בשמן זית Janus · 110 גרם">+</button>
+          </div>
+
+        </div>
+      </section><section class="order-group" data-category="cheese">
+        <h3>גבינות</h3>
+
+
+        <div class="purchase-row" data-price="" data-barcode="3073781161700" data-alternate-name="جبنة مثلثات البقرة الضاحكة">
+          <img loading="lazy" src="../../static/products/2004103.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>גבינת משולשים לה ואש קי רי</strong><small>32 משולשים · 480 גרם</small><small class="case-size">אריזות בקרטון · <bdi>16</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2004103</bdi></span>
+  <span>ברקוד <bdi>3073781161700</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · גבינת משולשים לה ואש קי רי · 32 משולשים · 480 גרם">−</button>
+            <input id="qty-2004103" name="2004103" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות גבינת משולשים לה ואש קי רי · 32 משולשים · 480 גרם" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · גבינת משולשים לה ואש קי רי · 32 משולשים · 480 גרם">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="3073781161687" data-alternate-name="جبنة مثلثات البقرة الضاحكة">
+          <img loading="lazy" src="../../static/products/2004102.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>גבינת משולשים לה ואש קי רי</strong><small>16 משולשים · 256 גרם</small><small class="case-size">אריזות בקרטון · <bdi>40</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2004102</bdi></span>
+  <span>ברקוד <bdi>3073781161687</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · גבינת משולשים לה ואש קי רי · 16 משולשים · 256 גרם">−</button>
+            <input id="qty-2004102" name="2004102" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות גבינת משולשים לה ואש קי רי · 16 משולשים · 256 גרם" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · גבינת משולשים לה ואש קי רי · 16 משולשים · 256 גרם">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="3073781161663" data-alternate-name="جبنة مثلثات البقرة الضاحكة">
+          <img loading="lazy" src="../../static/products/2004101.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>גבינת משולשים לה ואש קי רי</strong><small>8 משולשים · 128 גרם</small><small class="case-size">אריזות בקרטון · <bdi>48</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2004101</bdi></span>
+  <span>ברקוד <bdi>3073781161663</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · גבינת משולשים לה ואש קי רי · 8 משולשים · 128 גרם">−</button>
+            <input id="qty-2004101" name="2004101" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות גבינת משולשים לה ואש קי רי · 8 משולשים · 128 גרם" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · גבינת משולשים לה ואש קי רי · 8 משולשים · 128 גרם">+</button>
+          </div>
+
+        </div>
+      </section><section class="order-group" data-category="fruit">
+        <h3>פירות יבשים, ממרחים וסירופים</h3>
+
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954392" data-alternate-name="دبس خرّوب شقحة">
+          <img loading="lazy" src="../../static/products/2302101.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>סירופ חרובים שוקחה</strong><small>400 גרם</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2302101</bdi></span>
+  <span>ברקוד <bdi>7290002954392</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · סירופ חרובים שוקחה · 400 גרם">−</button>
+            <input id="qty-2302101" name="2302101" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות סירופ חרובים שוקחה · 400 גרם" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · סירופ חרובים שוקחה · 400 גרם">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="070450113285" data-alternate-name="شراب البرقوق صن سويت">
+          <img loading="lazy" src="../../static/products/1807219.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>משקה שזיפים סנסוויט</strong><small>946 מ״ל</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1807219</bdi></span>
+  <span>ברקוד <bdi>070450113285</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · משקה שזיפים סנסוויט · 946 מ״ל">−</button>
+            <input id="qty-1807219" name="1807219" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות משקה שזיפים סנסוויט · 946 מ״ל" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · משקה שזיפים סנסוויט · 946 מ״ל">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="070450020873" data-alternate-name="برقوق مجفف صن سويت">
+          <img loading="lazy" src="../../static/products/1800103.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>שזיפים מיובשים סנסוויט</strong><small>500 גרם</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1800103</bdi></span>
+  <span>ברקוד <bdi>070450020873</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · שזיפים מיובשים סנסוויט · 500 גרם">−</button>
+            <input id="qty-1800103" name="1800103" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות שזיפים מיובשים סנסוויט · 500 גרם" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · שזיפים מיובשים סנסוויט · 500 גרם">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290104570629" data-alternate-name="معجون تمر">
+          <img loading="lazy" src="../../static/products/1802103.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>ממרח תמרים</strong><small>450 גרם</small><small class="case-size">אריזות בקרטון · <bdi>24</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1802103</bdi></span>
+  <span>ברקוד <bdi>7290104570629</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · ממרח תמרים · 450 גרם">−</button>
+            <input id="qty-1802103" name="1802103" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות ממרח תמרים · 450 גרם" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · ממרח תמרים · 450 גרם">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954507" data-alternate-name="عسل نقي شقحة">
+          <img loading="lazy" src="../../static/products/2302110.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>דבש טהור שוקחה</strong><small>1 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>6</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2302110</bdi></span>
+  <span>ברקוד <bdi>7290002954507</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · דבש טהור שוקחה · 1 ק״ג">−</button>
+            <input id="qty-2302110" name="2302110" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות דבש טהור שוקחה · 1 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · דבש טהור שוקחה · 1 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290008328913" data-alternate-name="دبس تمر نقي">
+          <img loading="lazy" src="../../static/products/2302108.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>סילאן תמרים טהור</strong><small>900 גרם</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2302108</bdi></span>
+  <span>ברקוד <bdi>7290008328913</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · סילאן תמרים טהור · 900 גרם">−</button>
+            <input id="qty-2302108" name="2302108" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות סילאן תמרים טהור · 900 גרם" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · סילאן תמרים טהור · 900 גרם">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="038900779238" data-alternate-name="عصير أناناس دول">
+          <img loading="lazy" src="../../static/products/2401154.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>מיץ אננס Dole</strong><small>מארז 4 × 250 מ״ל</small><small class="case-size">אריזות בקרטון · <bdi>6</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2401154</bdi></span>
+  <span>ברקוד <bdi>038900779238</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · מיץ אננס Dole · מארז 4 × 250 מ״ל">−</button>
+            <input id="qty-2401154" name="2401154" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות מיץ אננס Dole · מארז 4 × 250 מ״ל" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · מיץ אננס Dole · מארז 4 × 250 מ״ל">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439321" data-alternate-name="مركّز رمّان شقحة">
+          <img loading="lazy" src="../../static/products/2302149.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>רכז רימונים שוקחה</strong><small>330 גרם</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2302149</bdi></span>
+  <span>ברקוד <bdi>7290006439321</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · רכז רימונים שוקחה · 330 גרם">−</button>
+            <input id="qty-2302149" name="2302149" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות רכז רימונים שוקחה · 330 גרם" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · רכז רימונים שוקחה · 330 גרם">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290104570162" data-alternate-name="تمر مكبوس بيسان">
+          <img loading="lazy" src="../../static/products/1802101.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>תמרים כבושים בית שאן</strong><small>500 גרם</small><small class="case-size">אריזות בקרטון · <bdi>36</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1802101</bdi></span>
+  <span>ברקוד <bdi>7290104570162</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · תמרים כבושים בית שאן · 500 גרם">−</button>
+            <input id="qty-1802101" name="1802101" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות תמרים כבושים בית שאן · 500 גרם" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · תמרים כבושים בית שאן · 500 גרם">+</button>
+          </div>
+
+        </div>
+      </section><section class="order-group" data-category="pantry">
+        <h3>מוצרי מזווה ושונות</h3>
+
+
+        <div class="purchase-row" data-price="" data-barcode="7502231540858" data-alternate-name="خميرة موريبان">
+          <img loading="lazy" src="../../static/products/2300102.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>שמרים מאוריפאן</strong><small>500 גרם</small><small class="case-size">אריזות בקרטון · <bdi>20</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2300102</bdi></span>
+  <span>ברקוד <bdi>7502231540858</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · שמרים מאוריפאן · 500 גרם">−</button>
+            <input id="qty-2300102" name="2300102" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות שמרים מאוריפאן · 500 גרם" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · שמרים מאוריפאן · 500 גרם">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290008328463" data-alternate-name="كستناء عضوية محمّصة">
+          <img loading="lazy" src="../../static/products/2302178.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>ערמונים אורגניים קלויים</strong><small>100 גרם</small><small class="case-size">אריזות בקרטון · <bdi>50</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2302178</bdi></span>
+  <span>ברקוד <bdi>7290008328463</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · ערמונים אורגניים קלויים · 100 גרם">−</button>
+            <input id="qty-2302178" name="2302178" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות ערמונים אורגניים קלויים · 100 גרם" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · ערמונים אורגניים קלויים · 100 גרם">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954330" data-alternate-name="شاي الزهرة فرط شقحة">
+          <img loading="lazy" src="../../static/products/1600107.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>תה פרח בתפזורת שוקחה</strong><small>1 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>12</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1600107</bdi></span>
+  <span>ברקוד <bdi>7290002954330</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · תה פרח בתפזורת שוקחה · 1 ק״ג">−</button>
+            <input id="qty-1600107" name="1600107" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות תה פרח בתפזורת שוקחה · 1 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · תה פרח בתפזורת שוקחה · 1 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="6901913288582" data-alternate-name="سكّر نبات">
+          <img loading="lazy" src="../../static/products/1701103.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>סוכר קנדל</strong><small>300 גרם</small><small class="case-size">אריזות בקרטון · <bdi>50</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1701103</bdi></span>
+  <span>ברקוד <bdi>6901913288582</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · סוכר קנדל · 300 גרם">−</button>
+            <input id="qty-1701103" name="1701103" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות סוכר קנדל · 300 גרם" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · סוכר קנדל · 300 גרם">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="3516663260004" data-alternate-name="خميرة DCL">
+          <img loading="lazy" src="../../static/products/2300104.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>שמרים DCL</strong><small>125 גרם</small><small class="case-size">אריזות בקרטון · <bdi>36</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2300104</bdi></span>
+  <span>ברקוד <bdi>3516663260004</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · שמרים DCL · 125 גרם">−</button>
+            <input id="qty-2300104" name="2300104" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות שמרים DCL · 125 גרם" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · שמרים DCL · 125 גרם">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="3516664460007" data-alternate-name="خميرة DCL">
+          <img loading="lazy" src="../../static/products/2300101.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>שמרים DCL</strong><small>500 גרם</small><small class="case-size">אריזות בקרטון · <bdi>20</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2300101</bdi></span>
+  <span>ברקוד <bdi>3516664460007</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · שמרים DCL · 500 גרם">−</button>
+            <input id="qty-2300101" name="2300101" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות שמרים DCL · 500 גרם" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · שמרים DCL · 500 גרם">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888066" data-alternate-name="فحم خشب الحمضيات شقحة">
+          <img loading="lazy" src="../../static/products/2302181.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>פחם מעץ הדרים שוקחה</strong><small>4 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>4</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2302181</bdi></span>
+  <span>ברקוד <bdi>7290015888066</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · פחם מעץ הדרים שוקחה · 4 ק״ג">−</button>
+            <input id="qty-2302181" name="2302181" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות פחם מעץ הדרים שוקחה · 4 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · פחם מעץ הדרים שוקחה · 4 ק״ג">+</button>
+          </div>
+
+        </div>
+      </section><section class="order-group" data-category="foodservice">
+        <h3>שימורים למטבח המוסדי</h3>
+
+
+        <div class="purchase-row" data-price="" data-barcode="7290008328593" data-alternate-name="فطر مقطّع يوروفود">
+          <img loading="lazy" src="../../static/products/1902113.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>פטריות חתוכות EuroFood</strong><small>2.5 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>6</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1902113</bdi></span>
+  <span>ברקוד <bdi>7290008328593</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · פטריות חתוכות EuroFood · 2.5 ק״ג">−</button>
+            <input id="qty-1902113" name="1902113" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות פטריות חתוכות EuroFood · 2.5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · פטריות חתוכות EuroFood · 2.5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290008328968" data-alternate-name="فطر كامل يوروفود">
+          <img loading="lazy" src="../../static/products/1902112.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>פטריות שלמות EuroFood</strong><small>2.5 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>6</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1902112</bdi></span>
+  <span>ברקוד <bdi>7290008328968</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · פטריות שלמות EuroFood · 2.5 ק״ג">−</button>
+            <input id="qty-1902112" name="1902112" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות פטריות שלמות EuroFood · 2.5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · פטריות שלמות EuroFood · 2.5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="6953092400262" data-alternate-name="مهروس باذنجان مشوي على النار يوروفود">
+          <img loading="lazy" src="../../static/products/2401141.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>מחית חצילים קלויים על האש EuroFood</strong><small>2.5 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>6</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2401141</bdi></span>
+  <span>ברקוד <bdi>6953092400262</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · מחית חצילים קלויים על האש EuroFood · 2.5 ק״ג">−</button>
+            <input id="qty-2401141" name="2401141" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות מחית חצילים קלויים על האש EuroFood · 2.5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · מחית חצילים קלויים על האש EuroFood · 2.5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006884534" data-alternate-name="قواعد أرضي شوكي يوروفود">
+          <img loading="lazy" src="../../static/products/2401144.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>תחתיות ארטישוק EuroFood</strong><small>2.5 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>6</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2401144</bdi></span>
+  <span>ברקוד <bdi>7290006884534</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · תחתיות ארטישוק EuroFood · 2.5 ק״ג">−</button>
+            <input id="qty-2401144" name="2401144" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות תחתיות ארטישוק EuroFood · 2.5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · תחתיות ארטישוק EuroFood · 2.5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006884268" data-alternate-name="ورق عنب محشو بالأرز يوروفود">
+          <img loading="lazy" src="../../static/products/2401140.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>עלי גפן ממולאים באורז EuroFood</strong><small>1.8 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>6</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2401140</bdi></span>
+  <span>ברקוד <bdi>7290006884268</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · עלי גפן ממולאים באורז EuroFood · 1.8 ק״ג">−</button>
+            <input id="qty-2401140" name="2401140" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות עלי גפן ממולאים באורז EuroFood · 1.8 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · עלי גפן ממולאים באורז EuroFood · 1.8 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006884428" data-alternate-name="فلفل أحمر مشوي على النار يوروفود">
+          <img loading="lazy" src="../../static/products/2401147.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>פלפלים אדומים קלויים על האש EuroFood</strong><small>2.5 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>6</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2401147</bdi></span>
+  <span>ברקוד <bdi>7290006884428</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · פלפלים אדומים קלויים על האש EuroFood · 2.5 ק״ג">−</button>
+            <input id="qty-2401147" name="2401147" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות פלפלים אדומים קלויים על האש EuroFood · 2.5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · פלפלים אדומים קלויים על האש EuroFood · 2.5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290008328920" data-alternate-name="شرائح أناناس كاملة بالقطر يوروفود">
+          <img loading="lazy" src="../../static/products/2401161.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>פרוסות אננס שלמות בסירופ EuroFood</strong><small>פחית A10 · 3 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>6</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2401161</bdi></span>
+  <span>ברקוד <bdi>7290008328920</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · פרוסות אננס שלמות בסירופ EuroFood · פחית A10 · 3 ק״ג">−</button>
+            <input id="qty-2401161" name="2401161" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות פרוסות אננס שלמות בסירופ EuroFood · פחית A10 · 3 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · פרוסות אננס שלמות בסירופ EuroFood · פחית A10 · 3 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290008328401" data-alternate-name="ذرة صغيرة مقطّعة يوروفود">
+          <img loading="lazy" src="../../static/products/2401163.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>תירס צעיר חתוך EuroFood</strong><small>2.9 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>6</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2401163</bdi></span>
+  <span>ברקוד <bdi>7290008328401</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · תירס צעיר חתוך EuroFood · 2.9 ק״ג">−</button>
+            <input id="qty-2401163" name="2401163" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות תירס צעיר חתוך EuroFood · 2.9 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · תירס צעיר חתוך EuroFood · 2.9 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006884275" data-alternate-name="ذرة صغيرة كاملة يوروفود">
+          <img loading="lazy" src="../../static/products/2401153.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>תירס צעיר שלם EuroFood</strong><small>2.9 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>6</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2401153</bdi></span>
+  <span>ברקוד <bdi>7290006884275</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · תירס צעיר שלם EuroFood · 2.9 ק״ג">−</button>
+            <input id="qty-2401153" name="2401153" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות תירס צעיר שלם EuroFood · 2.9 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · תירס צעיר שלם EuroFood · 2.9 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006884411" data-alternate-name="كوكتيل فواكه بقطر خفيف يوروفود">
+          <img loading="lazy" src="../../static/products/2401191.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>קוקטייל פירות בסירופ קל EuroFood</strong><small>2.5 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>6</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2401191</bdi></span>
+  <span>ברקוד <bdi>7290006884411</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · קוקטייל פירות בסירופ קל EuroFood · 2.5 ק״ג">−</button>
+            <input id="qty-2401191" name="2401191" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות קוקטייל פירות בסירופ קל EuroFood · 2.5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · קוקטייל פירות בסירופ קל EuroFood · 2.5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290008328838" data-alternate-name="أنصاف إجاص بالقطر يوروفود">
+          <img loading="lazy" src="../../static/products/2401168.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>חצאי אגסים בסירופ EuroFood</strong><small>פחית A10 · 2.5 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>6</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>2401168</bdi></span>
+  <span>ברקוד <bdi>7290008328838</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · חצאי אגסים בסירופ EuroFood · פחית A10 · 2.5 ק״ג">−</button>
+            <input id="qty-2401168" name="2401168" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות חצאי אגסים בסירופ EuroFood · פחית A10 · 2.5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · חצאי אגסים בסירופ EuroFood · פחית A10 · 2.5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290008328661" data-alternate-name="قطع أناناس بقطر خفيف يوروفود">
+          <img loading="lazy" src="../../static/products/1904203.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>חתיכות אננס בסירופ קל EuroFood</strong><small>2.9 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>6</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1904203</bdi></span>
+  <span>ברקוד <bdi>7290008328661</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · חתיכות אננס בסירופ קל EuroFood · 2.9 ק״ג">−</button>
+            <input id="qty-1904203" name="1904203" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות חתיכות אננס בסירופ קל EuroFood · 2.9 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · חתיכות אננס בסירופ קל EuroFood · 2.9 ק״ג">+</button>
+          </div>
+
+        </div>
+      </section><section class="order-group" data-category="bulk">
+        <h3>קטניות ודגנים ב־5 ק״ג</h3>
+
+
+        <div class="purchase-row" data-price="" data-barcode="7290006884824" data-alternate-name="كسكس إيطالي متوسط">
+          <img loading="lazy" src="../../static/products/1509241.webp" alt="" width="48" height="60">
+          <div class="purchase-product"><strong>קוסקוס בינוני איטלקי</strong><small>5 ק״ג</small><small class="case-size">אריזות בקרטון · <bdi>2</bdi></small><small class="package-ids">
+  <span>מק״ט <bdi>1509241</bdi></span>
+  <span>ברקוד <bdi>7290006884824</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · קוסקוס בינוני איטלקי · 5 ק״ג">−</button>
+            <input id="qty-1509241" name="1509241" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות קוסקוס בינוני איטלקי · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · קוסקוס בינוני איטלקי · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888264" data-alternate-name="أرز أسمر طويل الحبة شقحة">
+
+          <div class="purchase-product"><strong>אורז מלא ארוך שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509237</bdi></span>
+  <span>ברקוד <bdi>7290015888264</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אורז מלא ארוך שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509237" name="1509237" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות אורז מלא ארוך שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אורז מלא ארוך שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954408" data-alternate-name="بازلاء خضراء مجروشة شقحة">
+
+          <div class="purchase-product"><strong>אפונה ירוקה חצאים שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509225</bdi></span>
+  <span>ברקוד <bdi>7290002954408</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · אפונה ירוקה חצאים שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509225" name="1509225" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות אפונה ירוקה חצאים שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · אפונה ירוקה חצאים שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439833" data-alternate-name="برغل خشن جدًا شقحة">
+
+          <div class="purchase-product"><strong>בורגול גס שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509203</bdi></span>
+  <span>ברקוד <bdi>7290006439833</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · בורגול גס שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509203" name="1509203" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות בורגול גס שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · בורגול גס שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439819" data-alternate-name="برغل ناعم شقحة">
+
+          <div class="purchase-product"><strong>בורגול דק שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509201</bdi></span>
+  <span>ברקוד <bdi>7290006439819</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · בורגול דק שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509201" name="1509201" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות בורגול דק שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · בורגול דק שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439826" data-alternate-name="برغل خشن شقحة">
+
+          <div class="purchase-product"><strong>בורגול עבה שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509202</bdi></span>
+  <span>ברקוד <bdi>7290006439826</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · בורגול עבה שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509202" name="1509202" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות בורגול עבה שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · בורגול עבה שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290008969826" data-alternate-name="شعير لؤلؤي شقحة">
+
+          <div class="purchase-product"><strong>גריסי פנינה שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509234</bdi></span>
+  <span>ברקוד <bdi>7290008969826</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · גריסי פנינה שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509234" name="1509234" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות גריסי פנינה שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · גריסי פנינה שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439840" data-alternate-name="شعير مقشور شقحة">
+
+          <div class="purchase-product"><strong>גריסים שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509204</bdi></span>
+  <span>ברקוד <bdi>7290006439840</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · גריסים שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509204" name="1509204" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות גריסים שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · גריסים שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954422" data-alternate-name="لبّ دوّار الشمس المقشّر شقحة">
+
+          <div class="purchase-product"><strong>גרעיני חמניות מקולפים שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509232</bdi></span>
+  <span>ברקוד <bdi>7290002954422</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · גרעיני חמניות מקולפים שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509232" name="1509232" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות גרעיני חמניות מקולפים שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · גרעיני חמניות מקולפים שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888509" data-alternate-name="حمّص 7 ملم شقحة">
+
+          <div class="purchase-product"><strong>חומוס 7 מ״מ שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509243</bdi></span>
+  <span>ברקוד <bdi>7290015888509</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · חומוס 7 מ״מ שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509243" name="1509243" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות חומוס 7 מ״מ שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · חומוס 7 מ״מ שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439932" data-alternate-name="حمّص بلغاري شقحة">
+
+          <div class="purchase-product"><strong>חומוס בולגרי שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509215</bdi></span>
+  <span>ברקוד <bdi>7290006439932</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · חומוס בולגרי שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509215" name="1509215" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות חומוס בולגרי שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · חומוס בולגרי שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439901" data-alternate-name="حمّص هداس شقحة">
+
+          <div class="purchase-product"><strong>חומוס הדס שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509212</bdi></span>
+  <span>ברקוד <bdi>7290006439901</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · חומוס הדס שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509212" name="1509212" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות חומוס הדס שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · חומוס הדס שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439918" data-alternate-name="حمّص مكسيكي شقحة">
+
+          <div class="purchase-product"><strong>חומוס מקסיקני שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509213</bdi></span>
+  <span>ברקוד <bdi>7290006439918</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · חומוס מקסיקני שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509213" name="1509213" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות חומוס מקסיקני שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · חומוס מקסיקני שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439871" data-alternate-name="قمح مقشور شقحة">
+
+          <div class="purchase-product"><strong>חיטה מקולפת שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509207</bdi></span>
+  <span>ברקוד <bdi>7290006439871</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · חיטה מקולפת שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509207" name="1509207" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות חיטה מקולפת שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · חיטה מקולפת שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290008969819" data-alternate-name="حنطة سوداء محمّصة شقحة">
+
+          <div class="purchase-product"><strong>כוסמת קלויה שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509231</bdi></span>
+  <span>ברקוד <bdi>7290008969819</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · כוסמת קלויה שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509231" name="1509231" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות כוסמת קלויה שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · כוסמת קלויה שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439888" data-alternate-name="لوبيا شقحة">
+
+          <div class="purchase-product"><strong>לוביה שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509208</bdi></span>
+  <span>ברקוד <bdi>7290006439888</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · לוביה שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509208" name="1509208" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות לוביה שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · לוביה שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888080" data-alternate-name="ماش شقحة">
+
+          <div class="purchase-product"><strong>מאש שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509209</bdi></span>
+  <span>ברקוד <bdi>7290015888080</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · מאש שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509209" name="1509209" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות מאש שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · מאש שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954125" data-alternate-name="عدس أحمر مجروش بلا زيت شقحة">
+
+          <div class="purchase-product"><strong>עדשים אדומות גרוסות ללא שמן שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509227</bdi></span>
+  <span>ברקוד <bdi>7290002954125</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · עדשים אדומות גרוסות ללא שמן שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509227" name="1509227" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות עדשים אדומות גרוסות ללא שמן שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · עדשים אדומות גרוסות ללא שמן שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954347" data-alternate-name="عدس أحمر مجروش بالزيت شقحة">
+
+          <div class="purchase-product"><strong>עדשים אדומות גרוסות עם שמן שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509224</bdi></span>
+  <span>ברקוד <bdi>7290002954347</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · עדשים אדומות גרוסות עם שמן שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509224" name="1509224" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות עדשים אדומות גרוסות עם שמן שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · עדשים אדומות גרוסות עם שמן שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954231" data-alternate-name="عدس أحمر فوتبول شقحة">
+
+          <div class="purchase-product"><strong>עדשים אדומות פוטבול שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509228</bdi></span>
+  <span>ברקוד <bdi>7290002954231</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · עדשים אדומות פוטבול שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509228" name="1509228" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות עדשים אדומות פוטבול שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · עדשים אדומות פוטבול שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439994" data-alternate-name="عدس أخضر كبير شقحة">
+
+          <div class="purchase-product"><strong>עדשים ירוקות גדולות שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509222</bdi></span>
+  <span>ברקוד <bdi>7290006439994</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · עדשים ירוקות גדולות שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509222" name="1509222" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות עדשים ירוקות גדולות שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · עדשים ירוקות גדולות שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439987" data-alternate-name="عدس أخضر صغير شقحة">
+
+          <div class="purchase-product"><strong>עדשים ירוקות קטנות שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509221</bdi></span>
+  <span>ברקוד <bdi>7290006439987</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · עדשים ירוקות קטנות שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509221" name="1509221" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות עדשים ירוקות קטנות שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · עדשים ירוקות קטנות שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888257" data-alternate-name="عدس أسود لامع شقحة">
+
+          <div class="purchase-product"><strong>עדשים שחורות מבריקות שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509236</bdi></span>
+  <span>ברקוד <bdi>7290015888257</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · עדשים שחורות מבריקות שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509236" name="1509236" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות עדשים שחורות מבריקות שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · עדשים שחורות מבריקות שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439727" data-alternate-name="فول أخضر كبير شقحة">
+
+          <div class="purchase-product"><strong>פול גדול ירוק שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509223</bdi></span>
+  <span>ברקוד <bdi>7290006439727</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · פול גדול ירוק שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509223" name="1509223" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות פול גדול ירוק שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · פול גדול ירוק שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439970" data-alternate-name="فول صغير شقحة">
+
+          <div class="purchase-product"><strong>פול קטן שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509219</bdi></span>
+  <span>ברקוד <bdi>7290006439970</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · פול קטן שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509219" name="1509219" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות פול קטן שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · פול קטן שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954439" data-alternate-name="فول مجروش شقحة">
+
+          <div class="purchase-product"><strong>פול שבור שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509230</bdi></span>
+  <span>ברקוד <bdi>7290002954439</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · פול שבור שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509230" name="1509230" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות פול שבור שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · פול שבור שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888455" data-alternate-name="فريكة خشنة شقحة">
+
+          <div class="purchase-product"><strong>פריקה עבה שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509240</bdi></span>
+  <span>ברקוד <bdi>7290015888455</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · פריקה עבה שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509240" name="1509240" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות פריקה עבה שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · פריקה עבה שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="" data-alternate-name="بذور كتّان">
+
+          <div class="purchase-product"><strong>פשתן</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509242</bdi></span>
+
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · פשתן · 5 ק״ג">−</button>
+            <input id="qty-1509242" name="1509242" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות פשתן · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · פשתן · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888240" data-alternate-name="كينوا حمراء شقحة">
+
+          <div class="purchase-product"><strong>קינואה אדומה שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509235</bdi></span>
+  <span>ברקוד <bdi>7290015888240</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · קינואה אדומה שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509235" name="1509235" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות קינואה אדומה שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · קינואה אדומה שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954514" data-alternate-name="كينوا بيضاء شقحة">
+
+          <div class="purchase-product"><strong>קינואה לבנה שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509233</bdi></span>
+  <span>ברקוד <bdi>7290002954514</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · קינואה לבנה שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509233" name="1509233" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות קינואה לבנה שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · קינואה לבנה שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954415" data-alternate-name="سمسم بني شقحة">
+
+          <div class="purchase-product"><strong>שומשום חום שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509220</bdi></span>
+  <span>ברקוד <bdi>7290002954415</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · שומשום חום שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509220" name="1509220" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות שומשום חום שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · שומשום חום שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439963" data-alternate-name="سمسم أبيض شقحة">
+
+          <div class="purchase-product"><strong>שומשום לבן שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509218</bdi></span>
+  <span>ברקוד <bdi>7290006439963</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · שומשום לבן שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509218" name="1509218" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות שומשום לבן שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · שומשום לבן שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439857" data-alternate-name="رقائق شوفان ناعمة شقحة">
+
+          <div class="purchase-product"><strong>שיבולת שועל דקה שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509205</bdi></span>
+  <span>ברקוד <bdi>7290006439857</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · שיבולת שועל דקה שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509205" name="1509205" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות שיבולת שועל דקה שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · שיבולת שועל דקה שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439864" data-alternate-name="رقائق شوفان سميكة شقحة">
+
+          <div class="purchase-product"><strong>שיבולת שועל עבה שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509206</bdi></span>
+  <span>ברקוד <bdi>7290006439864</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · שיבולת שועל עבה שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509206" name="1509206" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות שיבולת שועל עבה שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · שיבולת שועל עבה שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290002954637" data-alternate-name="فاصولياء حمراء شقحة">
+
+          <div class="purchase-product"><strong>שעועית אדומה שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509229</bdi></span>
+  <span>ברקוד <bdi>7290002954637</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · שעועית אדומה שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509229" name="1509229" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות שעועית אדומה שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · שעועית אדומה שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439949" data-alternate-name="فاصولياء متوسطة شقحة">
+
+          <div class="purchase-product"><strong>שעועית בינונית שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509216</bdi></span>
+  <span>ברקוד <bdi>7290006439949</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · שעועית בינונית שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509216" name="1509216" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות שעועית בינונית שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · שעועית בינונית שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290015888370" data-alternate-name="فاصولياء بورلوتي شقحة">
+
+          <div class="purchase-product"><strong>שעועית ברבוניה שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509239</bdi></span>
+  <span>ברקוד <bdi>7290015888370</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · שעועית ברבוניה שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509239" name="1509239" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות שעועית ברבוניה שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · שעועית ברבוניה שוקחה · 5 ק״ג">+</button>
+          </div>
+
+        </div>
+
+        <div class="purchase-row" data-price="" data-barcode="7290006439895" data-alternate-name="ترمس حلو شقحة">
+
+          <div class="purchase-product"><strong>תורמוס מתוק שוקחה</strong><small>5 ק״ג</small><small class="package-ids">
+  <span>מק״ט <bdi>1509210</bdi></span>
+  <span>ברקוד <bdi>7290006439895</bdi></span>
+</small></div>
+          <div class="unit-price"><small>מחיר לפי הצעה</small></div>
+          <div class="qty-control" dir="ltr">
+            <button type="button" data-delta="-1" hidden aria-label="הפחתת אריזה · תורמוס מתוק שוקחה · 5 ק״ג">−</button>
+            <input id="qty-1509210" name="1509210" value="0" type="text" pattern="[0-9٠-٩۰-۹]{1,2}" inputmode="numeric" autocomplete="off"
+              aria-label="מספר אריזות תורמוס מתוק שוקחה · 5 ק״ג" >
+            <button type="button" data-delta="1" hidden aria-label="הוספת אריזה · תורמוס מתוק שוקחה · 5 ק״ג">+</button>
+          </div>
+
         </div>
       </section>
     <a class="mobile-basket" href="#basket">לסיכום ההזמנה <bdi data-mobile-count></bdi> ←</a>
@@ -377,9 +2504,9 @@
       <h2 id="basket-title">סיכום ההזמנה</h2>
       <div class="basket-overview" data-live aria-live="polite" aria-atomic="true" hidden>
         <div><span>מספר אריזות</span><bdi data-packages>0</bdi></div>
-        <div class="basket-total"><strong>סה״כ</strong><bdi data-total>₪ 0.00</bdi></div>
+        <div class="basket-total"><strong>סה״כ</strong><bdi data-total data-quote="ייקבע בהצעת המחיר">₪ 0.00</bdi></div>
       </div>
-      <p class="field-help">תרגול בלבד. הכמויות והמחירים אינם הזמנה לשוקחה.</p>
+      <p class="field-help">מוצר ללא מחיר הופך את הסל לבקשה להצעת מחיר. המחירים המוצגים להמחשה.</p>
       <h3>אספקה</h3><p>רחוב לדוגמה 8, חיפה</p>
       
       <div class="form-field"><label for="purchase_ref">מספר הזמנת רכש <small>(רשות)</small></label>
@@ -392,19 +2519,19 @@
     </aside>
   </form>
   <section data-review-order hidden tabindex="-1">
-  <h2>בדיקת ההזמנה</h2>
+  <h2 data-quote-heading="בדיקת הבקשה להצעת מחיר">בדיקת ההזמנה</h2>
   <p>רחוב לדוגמה 8, חיפה</p>
   <div data-review-lines></div>
   <div class="total"><strong>סה״כ</strong><bdi data-review-total></bdi></div>
   <p data-detail="purchase_ref" hidden>מספר הזמנת רכש · <bdi></bdi></p>
   <p data-detail="order_note" hidden>הנחיות למשלוח הזה · <bdi></bdi></p>
   <div class="actions"><button class="btn" type="button" data-finish>סיום התרגול</button>
-  <button class="plain" type="button" data-edit>עריכת ההזמנה</button></div>
+  <button class="plain" type="button" data-edit>עריכת הסל</button></div>
 </section>
 <section data-order-done hidden tabindex="-1"><h2>התרגול הסתיים</h2>
-  <p>בהזמנה אמיתית, הפריטים שבדקתם עוברים לנציג לאישור. בתרגול הזה לא נשלחה הזמנה.</p>
+  <p>בדיקת הסל הושלמה. פרטי התרגול נשארים בעמוד הזה.</p>
   <div class="actions"><a class="btn" href="../">חזרה לדף הבית</a></div>
-</section><script defer src="../../static/walkthrough.js"></script>
+</section><script defer src="../../static/walkthrough.js?v=88abdc2748fa"></script>
 </div></main>
 <footer><div class="wrap foot"><span dir="ltr" class="footmark">SHUKHA</span>
 <a href="../privacy/">פרטיות</a>

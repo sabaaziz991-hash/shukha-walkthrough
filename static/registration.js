@@ -1,5 +1,6 @@
-const form = document.querySelector('[data-registration]');
-if (form) {
+function initRegistration(stepIndex) {
+  const form = document.querySelector('[data-registration]');
+  if (!form) return;
   const steps = [...form.querySelectorAll('[data-step]')];
   const progress = form.querySelector('[data-progress]');
   const back = form.querySelector('[data-back]');
@@ -38,6 +39,7 @@ if (form) {
 
   function show(index, focus = true) {
     active = index;
+    form.dataset.currentStep = String(index);
     steps.forEach((step, i) => {
       step.hidden = i !== index;
       if (i === index) progress.children[i].setAttribute('aria-current','step');
@@ -74,7 +76,7 @@ if (form) {
   });
   const errors = form.querySelector('[data-form-errors]');
   function errorStep(field) { return steps.indexOf(field.closest('[data-step]')); }
-  show(errors ? errorStep(form.querySelector(errors.querySelector('a').hash)) : 0, false);
+  show(errors ? errorStep(form.querySelector(errors.querySelector('a').hash)) : Math.max(0,Math.min(steps.length-1, stepIndex || 0)), false);
   if (errors) {
     errors.focus();
     errors.addEventListener('click',event => {
@@ -87,3 +89,6 @@ if (form) {
     });
   }
 }
+
+initRegistration(0);
+document.addEventListener('portal:form', event => initRegistration(event.detail.step));
