@@ -62,9 +62,7 @@
 .warehouse-stage.interactive {cursor:grab}
 .warehouse-stage.interactive:active {cursor:grabbing}
 .warehouse-stage:focus-visible {outline:3px solid var(--accent);outline-offset:-4px}
-.warehouse-poster,.warehouse-poster img,.warehouse-film {position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
-.warehouse-film {opacity:0;pointer-events:none}
-.warehouse-film.playable {opacity:1}
+.warehouse-poster,.warehouse-poster img {position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
 .warehouse-stage .picking-table {visibility:hidden}
 .warehouse-bar,.warehouse-categories,.pager,.correction-form {display:flex;align-items:center;flex-wrap:wrap;gap:1rem}
 .warehouse-bar {justify-content:space-between;min-height:64px;padding-block:.55rem}

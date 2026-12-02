@@ -11,7 +11,7 @@
   const featured=pilot.map(s=>bySku.get(s)).filter(Boolean);
   const ordered=[...featured,...items.filter(item=>!pilot.includes(item.sku))];
   const canvas=el("scene"), viewport=el("viewport"), language=el("language");
-  const opening=el("shelf-opening") || document.createElement("canvas"), openingImages=new Map();
+  const opening=el("shelf-opening");
   let openingWidth=0, openingHeight=0;
   const languagePath=language.getAttribute("href");
   let state, shown=[], currentPage=[], chosen=null, photoMode=false, revision=0, timer=0;
@@ -201,6 +201,30 @@
     }
     retained.delete(section);
   }
+  async function paintLiveShelf(section,data,image) {
+    if (brushFailed || unavailable || !await loadEngine()) return false;
+    if (!shelves.has(section) || !nearby.has(section) || stream.hidden) return false;
+    section.append(paintCanvas);
+    if (!brush) {
+      const gl=paintCanvas.getContext("webgl2",{antialias:true,alpha:false,powerPreference:"low-power"});
+      if (!gl) {brushFailed=true;return false;}
+      brush=window.ShukhaScene.mount(paintCanvas,gl,assets,{
+        preview:true, shelfLayout:()=>measureGrid(shelves.get(drawing).grid),
+        cardText:item=>({heading:t.textOnly,pack:item.pack[ix]}),
+        lost:()=>{brushFailed=true;}, restored:()=>{brushFailed=false;refreshShelves();}
+      });
+    }
+    drawing=section;
+    if (!await brush.shelf(data.items)) return false;
+    image.width=paintCanvas.width; image.height=paintCanvas.height;
+    const bitmap=window.createImageBitmap && image.getContext("bitmaprenderer");
+    if (bitmap) {
+      const frame=await createImageBitmap(paintCanvas);
+      if (!shelves.has(section)) {frame.close();return false;}
+      bitmap.transferFromImageBitmap(frame);
+    } else image.getContext("2d").drawImage(paintCanvas,0,0);
+    return true;
+  }
   async function paintNearby() {
     if (painting || stream.hidden || document.hidden) return;
     painting=true;
@@ -211,31 +235,24 @@
         const data=shelves.get(section), width=section.clientWidth;
         data.dirty=false; data.width=width;
         try {
-          if (brushFailed || unavailable || !data.items.some(item=>item.photo) || !await loadEngine()) {
-            photoShelf(section); continue;
-          }
-          if (!shelves.has(section) || !nearby.has(section) || stream.hidden) { data.dirty=true;continue; }
-          section.append(paintCanvas);
-          if (!brush) {
-            const gl=paintCanvas.getContext("webgl2",{antialias:true,alpha:false,powerPreference:"low-power"});
-            if (!gl) {brushFailed=true;photoShelf(section);continue;}
-            brush=window.ShukhaScene.mount(paintCanvas,gl,assets,{
-              preview:true, shelfLayout:()=>measureGrid(shelves.get(drawing).grid),
-              cardText:item=>({heading:t.textOnly,pack:item.pack[ix]}),
-              lost:()=>{brushFailed=true;}, restored:()=>{brushFailed=false;refreshShelves();}
-            });
-          }
-          drawing=section;
-          if (!await brush.shelf(data.items)) { data.dirty=true; continue; }
+          if (!data.items.some(item=>item.photo)) {photoShelf(section);continue;}
           const image=node("canvas","shelf-frame");
-          image.width=paintCanvas.width; image.height=paintCanvas.height;
           image.setAttribute("aria-hidden","true");
-          const bitmap=window.createImageBitmap && image.getContext("bitmaprenderer");
-          if (bitmap) {
-            const frame=await createImageBitmap(paintCanvas);
-            if (!shelves.has(section)) {frame.close();continue;}
-            bitmap.transferFromImageBitmap(frame);
-          } else image.getContext("2d").drawImage(paintCanvas,0,0);
+          const capture=captureFor(data.items,data.grid);
+          if (capture) {
+            const source=frameImage(capture.url);
+            await source.decode();
+            if (!shelves.has(section) || !nearby.has(section) || stream.hidden || width!==section.clientWidth) {
+              data.dirty=true;continue;
+            }
+            if (!paintFrame(image,source,capture.cuts,measureGrid(data.grid).slots,width,section.clientHeight)) {
+              photoShelf(section);continue;
+            }
+          } else if (!await paintLiveShelf(section,data,image)) {
+            if (!nearby.has(section) || stream.hidden) data.dirty=true;
+            else if (shelves.has(section)) photoShelf(section);
+            continue;
+          }
           dropFrame(section);
           data.grid.after(image);data.image=image;data.dirty=section.clientWidth!==width;
           section.classList.add("painted");retained.add(section);
@@ -308,43 +325,52 @@
       history.replaceState(null,"",location.pathname+location.search+hash);
     });
   },{passive:true});
-  function showOpeningShelf(id) {
-    if (state.sku || currentPage.length!==pilot.length ||
-        !currentPage.every((item,i)=>item.sku===pilot[i])) return;
-    const {slots}=shelfLayout();
+  function captureFor(products,grid) {
+    const columns=getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+    const key=products.map(item=>item.sku).join(",");
+    const featuredShelf=key===pilot.join(",");
+    const frame=(featuredShelf ? config.opening : config.shelfFrames?.[key])?.[columns];
+    if (!frame) return null;
+    const path=featuredShelf ? "featured-"+columns+".webp?v="+frame.digest.slice(0,12) : "shelves/"+frame.digest+".webp";
+    return {cuts:frame.cuts,url:new URL(assets+path,document.baseURI).href};
+  }
+  function frameImage(url) {
+    const hint=el("opening-image")?.preview;
+    if (hint?.src===url) return hint;
+    const image=new Image();image.decoding="async";image.src=url;
+    return image;
+  }
+  function paintFrame(target,image,cuts,slots,width,height) {
     const rows=slots.filter((slot,i)=>i===0 || Math.abs(slot.top-slots[i-1].top)>1);
-    const columns=slots.length/rows.length, frame=config.opening?.[columns];
-    if (!frame) return;
-    let image=openingImages.get(columns);
-    if (!image) {
-      const url=new URL(assets+"featured-"+columns+".webp?v="+frame.digest.slice(0,12),document.baseURI).href;
-      const hinted=el("opening-image")?.preview;
-      image=hinted?.src===url ? hinted : new Image();
-      if (image!==hinted) {image.fetchPriority="high";image.src=url;}
-      openingImages.set(columns,image);
+    if (!width || !height || cuts.length!==2*rows.length+2) return false;
+    const ratio=Math.min(devicePixelRatio || 1,1.65,image.naturalWidth/width);
+    target.width=Math.round(width*ratio);target.height=Math.round(height*ratio);
+    const context=target.getContext("2d");
+    if (!context) return false;
+    // Align the rendered rails with the measured, translated captions.
+    const stops=[0,...rows.flatMap(row=>[row.top,row.top+row.captionHeight]),height].map(y=>Math.round(y*ratio));
+    for (let i=1;i<stops.length;i++) {
+      const top=cuts[i-1]*image.naturalHeight, bottom=cuts[i]*image.naturalHeight;
+      if (stops[i]>stops[i-1] && bottom>top) context.drawImage(image,0,top,image.naturalWidth,bottom-top,
+        0,stops[i-1],target.width,stops[i]-stops[i-1]);
     }
-    const width=canvas.clientWidth, height=canvas.clientHeight;
-    const paint=()=>{
-      if (id!==revision || (viewport.getAttribute("aria-busy")!=="true" && opening.hidden)) return;
+    return true;
+  }
+  function showOpeningShelf(id) {
+    const capture=captureFor(currentPage,el("photo-shelf"));
+    if (!capture) return false;
+    const image=frameImage(capture.url),width=canvas.clientWidth,height=canvas.clientHeight;
+    function paint() {
+      if (id!==revision) return;
       if (width!==canvas.clientWidth || height!==canvas.clientHeight) {showOpeningShelf(id);return;}
-      const ratio=Math.min(devicePixelRatio || 1,1.65);
-      opening.width=Math.round(width*ratio); opening.height=Math.round(height*ratio);
-      const brush=opening.getContext("2d");
-      if (!brush) return;
-      // Pin the captured rails to the real caption edges, including wrapped translations.
-      const stops=[0,...rows.flatMap(row=>[row.top,row.top+row.captionHeight]),height].map(y=>Math.round(y*ratio));
-      for (let i=1;i<stops.length;i++) {
-        const top=frame.cuts[i-1]*image.naturalHeight, bottom=frame.cuts[i]*image.naturalHeight;
-        if (stops[i]>stops[i-1] && bottom>top) brush.drawImage(image,0,top,image.naturalWidth,bottom-top,
-          0,stops[i-1],opening.width,stops[i]-stops[i-1]);
-      }
-      openingWidth=width; openingHeight=height;
-      opening.hidden=false; el("labels").hidden=false;
-      el("render-status").textContent=t.model;
-      pendingFocus?.();
-    };
+      if (!paintFrame(opening,image,capture.cuts,shelfLayout().slots,width,height)) {displayScene(id);return;}
+      openingWidth=width;openingHeight=height;opening.hidden=false;
+      el("labels").hidden=false;el("render-status").textContent=t.model;
+      viewport.setAttribute("aria-busy","false");pendingFocus?.();
+    }
     if (image.complete && image.naturalWidth) paint();
-    else image.decode().then(paint,()=>{openingImages.delete(columns);});
+    else image.decode().then(paint,()=>{if (id===revision) displayScene(id);});
+    return true;
   }
   function drawFallbackDetail(item) {
     const panel=el("photo-detail");
@@ -486,7 +512,7 @@
     currentPage=shown.slice(0,limit);
     const detail=Boolean(state.sku), list=state.view==="list" && !detail;
     const keepShelf=typing && !detail && !list && viewport.dataset.mode==="shelf" &&
-      viewport.classList.contains("rendered") && lastPage.length===currentPage.length &&
+      (viewport.classList.contains("rendered") || !opening.hidden) && lastPage.length===currentPage.length &&
       currentPage.every((item,i)=>item===lastPage[i]);
     if (!keepShelf) {
       stopInitialModels(); engine?.suspend(); pendingFocus=null;
@@ -525,7 +551,7 @@
     fillInfo(chosen);
     if (keepShelf) return;
     if (!detail) drawFallbackShelf();
-    if (photoMode || unavailable || (detail ? chosen.coverage==="none" : !currentPage.some(item=>item.photo))) {
+    if (photoMode || (detail ? unavailable || chosen.coverage==="none" : !currentPage.some(item=>item.photo))) {
       showFlat(detail);
       if (photoMode) offerPhoto();
       return;
@@ -536,14 +562,11 @@
     if (detail) el("viewer-note").textContent=t[chosen.coverage==="all" ? "full" : "front"]+" "+t.keyboard;
     offerPhoto();
     el("render-status").textContent=t.loading;
-    if (!detail) showOpeningShelf(id);
+    if (!detail && showOpeningShelf(id)) return;
+    if (unavailable) {showFlat(detail);return;}
     // The results and product details update as the buyer types. Build the settled shelf once.
     if (typing) timer=setTimeout(()=>displayScene(id),180);
     else if (engine) displayScene(id);
-    else if (!detail && currentPage[0]===featured[0] && config.opening?.["2"]) {
-      // Let the browser present the opening shelf before allocating the WebGL context.
-      requestAnimationFrame(()=>{ if (id===revision) timer=setTimeout(()=>displayScene(id),0); });
-    }
     else timer=setTimeout(()=>displayScene(id),0);
   }
 
