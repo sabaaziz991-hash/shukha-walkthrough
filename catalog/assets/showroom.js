@@ -10,7 +10,8 @@
   const limit=6;
   const featured=pilot.map(s=>bySku.get(s)).filter(Boolean);
   const ordered=[...featured,...items.filter(item=>!pilot.includes(item.sku))];
-  const canvas=el("scene"), viewport=el("viewport"), language=el("language");
+  const viewport=el("viewport"), language=el("language");
+  let canvas=el("scene");
   const opening=el("shelf-opening");
   let openingWidth=0, openingHeight=0;
   const languagePath=language.getAttribute("href");
@@ -162,7 +163,8 @@
   }
   // Scrolling uses normal document flow. A second renderer draws the stationary
   // shelves near the visitor once, leaving the main canvas free for inspection.
-  const stream=el("shelf-stream"), paintCanvas=node("canvas","shelf-brush");
+  const stream=el("shelf-stream");
+  let paintCanvas=node("canvas","shelf-brush");
   paintCanvas.setAttribute("aria-hidden","true");
   const shelves=new Map(), nearby=new Set(), retained=new Set();
   let streamItems=[], painting=false, brush=null, drawing=null, brushFailed=false, streamTimer=0;
@@ -213,6 +215,7 @@
         cardText:item=>({heading:t.textOnly,pack:item.pack[ix]}),
         lost:()=>{brushFailed=true;}, restored:()=>{brushFailed=false;refreshShelves();}
       });
+      paintCanvas=brush.canvas;
     }
     drawing=section;
     if (!await brush.shelf(data.items)) return false;
@@ -471,6 +474,7 @@
             restored:()=>{ unavailable=false; render(); },
             layout:()=>{if (!state.sku && state.view==="shelf") render();}
           });
+          canvas=engine.canvas;
           resolve(engine);
         } catch(error) { stopInitialModels(); unavailable=true;reject(error); }
       };
