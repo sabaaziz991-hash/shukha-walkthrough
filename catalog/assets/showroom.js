@@ -14,7 +14,7 @@
   const opening=el("shelf-opening");
   let openingWidth=0, openingHeight=0;
   const languagePath=language.getAttribute("href");
-  let state, shown=[], currentPage=[], chosen=null, photoMode=false, revision=0, timer=0;
+  let state, shown=[], currentPage=[], chosen=null, revision=0, timer=0;
   let engine=null, enginePromise=null, unavailable=false, initialModels=null, pendingFocus=null;
 
   function node(tag, className, text) {
@@ -77,7 +77,7 @@
     if (hash===location.hash) history.replaceState(record,"",url);
     else if (method==="replace") history.replaceState(record,"",url);
     else history.pushState(record,"",url);
-    state=next; photoMode=false; render(matches,typing);
+    state=next; render(matches,typing);
   }
   function openSku(sku) {
     if (!bySku.has(sku)) return;
@@ -374,7 +374,6 @@
   }
   function drawFallbackDetail(item) {
     const panel=el("photo-detail");
-    panel.classList.toggle("has-photo",item.photo);
     if (item.photo) panel.replaceChildren(picture(item,"photos",true));
     else {
       const card=node("div","text-spec");
@@ -385,9 +384,16 @@
   function fillInfo(item) {
     const ref=el("reference");
     ref.classList.toggle("text-ref",!item.photo);
-    ref.replaceChildren(item.photo ? picture(item,"thumbs") : node("span","ref-unit",item.pack[ix]));
+    if (state.sku && item.photo) {
+      const original=node("a","original-photo");
+      original.href=assets+"photos/"+item.sku+".webp";
+      original.setAttribute("aria-label",t.photo+" · "+item.name[ix]);
+      original.title=t.photo;
+      original.append(picture(item,"thumbs"));
+      ref.replaceChildren(original);
+    } else ref.replaceChildren(item.photo ? picture(item,"thumbs") : node("span","ref-unit",item.pack[ix]));
     el("item-category").textContent=categories[item.category];
-    el("item-name").textContent=item.name[ix];
+    el("item-name").textContent=state.sku ? t.detail : item.name[ix];
     const values=[[t.unit,item.pack[ix]],[t.case,item.carton],[t.code,item.code],[t.barcode,item.barcode]];
     if (item.dimensionsMm) values.push([t.sizes,item.dimensionsMm.join(" × ")]);
     const facts=values.filter(([,value])=>value).map(([key,value])=>{
@@ -421,13 +427,11 @@
     viewport.classList.remove("rendered");
     viewport.setAttribute("aria-busy","false");
     el("labels").hidden=!showOpening;
-    el("viewer-controls").hidden=true;
     if (detail) drawFallbackDetail(chosen);
     else if (!showOpening) for (const image of el("photo-shelf").querySelectorAll("img[data-src]")) {
       image.src=image.dataset.src; delete image.dataset.src;
     }
     el("photo-detail").hidden=!detail; el("photo-shelf").hidden=detail || showOpening;
-    el("photo-toggle").hidden=true;
     el("render-status").textContent=detail && !chosen.photo ? t.textOnly : t.flat;
     if (detail) el("viewer-note").textContent=chosen.photo ? t.photo : t.textOnly;
     pendingFocus?.();
@@ -476,10 +480,6 @@
     });
     return enginePromise;
   }
-  function offerPhoto() {
-    el("photo-toggle").hidden=!state.sku || !chosen.photo || !chosen.coverage || chosen.coverage==="none" || unavailable;
-    el("photo-toggle").textContent=photoMode ? t.model : t.photo;
-  }
   async function displayScene(id) {
     const detail=Boolean(state.sku);
     try {
@@ -493,15 +493,19 @@
       viewport.classList.add("rendered");
       viewport.setAttribute("aria-busy","false");
       el("photo-detail").hidden=true; el("photo-shelf").hidden=true;
-      el("labels").hidden=detail; el("viewer-controls").hidden=!detail;
+      el("labels").hidden=detail;
       el("render-status").textContent=t.model;
-      if (detail) { el("viewer-note").textContent=t[chosen.coverage==="all" ? "full" : "front"]+" "+t.keyboard; offerPhoto(); }
       if(focused) [...el("labels").children].find(link=>link.dataset.pick===focused)?.focus({preventScroll:true});
       pendingFocus?.();
     } catch(error) {
       if (id!==revision || error.name==="AbortError") return;
       engine?.suspend(); showFlat(detail);
-      if (detail && !unavailable) {photoMode=true;offerPhoto();}
+      if (detail && !unavailable) {
+        const retry=node("a","",t.retryModel);
+        retry.href=location.href;
+        retry.addEventListener("click",event=>{event.preventDefault();render();viewport.focus({preventScroll:true});});
+        el("viewer-note").append(" · ",retry);
+      }
     }
   }
   function render(matches=normalize(state),typing=false) {
@@ -521,6 +525,10 @@
     }
     chosen=detail ? bySku.get(state.sku) : shown.find(p=>p.sku===state.at) ||
       (currentPage[0]===featured[0] ? currentPage.find(p=>p.sku==="7290002954040") : null) || currentPage[0];
+    el("catalog-title").textContent=detail ? chosen.name[ix] : t.title;
+    el("views").hidden=el("browse-tools").hidden=el("intro-note").hidden=detail;
+    el("bay-heading").classList.toggle("sr",detail);
+    el("back").hidden=!detail;
     language.href=languagePath+serial(state);
     if (el("find").value!==state.q) el("find").value=state.q;
     el("category").value=state.cat;
@@ -545,22 +553,21 @@
     if (detail) viewport.setAttribute("aria-describedby","viewer-note");
     else viewport.removeAttribute("aria-describedby");
     el("bay-name").textContent=detail ? chosen.name[ix] : (categories[state.cat] || t[state.cat==="featured" ? "pilot" : "all"]);
-    el("back").hidden=!detail;
+    if (detail) el("back").href=location.pathname+location.search+serial({...state,sku:"",at:state.sku});
     el("back").lastElementChild.textContent=state.view==="list" ? t.returnList : t.return;
     el("viewer-note").hidden=!detail;
     fillInfo(chosen);
     if (keepShelf) return;
     if (!detail) drawFallbackShelf();
-    if (photoMode || (detail ? unavailable || chosen.coverage==="none" : !currentPage.some(item=>item.photo))) {
+    if (detail ? unavailable || chosen.coverage==="none" : !currentPage.some(item=>item.photo)) {
       showFlat(detail);
-      if (photoMode) offerPhoto();
       return;
     }
     viewport.setAttribute("aria-busy","true");
     el("photo-shelf").hidden=true; el("photo-detail").hidden=true;
-    el("labels").hidden=true; el("viewer-controls").hidden=true;
-    if (detail) el("viewer-note").textContent=t[chosen.coverage==="all" ? "full" : "front"]+" "+t.keyboard;
-    offerPhoto();
+    el("labels").hidden=true;
+    if (detail) el("viewer-note").replaceChildren(t.gesture,
+      node("span","sr"," "+t[chosen.coverage==="all" ? "full" : "front"]+" "+t.keyboard));
     el("render-status").textContent=t.loading;
     if (!detail && showOpeningShelf(id)) return;
     if (unavailable) {showFlat(detail);return;}
@@ -572,25 +579,26 @@
 
   document.addEventListener("click",event=>{
     const button=event.target.closest("[data-pick]");
-    if (button) {openSku(button.dataset.pick);return;}
-    const action=event.target.closest("[data-control]");
-    if (action) engine?.control(action.dataset.control);
+    if (button) openSku(button.dataset.pick);
   });
   viewport.addEventListener("keydown",event=>{
-    if (!state.sku || !viewport.classList.contains("rendered")) return;
+    if (!state.sku || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.key==="Escape") {event.preventDefault();closeProduct();return;}
+    if (!viewport.classList.contains("rendered")) return;
     const action={ArrowLeft:"left",ArrowRight:"right","+":"zoomIn","=":"zoomIn","-":"zoomOut",Home:"reset"}[event.key];
     if (action) {event.preventDefault();engine?.control(action);}
-    if (event.key==="Escape") {event.preventDefault();closeProduct();}
   });
-  el("back").addEventListener("click",closeProduct);
-  el("photo-toggle").addEventListener("click",()=>{photoMode=!photoMode;render(); viewport.focus({preventScroll:true});});
+  el("back").addEventListener("click",event=>{
+    if (event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    event.preventDefault(); closeProduct();
+  });
   el("find").addEventListener("input",event=>update({q:event.target.value,page:0,sku:"",at:""},"replace",{},true));
   el("category").addEventListener("change",event=>update({cat:event.target.value,q:"",page:0,sku:"",at:""}));
   el("clear").addEventListener("click",()=>{update({cat:"all",q:"",page:0,sku:"",at:""});el("find").focus();});
   el("view-shelf").addEventListener("click",()=>update({view:"shelf",sku:""}));
   el("view-list").addEventListener("click",()=>update({view:"list",sku:""}));
   function restore() {
-    state=readState();photoMode=false;render();
+    state=readState();render();
     if (!state.sku && history.state?.focusSku) focusItem(history.state.focusSku,history.state.scrollY);
     else if (!state.sku && state.view==="shelf" && state.page) {
       el("shelf-stream").children[state.page-1]?.scrollIntoView({block:"start"});
